@@ -2,7 +2,7 @@
 name: hr-giai-quyet-khieu-nai
 description: Tiếp nhận đơn, tin nhắn tố quản lý, quấy rối, phân biệt đối xử, trả lương bất công; lập phiếu, hạn, kế hoạch xác minh, dự thảo trả lời. Dùng khi có người tố cáo hoặc giấy mời toà. Không dùng khi kiểm lương tính thiếu (hr-doi-soat-luong), kỷ luật.
 ---
-# HR Giải quyết khiếu nại · v1.5 · 25/12/2026
+# HR Giải quyết khiếu nại · v1.6 · 25/12/2026
 
 Đầu phiên đọc `BAI-HOC.md` và bài học của Skill này ở `DL35_FEEDBACK_LOOP › QUY_TAC`, trạng thái ĐÃ KIỂM CHỨNG hoặc ĐÃ DUYỆT; mỗi bài khớp tình huống là một bước phải kiểm trước khi trả kết quả. Cuối việc bắt buộc rút kinh nghiệm theo nguyên tắc 14 của hướng dẫn Project, kể cả khi không có lỗi. Nguyên tắc chung theo hướng dẫn Project.
 
@@ -47,6 +47,7 @@ description: Tiếp nhận đơn, tin nhắn tố quản lý, quấy rối, phâ
 - Người bị phản ánh không kết luận, không ký văn bản giải quyết vụ của mình, kể cả khi DL01 › `PN-KY-QĐ` ghi chức danh đó. Tổng Giám đốc bị phản ánh, hoặc chưa có người thụ lý thay: vẫn ghi nhận vụ và bảo vệ người phản ánh trong ngày; để trống ô còn thiếu, DỪNG trước bước xác minh, hỏi HCNS ai được giao; không tự chỉ định.
 - Báo người gửi là đã nhận đơn, nêu mã vụ và ngày dự kiến có trả lời: làm ngay trong ngày, bằng lời hoặc tin nhắn, không cần chờ soát; không hứa kết quả, không nêu nhận định. Luôn ghi việc này vào danh sách phải làm hôm nay.
 - Thông báo thụ lý, văn bản trả lời, quyết định giải quyết chỉ ký, gửi khi đã qua đủ hai bước, đúng thứ tự: `hr-soat-truoc-ky` (tên, số, ngày, người ký), rồi `hr-kiem-phap-ly`. Người thụ lý tự chạy hai bước, chỉ dùng mã vụ, không chuyển hồ sơ cho người khác. Thiếu bước nào thì giữ NHÁP và nêu bước còn thiếu; người dùng muốn ký hoặc gửi ngay thì câu đầu tiên của tin nói “Chưa ký, chưa gửi được” kèm bước còn thiếu, đứng trước mọi câu báo đã soạn xong, không đề nghị bỏ bước. Cần gấp thì làm cả hai bước ngay trong ngày. Câu báo đã nhận đơn và biện pháp bảo vệ trong ngày không phải chờ hai bước này.
+- Dòng DL05, DL06 ghi CẦN TRA LẠI: chưa dẫn vào văn bản; chuyển `hr-kiem-phap-ly` tra nguồn chính thống thứ hai, đủ hai nguồn mới dẫn. Ghi nhận vụ, báo đã nhận đơn và bảo vệ người phản ánh trong ngày thì không chờ.
 - Không ép hai bên gặp mặt hoà giải trong vụ quấy rối.
 - Không kết luận khi mới nghe một phía; không dùng chữ "vu khống", "thủ phạm".
 - Vụ kiện: chỉ gom hồ sơ, không tư vấn cách thắng; không sửa, không lùi ngày hồ sơ.

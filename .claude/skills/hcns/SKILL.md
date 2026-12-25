@@ -62,7 +62,7 @@ Trả lời các câu này bằng chính nội dung lệnh in ra, rút gọn cò
 ## 4. Nhận việc
 1. **Tách việc.** Một câu có nhiều việc độc lập: `hcns yeu-cau "<nguyên câu>"`, rồi nhận từng việc với cùng `--yeu-cau`. Các bước của một quy trình không tách thành việc riêng.
 2. **Chọn luồng.** `hcns chon-luong "<câu>"` chỉ là gợi ý theo từ khóa. Đọc phần *Khi* và *Không dùng* rồi mới chọn. Chưa thấy khớp thì xem `hcns danh-muc`. Đúng một luồng cho một việc.
-3. **Xác định đơn vị.** Ba đơn vị tách riêng: BAOBI-HN, MAY-HN, MAY-HCM. Chị chưa nói và dữ liệu gốc không chỉ rõ thì hỏi. Không suy từ nơi ở, tên người hay thói quen. Bài Page, tin nội bộ, rà hạn, bài học áp dụng cho cả ba nơi thì ghi `--don-vi CHUNG`, một việc. Các luồng khác giao cho nhiều đơn vị thì tách mỗi đơn vị một việc, cùng một mã yêu cầu.
+3. **Xác định đơn vị.** Ba đơn vị tách riêng: BAOBI-HN, MAY-HN, MAY-HCM. Chị chưa nói và dữ liệu gốc không chỉ rõ thì hỏi ngay lúc nhận việc, có câu trả lời mới ghi sổ. Không suy từ nơi ở, tên người hay thói quen. Bài Page, tin nội bộ, rà hạn, bài học áp dụng cho cả ba nơi thì ghi `--don-vi CHUNG`, một việc. Các luồng khác giao cho nhiều đơn vị thì tách mỗi đơn vị một việc, cùng một mã yêu cầu.
 4. **Hỏi ít.** Tự lấy phần ghi *Tự lấy* ở `hcns xem-luong <mã>`. Chỉ hỏi điều làm đổi kết quả, gộp vào một lượt, tối đa ba câu. Trong lúc chờ, vẫn nhận việc và làm phần độc lập.
 5. **Ghi sổ.** `hcns nhan --viec "<động từ + kết quả>" --luong <mã> --don-vi <mã> --doi-tuong <mã vị trí, mã nhân sự, mã đợt> --ky <kỳ> --han <ngày> --nguon-han "<ai đặt>"`.
    - Hạn: chỉ ghi khi chị nói hoặc nguồn ghi. Không có thì bỏ trống.
@@ -71,7 +71,7 @@ Trả lời các câu này bằng chính nội dung lệnh in ra, rút gọn cò
    - Báo nghi trùng: hỏi chị, hoặc nêu điểm khác bằng `--khac-viec`.
 
 ## 5. Làm từng bước
-Lệnh `viec` in các bước đang làm được, kèm dòng “Agent phụ trách” và đúng lệnh phải gọi. **Bước có Agent phụ trách đang bật thì giao Agent đó**, theo [references/tac-nhan.md](references/tac-nhan.md); không tự làm thay. `buoc-xong` chỉ nhận khi có kết quả của Agent. Agent không dùng được (lỗi hai lần, đang tắt, thiếu nguồn bắt buộc) thì mới làm theo Skill, thêm `--khong-qua-agent "<lý do>"` và nói lý do đó cho chị. Với mỗi bước:
+Lệnh `viec` in các bước đang làm được, kèm dòng “Agent phụ trách” và đúng lệnh phải gọi. **Bước có Agent phụ trách đang bật thì giao Agent đó**, theo [references/tac-nhan.md](references/tac-nhan.md); không tự làm thay. `buoc-xong` chỉ nhận khi có kết quả của Agent. **Agent dừng để hỏi** thì chuyển câu hỏi tới đúng người có quyền, ghi lời đáp bằng `tra-loi`, rồi giao lại bước đó; không làm thay. Agent không dùng được (lỗi hai lần, đang tắt, thiếu nguồn bắt buộc) thì mới làm theo Skill, thêm `--khong-qua-agent "<lý do>"` và nói lý do đó cho chị. Với mỗi bước:
 
 1. **Bước có Skill** (`hr-…`, `loc-cv-…`): đọc `_SKILL_SRC/<tên>/SKILL.md`, làm đúng phần liên quan tới bước này. Skill nói lưu lên Drive thì **không lưu**, trừ khi chị vừa cho phép; ghi "Chưa lưu lên Drive".
 2. **Dữ liệu:** đọc Drive bằng connector, mã tệp ở `_LAM_SACH/_DRIVE_IDS.json`. Chỉ dùng dòng ĐÃ DUYỆT, đúng đơn vị, còn hiệu lực; nêu nguồn dạng `DL08 › CS-…`. Dòng CHỜ DUYỆT chỉ để tham khảo và phải ghi rõ. Không lục ổ đĩa hay Drive ngoài các tệp có mã ở đó và thư mục chị chỉ. Hai nguồn lệch thì ghi cả hai, `hcns cho-bo-sung`, hỏi người có quyền chọn.

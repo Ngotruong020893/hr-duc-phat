@@ -9,7 +9,7 @@ Mục lục: 1 Nguồn chuẩn · 2 Công cụ và dự phòng · 3 Dữ liệu 
 | Người thụ lý thay | DL01 › PN-THULYTHAY | Trống thì theo R40-04; trường hợp R40-04 không nêu thì hỏi, không tự chỉ định |
 | Hạn | DL05 › TS-KHIEUNAI-* | Tại ngày nhận |
 | Quy trình, mẫu | VB-079, VB-016; DL03 cụm KN 01–07 | Tra trạng thái |
-| Luật | DL06 › DK-ND451-* | Dẫn theo mã; dòng “CHỜ XÁC NHẬN” thì đối chiếu bản ký trước khi phát hành |
+| Luật | DL06 › DK-ND451-* | Dẫn theo mã, chỉ dòng ĐÃ TRA; dòng CẦN TRA LẠI theo SKILL.md mục 4 |
 
 ## 2. Công cụ và phương án dự phòng
 | Việc | Công cụ | Quyền tối thiểu | Khi lỗi |

@@ -2,7 +2,7 @@
 name: hr-quan-ly-van-thu
 description: Cấp số, vào sổ, lưu và theo dõi hiệu lực văn bản đi, công văn đến, con dấu, chữ ký số. Dùng khi cần số quyết định, tìm bản đang có hiệu lực, vừa nhận công văn. Không dùng khi soạn nội dung (hr-soan-van-ban) hoặc giải thích quy chế.
 ---
-# HR Quản lý văn thư · v1.3 · 25/12/2026
+# HR Quản lý văn thư · v1.4 · 25/12/2026
 
 Đầu phiên đọc `BAI-HOC.md` và bài học của Skill này ở `DL35_FEEDBACK_LOOP › QUY_TAC`, trạng thái ĐÃ KIỂM CHỨNG hoặc ĐÃ DUYỆT; mỗi bài khớp tình huống là một bước phải kiểm trước khi trả kết quả. Cuối việc bắt buộc rút kinh nghiệm theo nguyên tắc 14 của hướng dẫn Project, kể cả khi không có lỗi. Nguyên tắc chung theo hướng dẫn Project.
 
@@ -33,7 +33,7 @@ description: Cấp số, vào sổ, lưu và theo dõi hiệu lực văn bản �
 1. Xác định pháp nhân, việc A–E. Đọc DL04 › VAN_BAN hoặc VAN_BAN_DEN.
 2. Văn bản đi: hỏi bằng chứng đã ký (bản ký, ai ký, ngày ký). Chưa ký thì dừng ở "số kế tiếp dự kiến".
 3. Tra mọi số cùng năm, cùng loại, cùng pháp nhân trong DL04, kể cả dòng dự thảo đã giữ số. Có số trùng hoặc nhảy số thì nêu trước khi đề xuất (R47-03).
-4. Đề xuất số = số lớn nhất đã dùng + 1, ngày là ngày ký thật. HCNS đồng ý mới ghi DL04.
+4. Đề xuất số = số lớn nhất đã dùng của đúng loại, đúng pháp nhân, đúng năm + 1 (DL08 › CS-SO-VB), ngày là ngày ký thật. Chưa rõ loại hoặc pháp nhân thì hỏi, không lấy số của dãy khác. HCNS đồng ý mới ghi DL04.
 5. Ghi dòng thay thế: bản cũ thành THAY THẾ kèm số bản mới và ngày.
 6. Bản đã ký có quy tắc mới: đưa dòng DL08 (quy tắc, phạm vi, văn bản, hiệu lực); chỉ ghi ĐÃ DUYỆT khi có bản ký. Biểu mẫu mới thì cập nhật DL03.
 7. Công văn đến: tóm tắt ba dòng, cơ quan, hạn trả lời, người xử lý đề xuất; cơ quan nhà nước thì báo trong ngày.

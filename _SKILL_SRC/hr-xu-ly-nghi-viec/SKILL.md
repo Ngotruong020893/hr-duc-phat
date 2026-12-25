@@ -2,7 +2,7 @@
 name: hr-xu-ly-nghi-viec
 description: Xử lý đơn nghỉ, hết hạn không ký tiếp, thoả thuận chấm dứt, bỏ việc; tính ngày báo trước, trợ cấp, tiền phép, hạn thanh toán. Dùng khi có người nộp đơn nghỉ, hỏi phải báo trước bao lâu, muốn cho nghỉ. Không dùng khi sa thải do kỷ luật, thu tài sản.
 ---
-# HR Xử lý nghỉ việc · v1.4 · 25/12/2026
+# HR Xử lý nghỉ việc · v1.5 · 25/12/2026
 
 Đầu phiên đọc `BAI-HOC.md` và bài học của Skill này ở `DL35_FEEDBACK_LOOP › QUY_TAC`, trạng thái ĐÃ KIỂM CHỨNG hoặc ĐÃ DUYỆT; mỗi bài khớp tình huống là một bước phải kiểm trước khi trả kết quả. Cuối việc bắt buộc rút kinh nghiệm theo nguyên tắc 14 của hướng dẫn Project, kể cả khi không có lỗi. Nguyên tắc chung theo hướng dẫn Project.
 
@@ -37,7 +37,7 @@ description: Xử lý đơn nghỉ, hết hạn không ký tiếp, thoả thuậ
 2. Chọn đúng trường hợp chấm dứt theo Điều 34 (`references/quy-tac-va-mau.md` mục 3), nêu căn cứ, rủi ro.
 3. Tính ngày báo trước: `scripts/tro_cap.py bao-truoc …`. Người giữ chức quản lý (Giám đốc, Phó Giám đốc, người đại diện) hoặc nghề đặc thù: hỏi có thuộc diện "người quản lý doanh nghiệp" không, chạy thêm `--loai DACTHU-TU12` và nêu cả hai mốc khi chưa rõ. Thiếu ngày thì nêu số thiếu và cách rút ngắn bằng thoả thuận.
 4. Tính tiền: phép `scripts/tro_cap.py phep …`; trợ cấp `scripts/tro_cap.py tro-cap …`; hạn trả `scripts/tro_cap.py han …`.
-5. Lập bảng thanh toán: khoản, công thức, số, căn cứ, chờ gì. Khoản hoàn trả chỉ ghi khi có văn bản ký.
+5. Khoản tính theo ngày (lương tháng cuối, phép): so số ngày trong bảng công, sổ phép với số tiền trước khi lập bảng. Lệch thì dừng phần tiền, nêu cả hai số kèm nguồn, hỏi HCNS; không tự chọn. Khớp mới lập bảng thanh toán: khoản, công thức, số, căn cứ, chờ gì. Khoản hoàn trả chỉ ghi khi có văn bản ký.
 6. Dựng bộ BM-CD theo trường hợp, mỗi văn bản ghi "NHÁP, chưa ký".
 7. Lập mốc: báo trước, ngày làm cuối, bàn giao, trả giấy tờ, thanh toán, phỏng vấn thôi việc. Hạn trả tiền ghi cả số ngày làm việc theo tham số và ngày cụ thể; khoảng đếm có Tết hoặc lễ mà lịch nghỉ chưa duyệt thì đưa hai ngày: chưa trừ và đã trừ ngày nghỉ, khuyên trả theo ngày sớm hơn; ngày đó rơi vào những ngày Tết, lễ theo luật thì nói rõ và khuyên trả xong vào ngày làm việc cuối trước kỳ nghỉ. Câu trả lời nào có ngày làm cuối cũng phải có dòng hạn thanh toán, kèm quy tắc đếm đã dùng: bắt đầu từ ngày sau ngày chấm dứt, bỏ ngày nghỉ hằng tuần của người đó và ngày lễ tra ở DL05, nêu từng ngày đã bỏ.
 8. Người bỏ việc: đếm ngày làm việc liên tục, bỏ ngày nghỉ, lễ; liệt kê bằng chứng liên hệ; Giám đốc kết luận.
