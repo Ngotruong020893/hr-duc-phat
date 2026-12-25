@@ -24,11 +24,11 @@ if (("$DuAn\").StartsWith("$kho\", 'OrdinalIgnoreCase')) { Write-Host 'Nơi đ�
 if (-not $NhatKyClaude) { $NhatKyClaude = "$env:USERPROFILE\.claude\projects\" + ($DuAn -replace '[^A-Za-z0-9]', '-') }
 Write-Host "Dự án đầy đủ  : $DuAn"
 Write-Host "Bộ nhớ Claude : $NhatKyClaude"
-if ($KemDuLieuThu) { Write-Host "Dữ liệu thử   : $DuLieuThu" }
+if ($KemDuLieuThu) { Write-Host "Dữ liệu thử   : $DuLieuThu và ${DuLieuThu}_30" }
 
 $lenh = if ($ChiDoiChieu) { 'doi-chieu' } else { 'khoi-phuc' }
 $ts = @('-B', "$PSScriptRoot\_CONG_CU\goi_rieng.py", $lenh, $Goi, '--dich', "DU_AN=$DuAn", '--dich', "CLAUDE=$NhatKyClaude", '--bao-cao', "$env:TEMP\hr-khoi-phuc-lech.txt")
-if ($KemDuLieuThu) { $ts += @('--dich', "HR_THU=$DuLieuThu") }
+if ($KemDuLieuThu) { $ts += @('--dich', "HR_THU=$DuLieuThu", '--dich', "HR_THU_30=${DuLieuThu}_30") }
 if ($TepKhoa) {
     & $py @ts --tep-khoa $TepKhoa
 } else {
@@ -42,7 +42,7 @@ if ($ma -eq 1) { Write-Host "Có tệp lệch hoặc thiếu; bản đang có đ
 if (-not $ChiDoiChieu) {
     $uv = (Get-Command uv -ErrorAction SilentlyContinue).Source
     if (-not $uv) { $uv = "$env:USERPROFILE\.local\bin\uv.exe" }
-    & $uv sync --locked --project "$DuAn\_CONG_CU"
+    & $uv sync --locked --python 3.14 --project "$DuAn\_CONG_CU"
     if ($LASTEXITCODE) { Write-Host 'Dữ liệu đã về nhưng chưa cài được thư viện. Kiểm tra mạng rồi chạy lại.' -ForegroundColor Red; exit 1 }
     & "$DuAn\_CONG_CU\.venv\Scripts\python.exe" -B "$DuAn\_VAN_HANH_HCNS\dong_co\hcns.py" kiem-so
     if ($LASTEXITCODE) { Write-Host 'Sổ việc chưa đạt kiểm tra toàn vẹn.' -ForegroundColor Red; exit 1 }

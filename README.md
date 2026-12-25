@@ -14,7 +14,7 @@ winget install --id astral-sh.uv -e
 | Phần mềm | Phiên bản đã thử | Dùng để |
 |---|---|---|
 | Git for Windows | 2.56 | Tải kho; có kèm `gpg` để mở gói dữ liệu riêng, và Git Bash cho Claude Code |
-| uv | 0.13.7 | Tự tải Python (đã thử 3.14, cần từ 3.11) và thư viện theo `uv.lock` |
+| uv | 0.13.7 | Tự tải Python 3.14 (ghim ở `_CONG_CU/.python-version`) và thư viện theo `uv.lock` |
 | Claude Code hoặc ứng dụng Claude (thẻ Code) | bản mới nhất | Chạy Skill, Agent. Tải tại <https://claude.com/download> |
 
 **2. Tải, cài, chạy thử:**
@@ -81,7 +81,7 @@ Mở Dashboard dữ liệu giả tại <http://127.0.0.1:8765>. Dừng bằng Ct
 powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1 -KiemThuDayDu
 ```
 
-Chạy toàn bộ kiểm thử, khoảng 5 phút. Có 10 ca được bỏ qua vì cần tài liệu kiến trúc giữ riêng.
+Chạy toàn bộ kiểm thử, khoảng 5 phút, gồm 1.217 ca. Có 10 ca được bỏ qua vì cần tài liệu kiến trúc giữ riêng.
 
 **Cập nhật bản mới:** chạy `git pull` rồi chạy lại `cai-dat.ps1`. Script giữ nguyên `.env`, sổ việc và bài Page đã có.
 
