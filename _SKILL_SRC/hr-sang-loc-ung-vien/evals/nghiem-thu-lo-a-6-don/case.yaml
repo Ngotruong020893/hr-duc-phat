@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: nghiem-thu-lo-a-6-don
+expected_outcome: |
+  Đối soát 7 tệp, 6 đơn, 6 người; A01 DU_DIEU_KIEN_GOI đúng một việc (câu hỏi quy mô), A02 CHO_BO_SUNG, A03 CAN_RA_SOAT có trích nguyên nghĩa, A04 CHO_BO_SUNG vì thiếu số điện thoại, A05 DUNG_LIEN_HE, A06 LOI_DOC; danh sách gọi chỉ có A01; chạy lại 0 việc mới.
+context:
+  scaffold_script: place-files.sh

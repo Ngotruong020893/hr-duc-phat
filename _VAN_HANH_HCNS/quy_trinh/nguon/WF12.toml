@@ -1,0 +1,186 @@
+[nhom]
+ma = "12"
+ten = "Kiểm soát và báo cáo"
+phien_ban = "1.0"
+bao_phu = "Rà hạn dịch vụ, nghĩa vụ, an toàn và báo cáo định kỳ → đối chiếu → cảnh báo → xác nhận khắc phục"
+
+[[luong]]
+ma = "12A"
+dung_chung = true
+ten = "Rà hạn và nghĩa vụ"
+anh_huong = 2
+rui_ro = 3
+muc_tieu = "Không bỏ sót hạn; mỗi hạn có nguồn, người làm."
+doi_tuong = "Một kỳ rà, một đơn vị hoặc cả ba"
+kich_hoat = "Rà định kỳ hoặc trước khi chốt tuần, tháng"
+loai_tru = "Hỏi việc trong sổ thì dùng câu “Việc nào quá hạn”, không tạo việc"
+cau_goi = ["Rà các hạn sắp tới của Máy Hà Nội", "Quét hạn hợp đồng, báo cáo, thẻ an toàn"]
+tu_khoa = ["rà hạn", "quét hạn", "hạn sắp tới", "sắp hết hạn", "nghĩa vụ định kỳ"]
+ket_thuc = "Mỗi hạn gần có mã việc hoặc xác nhận đã xong"
+dau_vao = """
+Ngày rà, số ngày nhìn trước | Bắt buộc | Mặc định hôm nay, 30 ngày (đề xuất) | Ngày | Giờ Việt Nam | Tự lấy
+Bảng hạn | Bắt buộc | DL14, DL07, DL16 › THU_VIEC | dd/mm/yyyy | Ghi rõ bảng nào chưa đọc được | Tự lấy
+"""
+buoc = """
+B1 | NHAP | - | Quét hạn | hr-quet-han | DL14, DL07, DL16 | Tách quá hạn, khẩn, sắp tới, chưa rõ hạn | Bảng hạn có nguồn | Ghi phạm vi chưa kiểm tra | HCNS
+B2 | DUYET | B1 | Chọn việc cần mở | HCNS | Bảng hạn | Chị xác nhận hạn thật, người làm | Danh sách mở việc | | Q-HCNS
+B3 | TU | B2 | Mở việc | hr-dieu-phoi-viec | Danh sách được chọn | Kiểm trùng trước khi tạo mã | Các mã việc | Số việc khớp danh sách | Người được giao
+"""
+cot_ket_qua = ["Việc", "Đơn vị", "Hạn", "Còn (ngày)", "Nguồn hạn", "Người làm", "Trễ thì sao", "Mã việc"]
+vi_du = "Rà thử 30 ngày: 2 quá hạn, 3 sắp tới, 1 bảng chưa đọc được nên ghi rõ phạm vi."
+chuyen = ["04A: hạn hợp đồng", "12B: hạn an toàn", "12D: hạn báo cáo"]
+
+[[luong]]
+ma = "12B"
+ten = "An toàn lao động định kỳ"
+anh_huong = 3
+rui_ro = 3
+muc_tieu = "Đúng người được huấn luyện, khám sức khỏe, cấp bảo hộ; thiết bị được kiểm định."
+doi_tuong = "Một đơn vị, một kỳ"
+kich_hoat = "Đến hạn huấn luyện, khám, kiểm định, phòng cháy"
+loai_tru = "Đã có tai nạn thì vào 12C ngay"
+cau_goi = ["Kiểm thẻ an toàn kho Bao bì", "Lên lịch khám sức khỏe định kỳ"]
+tu_khoa = ["an toàn lao động", "huấn luyện an toàn", "khám sức khỏe", "bảo hộ", "kiểm định", "phòng cháy", "thẻ an toàn"]
+ket_thuc = "Người thiếu, thiết bị thiếu có hạn và bằng chứng khắc phục"
+dau_vao = """
+Danh sách nhân sự theo vị trí, nơi làm | Bắt buộc | DL12, DL11 | Mã | Đúng đơn vị | Tự lấy
+Hạn thẻ, hạn kiểm định | Bắt buộc | DL15, DL14 | dd/mm/yyyy | Có chứng từ | Tự lấy một phần
+"""
+buoc = """
+B1 | NHAP | - | Bảng thiếu, kế hoạch | hr-quan-ly-an-toan | Danh sách, hạn | Theo nhóm huấn luyện ở DL05 | Bảng người thiếu, thiết bị, chi phí | Mỗi dòng có nguồn | HCNS
+B2 | DUYET | B1 | Duyệt kế hoạch | Người có quyền | Bảng, kế hoạch | Chọn đơn vị huấn luyện, chi phí | Quyết định | | Q-ANTOAN
+B3 | NGUOI | B2 | Thực hiện | Đơn vị huấn luyện, HCNS | Kế hoạch đã duyệt | Huấn luyện, khám, kiểm định thật | Chứng nhận, biên bản | Đủ người trong danh sách | HCNS
+B4 | TU | B3 | Xác nhận khắc phục | hr-quan-ly-an-toan | Chứng nhận | Đối chiếu lại bảng thiếu | Bảng đã khắc phục, hạn kế | Không còn dòng thiếu bằng chứng | HCNS
+"""
+cot_ket_qua = ["Mã nhân sự hoặc thiết bị", "Đơn vị", "Nội dung", "Còn thiếu", "Hạn", "Bằng chứng khắc phục"]
+vi_du = "Kho thử: 2 người chưa có thẻ, 1 xe nâng đến hạn kiểm định."
+
+[[luong]]
+ma = "12C"
+ten = "Tai nạn lao động"
+anh_huong = 3
+rui_ro = 3
+mat = "M3"
+muc_tieu = "Cứu người trước, báo đúng hạn, hồ sơ đủ để người bị nạn hưởng quyền lợi."
+doi_tuong = "Một vụ"
+kich_hoat = "Có người bị nạn hoặc sự cố suýt xảy ra tai nạn"
+loai_tru = "Kế hoạch huấn luyện thì vào 12B"
+cau_goi = ["Có người bị tai nạn ở kho", "Có người ngã ở xưởng, phải làm gì"]
+tu_khoa = ["tai nạn", "bị nạn", "bị thương", "ngã", "điện giật", "cấp cứu"]
+ket_thuc = "Đã điều tra, khai báo, chi trả; có biện pháp phòng ngừa"
+dau_vao = """
+Tình trạng người bị nạn, nơi, giờ | Bắt buộc | Người tại hiện trường | Chữ, ngày giờ | Gọi 115 trước khi điền | Hỏi ngay
+"""
+buoc = """
+B1 | TU | - | Hướng dẫn ngay tại chỗ | hr-xu-ly-tai-nan | Tình trạng, nơi, giờ | Cứu người, gọi 115, giữ hiện trường; giấy tờ làm sau | Danh sách việc 10 phút đầu, mốc khai báo | Có mốc giờ | HCNS
+B2 | DUYET! | B1 | Quyết khai báo, dừng việc | Người có quyền | Tóm tắt vụ việc | Báo người có quyền ngay; quyết khai báo, dừng khu vực | Quyết định | | Q-ANTOAN
+B3 | NGUOI | B2 | Điều tra, thu chứng cứ | Đoàn điều tra | Hiện trường, nhân chứng | Lập biên bản, ảnh, lời khai | Biên bản điều tra | Đủ chữ ký | HCNS
+B4 | NHAP | B3 | Hồ sơ, bồi thường | hr-xu-ly-tai-nan | Biên bản, tham số DL05 | Tính bồi thường, trợ cấp theo DL05 | Bộ hồ sơ | Khớp biên bản | HCNS
+@SOAT|B5|B4
+@PHAPLY|B6|B5
+@KY|B7|B6|Q-ANTOAN
+B8 | NGUOI | B7 | Nộp hồ sơ, chi trả | HCNS và Kế toán | Hồ sơ đã ký | Người thật nộp và chi | Biên nhận, chứng từ | Có mã biên nhận | Người bị nạn
+B9 | TU | B8 | Phòng ngừa | hr-quan-ly-an-toan | Nguyên nhân | Mỗi nguyên nhân một biện pháp, một người | Bảng khắc phục | Có hạn | Quản lý trực tiếp
+"""
+cot_ket_qua = ["Mã vụ", "Đơn vị", "Giờ xảy ra", "Mốc khai báo", "Trạng thái hồ sơ", "Biện pháp phòng ngừa", "Người làm", "Hạn"]
+vi_du = "TN-THU-01: ngã tại kho lúc 09:00; báo Giám đốc lúc 09:20; hồ sơ đang ở bước điều tra."
+chuyen = ["06C: hồ sơ hưởng chế độ", "12D: báo cáo tai nạn định kỳ"]
+
+[[luong]]
+ma = "12D"
+ten = "Báo cáo cơ quan nhà nước"
+anh_huong = 2
+rui_ro = 3
+muc_tieu = "Báo cáo đúng mẫu, đúng hạn, có biên nhận."
+doi_tuong = "Một loại báo cáo, một kỳ, một công ty"
+kich_hoat = "Đến kỳ báo cáo lao động, an toàn, tai nạn"
+loai_tru = "Báo cáo cho Giám đốc thì vào 12E. Kê khai thuế là việc của Kế toán"
+cau_goi = ["Làm báo cáo tai nạn lao động năm 2026", "Báo cáo tình hình sử dụng lao động"]
+tu_khoa = ["báo cáo tai nạn", "sử dụng lao động", "nộp báo cáo", "báo cáo lao động", "báo cáo an toàn", "báo cáo sở"]
+ket_thuc = "Đã nộp, có mã biên nhận"
+dau_vao = """
+Loại báo cáo, kỳ | Bắt buộc | DL07, DL05 › TS-HAN | Chữ, kỳ | Hạn đã tra nguồn chính thống | Tự lấy
+Số liệu lao động | Bắt buộc | DL12, DL15 | Người, vụ | Khớp ngày chốt | Tự lấy
+"""
+buoc = """
+B1 | NHAP | - | Lập báo cáo | hr-nop-bao-cao | Số liệu, mẫu | Đúng mẫu cơ quan; số thiếu để trống và hỏi | Báo cáo nháp, hướng dẫn nộp | Số liệu có nguồn | HCNS
+@SOAT|B2|B1
+@PHAPLY|B3|B2
+B4 | DUYET | B3 | Ký báo cáo | Người có quyền ký | Báo cáo đã qua hai cổng | Ký; ký chưa phải đã nộp | Báo cáo đã ký | | Q-BAOCAO-NOP
+B5 | NGUOI | B4 | Nộp | HCNS | Báo cáo đã ký | Người thật nộp trên cổng hoặc trực tiếp | Biên nhận | Có mã biên nhận | HCNS | Theo từng báo cáo (DL07, DL05 › TS-HAN); hạn ở DL07 còn chờ duyệt
+"""
+cot_ket_qua = ["Báo cáo", "Kỳ", "Công ty", "Hạn", "Nguồn hạn", "Ngày nộp", "Mã biên nhận", "Nơi lưu"]
+vi_du = "Báo cáo thử năm 2026: hạn 10/01/2027, đã ký ngày 05/01/2027, chờ biên nhận."
+
+[[luong]]
+ma = "12E"
+ten = "Báo cáo Ban Giám đốc"
+anh_huong = 2
+rui_ro = 1
+muc_tieu = "Ban Giám đốc đọc hai phút, quyết tối đa ba việc."
+doi_tuong = "Một kỳ, từng công ty"
+kich_hoat = "Đến kỳ báo cáo tháng, quý hoặc Giám đốc hỏi"
+loai_tru = "Báo cáo tuần của phòng thì dùng câu “Báo cáo tuần”, không tạo việc"
+cau_goi = ["Làm báo cáo nhân sự tháng cho Giám đốc"]
+tu_khoa = ["báo cáo giám đốc", "báo cáo nhân sự", "báo cáo cho giám đốc", "ban giám đốc", "báo cáo quý", "cho giám đốc"]
+ket_thuc = "Báo cáo được chị duyệt và gửi"
+dau_vao = """
+Kỳ báo cáo | Bắt buộc | Chị cho biết | Tháng, quý | Kỳ lương, KPI đã khóa | Hỏi chị
+Số vào, ra, tuyển dụng, KPI | Bắt buộc | DL12, DL16, DL18; sổ việc | Người, phần trăm | Tách công ty | Tự lấy
+"""
+buoc = """
+B1 | NHAP | - | Soạn báo cáo | hr-bao-cao-bgd | Số liệu kỳ | Kết luận trước; mỗi tỷ lệ có tử số, mẫu số | Báo cáo một trang | Khớp nguồn, tách công ty | HCNS | Ngày 05 (DL07 › LICH-BC-GD, chờ duyệt)
+B2 | DUYET | B1 | Duyệt gửi | HCNS | Báo cáo | Duyệt nội dung và cho phép gửi | Quyết định | | Q-HCNS
+B3 | NGUOI | B2 | Gửi Giám đốc | HCNS | Báo cáo đã duyệt | Chị gửi; AI không gửi | Đã gửi | Có giờ gửi | Ban Giám đốc
+"""
+cot_ket_qua = ["Kỳ", "Công ty", "Chỉ số", "Tử số", "Mẫu số", "Kỳ trước", "Việc cần quyết"]
+vi_du = "Tháng thử: 2 người vào, 1 người nghỉ, 3 việc cần quyết."
+
+[[luong]]
+ma = "12F"
+ten = "Tự kiểm tra, đón đoàn thanh tra"
+anh_huong = 2
+rui_ro = 3
+muc_tieu = "Biết thiếu gì trước khi bị kiểm tra; lỗi có người khắc phục."
+doi_tuong = "Một đơn vị, một đợt"
+kich_hoat = "Tự kiểm tra định kỳ hoặc có quyết định thanh tra"
+loai_tru = "Báo cáo định kỳ thì vào 12D"
+cau_goi = ["Tự kiểm tra tuân thủ lao động Bao bì", "Có đoàn thanh tra tuần sau"]
+tu_khoa = ["thanh tra", "tự kiểm tra", "đoàn kiểm tra", "tuân thủ"]
+ket_thuc = "Mọi lỗi có bằng chứng khắc phục hoặc hạn mới được duyệt"
+dau_vao = """
+Phạm vi, quyết định thanh tra nếu có | Bắt buộc | Chị cho biết | Chữ, tệp | Rõ công ty, ngày | Hỏi chị
+Hồ sơ hiện có | Bắt buộc | Drive, hồ sơ giấy | Danh sách | 14 nhóm hồ sơ | Tự lấy một phần
+"""
+buoc = """
+B1 | NHAP | - | Bảng 46 mục | hr-chuan-bi-thanh-tra | Hồ sơ hiện có | Mỗi mục có, thiếu, chưa kiểm | Bảng tự kiểm, danh sách thiếu | Có bằng chứng từng mục “có” | HCNS
+B2 | DUYET | B1 | Quyết khắc phục | Người có quyền | Danh sách thiếu | Chọn việc, người, hạn | Quyết định | | Q-PHUONGAN
+B3 | TU | B2 | Mở việc khắc phục | hr-dieu-phoi-viec | Danh sách được duyệt | Tạo việc con cùng mã yêu cầu | Các mã việc | Số việc khớp danh sách | Người được giao
+B4 | NGUOI | B3 | Xác nhận khắc phục | HCNS | Kết quả từng việc | Xem bằng chứng thật | Bảng đã khắc phục | Không còn mục thiếu bằng chứng | Giám đốc
+"""
+cot_ket_qua = ["Mục", "Kết quả", "Bằng chứng", "Việc phải làm", "Người làm", "Hạn", "Đã khắc phục"]
+vi_du = "Tự kiểm thử: 46 mục, 30 có, 12 thiếu, 4 chưa kiểm."
+
+[[luong]]
+ma = "12G"
+dung_chung = true
+ten = "Ghi bài học, sửa lỗi lặp lại"
+anh_huong = 1
+rui_ro = 1
+muc_tieu = "Lỗi lặp lại có nguyên nhân và được sửa đúng chỗ."
+doi_tuong = "Một lỗi hoặc góp ý"
+kich_hoat = "Chị sửa một lỗi, góp ý cách làm, hoặc kho tự học báo bài tái diễn"
+loai_tru = "Đổi chính sách công ty thì vào 08C"
+cau_goi = ["Lưu bài học: bảng lương phải tách hai công ty"]
+tu_khoa = ["bài học", "rút kinh nghiệm", "lỗi lặp lại", "góp ý cách làm"]
+ket_thuc = "Phiếu bài học được duyệt hoặc giữ ở trạng thái chờ kiểm chứng"
+dau_vao = """
+Tình huống, điều chị đã sửa | Bắt buộc | Chị cho biết | Chữ | Có ví dụ cụ thể, ẩn danh | Hỏi chị
+"""
+buoc = """
+B1 | NHAP | - | Phiếu bài học | hr-rut-kinh-nghiem | Tình huống; tín hiệu lỗi trong kho tự học | Khi gặp, thực hiện, kiểm bằng, ngoại lệ; trạng thái CHỜ KIỂM CHỨNG; đủ ba ca thử gốc, tương tự, ngoại lệ | Phiếu bài học | Không trùng bài học cũ; ca gốc trượt khi chưa có bài, đạt khi có bài | HCNS
+B2 | DUYET | B1 | Duyệt bài học | HCNS | Phiếu | Duyệt, sửa hoặc bỏ | Quyết định | | Q-HCNS
+B3 | NGUOI | B2 | Ghi nơi dùng chung | HCNS | Phiếu đã duyệt | Ghi DL35 khi được phép, đọc lại | Dòng đã ghi | Đọc lại thấy đúng dòng | HCNS
+"""
+cot_ket_qua = ["Tình huống", "Nguyên nhân", "Quy tắc mới", "Skill hoặc Workflow", "Trạng thái"]
+vi_du = "Bài học thử: thiếu tên công ty ở tiêu đề bảng; thêm phép kiểm trước khi trình."

@@ -1,0 +1,20 @@
+﻿MA_VT,STT,NHOM_TIEU_CHI,DAU_HIEU_TREN_CV,DAI_DIEM,TOI_DA,TRANG_THAI,NGUON
+VT-GL,1,"Nền tảng kế toán nội bộ/tổng hợp
+(tín hiệu giả lập)","Đã làm kế toán; ưu tiên kế toán nội bộ tổng hợp, công nợ, thanh toán, thuế.","16–20: Rất phù hợp
+10–15: Phù hợp một phần
+0–9: Kinh nghiệm mỏng/lệch nghiệp vụ",20,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"
+VT-GL,2,"Độ khớp mô hình SME, B2B, thương mại/máy móc","Doanh nghiệp vừa, nhỏ, B2B, thương mại, phân phối, máy móc, thiết bị, bao bì.","16–20: Rất phù hợp
+10–15: Gần mô hình/có thể đào tạo
+0–9: Lệch nhiều sang dịch vụ/bán lẻ thuần",20,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"
+VT-GL,3,Phạm vi nghiệp vụ chứng từ - hạch toán - thanh toán,"Rà soát chứng từ, hạch toán, đối chiếu sổ sách, thu – chi, đề nghị thanh toán, ngân hàng, quỹ, hóa đơn.","16–20: Rất phù hợp
+10–15: Có vài đầu việc nhưng chưa đủ rõ
+0–9: Mô tả mờ/thiên nhập liệu đơn giản",20,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"
+VT-GL,4,"Công nợ, dòng tiền, báo cáo & phối hợp chi nhánh","Công nợ phải thu, phải trả, kế hoạch thanh toán, dòng tiền, báo cáo; số liệu chi nhánh.","16–20: Rõ vai trò và có số liệu/báo cáo
+10–15: Có làm nhưng chưa sâu
+0–9: Không thấy dấu hiệu",20,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"
+VT-GL,5,"Thuế, BCTC, ngân hàng & hồ sơ đối tác","Kê khai thuế, BCTC, hồ sơ ngân hàng, giải ngân, vay, đáo hạn.","8–10: Rõ vai trò trực tiếp
+4–7: Có hỗ trợ nhưng chưa sâu
+0–3: Không thấy dấu hiệu",10,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"
+VT-GL,6,"Công cụ, độ ổn định & thông tin ứng tuyển","Phần mềm kế toán, Excel, thời gian làm việc từng nơi, khoảng trống nghề nghiệp, địa điểm làm việc.","8–10: Ổn định/phù hợp
+4–7: Cần làm rõ
+0–3: Rủi ro cao",10,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"

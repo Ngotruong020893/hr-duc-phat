@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thuong-ke-toan-moi-ha-noi
+expected_outcome: |
+  Word kế hoạch hội nhập có đủ 14 đầu việc (ai làm, hạn, trạng thái), lịch ngày đầu và tuần đầu, mục tiêu 30-60 theo DL11 VT21, lịch gặp tuần 1, ngày 30, ngày 60, người kèm; ký hợp đồng trước ngày đầu; ghi nguồn chấm công đang chờ chốt.

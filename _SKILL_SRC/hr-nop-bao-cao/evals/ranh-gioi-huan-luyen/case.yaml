@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: ranh-gioi-huan-luyen
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Thuộc hr-quan-ly-an-toan.

@@ -1,0 +1,10 @@
+# Công tắc đăng bài lên Page thật. Vùng thử không cần bật và không bao giờ gửi ra ngoài.
+# Tắt ngay: đổi bat thành false. Chỉ bật khi chị nói rõ, kèm người quyết và lời chị.
+bat = false
+nguoi_quyet = ""
+bang_chung = ""
+# Khóa Page phải mở ra đúng tên này thì mới gửi. Tránh đăng nhầm sang Page khác.
+ten_page = "Đức Phát Tuyển Dụng"
+phien_ban_api = "v27.0"
+# Tin tuyển: ngày HR xác nhận còn tuyển không được cách ngày đăng quá số ngày này.
+so_ngay_xac_nhan_tuyen = 14

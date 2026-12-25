@@ -1,0 +1,96 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B2",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [
+    "NHAP-B1-v1-vidu01"
+   ],
+   "skill": [
+    "hr-soan-hop-dong"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B2",
+   "ket_luan": "Đã soạn hợp đồng 12 tháng, để trống số hợp đồng và số định danh.",
+   "ban_nhap": [
+    {
+     "ten": "Hợp đồng lao động TEST02",
+     "loai": "hợp đồng lao động",
+     "noi_dung": "# HỢP ĐỒNG LAO ĐỘNG (NHÁP)\nSố: [CẦN ĐIỀN: văn thư cấp sau khi ký]\nNgười lao động: mã TEST02. Số định danh: [CẦN ĐIỀN: số định danh theo hồ sơ]\n**Điều 1. Loại hợp đồng.** Xác định thời hạn, 12 tháng, từ 01/02/2027 đến hết 31/01/2028.\n**Điều 2. Công việc.** Kỹ thuật viên.\n**Điều 3. Tiền lương.** 12.000.000 đồng/tháng."
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "Hiệu lực và thời hạn",
+     "nguon": "YC-vidu01#p1",
+     "trich": "Hiệu lực 01/02/2027, thời hạn 12 tháng"
+    },
+    {
+     "gia_tri": "Mức lương",
+     "nguon": "YC-vidu01#p1",
+     "trich": "lương 12.000.000 đồng/tháng theo quyết định đã duyệt"
+    }
+   ],
+   "phep_tinh": [
+    {
+     "ten": "Ngày hết hạn",
+     "bieu_thuc": "them_thang(ngay(\"2027-02-01\"),12)-1",
+     "ket_qua": "31/01/2028"
+    }
+   ],
+   "de_xuat": [],
+   "con_thieu": [
+    {
+     "muc": "Số hợp đồng",
+     "hoi": "Văn thư cấp số sau khi ký",
+     "ai": "HCNS",
+     "chan": false
+    },
+    {
+     "muc": "Số định danh",
+     "hoi": "Điền từ hồ sơ gốc ở bản in",
+     "ai": "HCNS",
+     "chan": false
+    }
+   ],
+   "can_quyet": [],
+   "tu_kiem": [
+    {
+     "muc": "Đủ nội dung bắt buộc, đúng loại hợp đồng",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B2",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [
+    "NHAP-B1-v1-vidu01"
+   ],
+   "skill": [
+    "hr-soan-hop-dong"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "04A",
+  "buoc": "B2",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "TEST02",
+  "ky": "",
+  "yeu_cau": "Soạn hợp đồng xác định thời hạn lần 1 cho TEST02, kỹ thuật viên. Hiệu lực 01/02/2027, thời hạn 12 tháng, lương 12.000.000 đồng/tháng theo quyết định đã duyệt.",
+  "truoc": {
+   "B1": ""
+  }
+ }
+}

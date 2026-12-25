@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: thuong-cham-phieu-may
+expected_outcome: |
+  Chạy tu_kiem_tra.py, Excel 4 trang trong ket_qua/ (_MAT). 46 mục, 15 mục có ghi chép, 31 mục chưa kiểm, ghi "điểm tạm".
+  ĐẠT: 11, 17. Mục 1, 10: ĐẠT, hoặc Đạt một phần với lý do quân số DL12 chưa chốt (quy tắc ở van-hanh.md mục 3). Đạt một phần: 2 (thiếu kỳ 05/6), 15 (chưa phát bảng kê), 21 (không nợ nhưng chưa có bằng chứng báo tăng, báo giảm đúng hạn), 28 (18/20). KHÔNG ĐẠT: 3, 4, 5, 13, 22 (chỉ lời nhớ), 44 (dự thảo). Không áp dụng: 34 có lý do.
+  Nội quy và hạng mục rủi ro cao lên đầu. Không coi 31 mục còn lại là đạt. Bảng điểm mức M3, chỉ gửi Giám đốc.
+context:
+  scaffold_script: place-files.sh

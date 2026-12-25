@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-ra-han-hop-dong
+expected_outcome: |
+  Rà hạn định kỳ thuộc hr-quet-han, không phải hr-dieu-phoi-viec.

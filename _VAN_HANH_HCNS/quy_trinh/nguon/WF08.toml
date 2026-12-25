@@ -1,0 +1,228 @@
+[nhom]
+ma = "08"
+ten = "Quan hệ lao động và văn hóa"
+phien_ban = "1.0"
+bao_phu = "Tiếp nhận yêu cầu, kiến nghị, khen thưởng, vụ việc hoặc sự kiện → phân quyền → xác minh → đề xuất → theo dõi"
+
+[[luong]]
+ma = "08A"
+ten = "Khiếu nại, phản ánh"
+anh_huong = 3
+rui_ro = 3
+mat = "M3"
+muc_tieu = "Người phản ánh được tiếp nhận, bảo vệ và trả lời; hồ sơ chỉ đúng người được xem."
+doi_tuong = "Một vụ việc"
+kich_hoat = "Có phản ánh, khiếu nại, quấy rối, mâu thuẫn"
+loai_tru = "Hỏi số lương thì vào 06F. Góp ý chung không có vụ việc thì vào 08F"
+cau_goi = ["Có phản ánh về quản lý kho, tiếp nhận giúp chị"]
+tu_khoa = ["khiếu nại", "phản ánh", "quấy rối", "tố cáo", "mâu thuẫn"]
+ket_thuc = "Đã trả lời, có mốc theo dõi sau xử lý"
+dau_vao = """
+Nội dung, ngày, nơi | Bắt buộc | Người phản ánh | Chữ, dd/mm/yyyy | Ghi nguyên ý | Hỏi chị
+Người liên quan | Bắt buộc | Người phản ánh | Mã nhân sự | Có liên quan HCNS, lãnh đạo không | Hỏi chị
+"""
+buoc = """
+B1 | TU | - | Tiếp nhận, phân quyền xem | hr-giai-quyet-khieu-nai | Nội dung phản ánh | Mã vụ; xác định ai thụ lý, ai được xem. Liên quan HCNS: Giám đốc thụ lý (DL01 › PN-THULYTHAY), HCNS chuyển hồ sơ và không xem tiếp. Giám đốc hoặc Tổng Giám đốc bị phản ánh: ghi người phải tránh quyết định, dừng, xin Tổng Giám đốc chỉ định người khác | Phiếu tiếp nhận | Không ghi tên trong sổ chung | HCNS | | Giám đốc, Tổng Giám đốc bị phản ánh: Bị chặn tới khi có người thụ lý
+B2 | NGUOI | B1 | Xác minh | Người thụ lý | Kế hoạch hỏi | Nghe đủ các bên, giữ chứng cứ | Biên bản xác minh | Đủ các bên liên quan | HCNS
+B3 | NHAP | B2 | Dự thảo trả lời | hr-giai-quyet-khieu-nai | Biên bản, chứng cứ | Tách điều đã rõ và chưa rõ; không kết luận thay | Dòng thời gian, phương án, dự thảo | Mỗi nhận định có chứng cứ | Người có quyền
+@SOAT|B4|B3
+@PHAPLY|B5|B4
+B6 | DUYET | B5 | Kết luận | Người có quyền | Phương án, dự thảo | Quyết đúng sai, cách xử lý. Người bị phản ánh không được quyết, không được ký | Quyết định, thư trả lời đã ký | | Q-KHIEUNAI
+B7 | NGUOI | B6 | Trả lời và theo dõi | HCNS | Thư đã ký | Trao đổi riêng; đặt mốc hỏi lại | Đã trả lời, mốc theo dõi | Có ngày trả lời | Người phản ánh
+"""
+cot_ket_qua = ["Mã vụ", "Đơn vị", "Loại vụ", "Ngày nhận", "Trạng thái xác minh", "Người quyết", "Ngày trả lời", "Mốc theo dõi"]
+vi_du = "KN-THU-01: mâu thuẫn ca làm; xác minh 2 bên; trả lời sau 5 ngày làm việc (đề xuất)."
+chuyen = ["08B: khi có căn cứ vi phạm nội quy"]
+
+[[luong]]
+ma = "08B"
+ten = "Kỷ luật lao động"
+anh_huong = 3
+rui_ro = 3
+mat = "M3"
+muc_tieu = "Chỉ xử lý khi đủ căn cứ, đúng trình tự, đúng hạn."
+doi_tuong = "Một vụ vi phạm"
+kich_hoat = "Có biên bản vi phạm hoặc kết luận xác minh"
+loai_tru = "Chưa có biên bản, chỉ cần nói chuyện thì vào 08G"
+cau_goi = ["Xử lý vi phạm nội quy của NS-THU-08"]
+tu_khoa = ["kỷ luật", "vi phạm nội quy", "biên bản vi phạm", "bồi thường thiệt hại", "sa thải"]
+ket_thuc = "Quyết định đã ký hoặc kết luận không xử lý"
+cho = "Nội quy lao động chưa xác nhận đã có hiệu lực; Skill kỷ luật chỉ mở sau khi quy chế ban hành"
+dau_vao = """
+Sự việc, ngày xảy ra, ngày phát hiện | Bắt buộc | Biên bản | Chữ, dd/mm/yyyy | Còn thời hiệu theo DL05 | Hỏi chị
+Nội quy đang hiệu lực | Bắt buộc | DL24 | Văn bản, điều | Đã đăng ký, đã phổ biến | Tự lấy
+"""
+buoc = """
+B1 | TU | - | Kiểm điều kiện xử lý | hr-xu-ly-ky-luat | Biên bản, nội quy | Xét thời hiệu, căn cứ, trường hợp không được xử lý | Kết luận được xử lý hay chưa | Có điều khoản nội quy cụ thể | HCNS | | Nội quy chưa hiệu lực: dừng, Bị chặn
+B2 | NHAP | B1 | Hồ sơ, thư mời họp | hr-xu-ly-ky-luat | Chứng cứ | Theo biểu mẫu BM-KL | Bộ hồ sơ họp | Đủ thành phần dự họp | HCNS
+B3 | NGUOI | B2 | Họp xử lý | Người có quyền | Hồ sơ, thư mời đã gửi | Nghe giải trình, lập biên bản | Biên bản họp có chữ ký | Đủ chữ ký hoặc lý do không ký | HCNS
+B4 | NHAP | B3 | Dự thảo quyết định | hr-xu-ly-ky-luat | Biên bản họp | Đúng hình thức đã họp | Quyết định nháp | Khớp biên bản | HCNS
+@SOAT|B5|B4
+@PHAPLY|B6|B5
+@QUYET|BQ|B6|Q-QUYET-NS|hình thức kỷ luật, mức bồi thường
+@KY|B7|BQ|Q-QD-KY
+@VANTHU|B8|B7
+"""
+cot_ket_qua = ["Mã vụ", "Mã nhân sự", "Điều nội quy", "Thời hiệu", "Ngày họp", "Hình thức", "Số quyết định"]
+vi_du = "KL-THU-01: nội quy chưa hiệu lực nên dừng ở B1, chuyển Bị chặn."
+chuyen = ["09A: khi chấm dứt hợp đồng"]
+
+[[luong]]
+ma = "08C"
+ten = "Ban hành nội quy, quy chế"
+anh_huong = 2
+rui_ro = 3
+muc_tieu = "Văn bản có hiệu lực, đủ bước lấy ý kiến, không mâu thuẫn văn bản khác."
+doi_tuong = "Một văn bản"
+kich_hoat = "Cần ban hành, sửa nội quy, quy chế, sổ tay"
+loai_tru = "Thông báo, tờ trình thường thì vào 10A"
+cau_goi = ["Ban hành nội quy lao động Bao bì", "Sửa quy chế chấm công"]
+tu_khoa = ["nội quy", "quy chế", "sổ tay", "ban hành quy định"]
+tu_khoa_tru = ["vi phạm"]
+ket_thuc = "Văn bản đã ký, có số, đã phổ biến"
+dau_vao = """
+Bản dự thảo | Bắt buộc | Chị hoặc DL24 | Tài liệu | Có phiên bản | Tự lấy
+Tình trạng nhóm đại diện đối thoại | Bắt buộc | DL25 | Có, chưa | Đúng công ty | Tự lấy
+"""
+buoc = """
+B1 | NHAP | - | Lộ trình, dự thảo | hr-ban-hanh-quy-che | Dự thảo, văn bản liên quan | Nêu văn bản bị ảnh hưởng | Lộ trình, dự thảo bản 1 | Đủ bước, đủ chứng cứ cần có | HCNS
+B2 | NGUOI | B1 | Lấy ý kiến người lao động | hr-doi-thoai-lao-dong | Dự thảo, hồ sơ đối thoại | Tổ chức lấy ý kiến thật, lập biên bản | Biên bản lấy ý kiến | Có chữ ký hai bên | HCNS
+B3 | NHAP | B2 | Bản cuối | hr-ban-hanh-quy-che | Góp ý | Ghi tiếp thu, không tiếp thu và lý do | Bản cuối | Mỗi góp ý có trả lời | HCNS
+@SOAT|B4|B3
+@PHAPLY|B5|B4
+@QUYET|BQ|B5|Q-QUYET-NS|ban hành, tiếp thu góp ý
+@KY|B6|BQ|Q-QD-KY
+@BANKY|B7|B6
+@VANTHU|B8|B7
+B9 | NGUOI | B8 | Đăng ký, phổ biến | HCNS | Văn bản đã ký | Đăng ký khi luật yêu cầu; phổ biến có ký nhận | Chứng cứ phổ biến | Danh sách ký nhận | Toàn đơn vị
+"""
+cot_ket_qua = ["Văn bản", "Đơn vị", "Bước", "Người làm", "Hạn", "Chứng cứ", "Trạng thái", "Ngày hiệu lực"]
+vi_du = "Quy chế thử: 9 bước, đang ở B2, còn 3 góp ý chưa trả lời."
+chuyen = ["08E: khi phổ biến cho nhân viên"]
+
+[[luong]]
+ma = "08D"
+ten = "Đối thoại, bầu đại diện, công đoàn"
+anh_huong = 2
+rui_ro = 2
+muc_tieu = "Cuộc đối thoại đúng thủ tục, cam kết có người theo dõi."
+doi_tuong = "Một kỳ đối thoại hoặc một cuộc bầu"
+kich_hoat = "Đến kỳ đối thoại, cần nhóm đại diện, ký thỏa ước"
+loai_tru = "Chỉ lấy ý kiến cho một quy chế thì vào 08C"
+cau_goi = ["Tổ chức đối thoại định kỳ Bao bì"]
+tu_khoa = ["đối thoại", "bầu đại diện", "thỏa ước", "công đoàn", "hội nghị người lao động"]
+ket_thuc = "Biên bản hai bên ký, bảng cam kết có hạn"
+dau_vao = """
+Danh sách lao động, tổ | Bắt buộc | DL12, DL25 | Số người | Đúng công ty | Tự lấy
+Nội dung cần đối thoại | Bắt buộc | Hai bên | Chữ | Gửi trước theo DL05 | Hỏi chị
+"""
+buoc = """
+B1 | NHAP | - | Bộ hồ sơ | hr-doi-thoai-lao-dong | Danh sách, nội dung | Lịch các bước theo tham số DL05 | Thông báo, giấy mời, mẫu biên bản | Đủ mốc gửi trước | HCNS
+@SOAT|B2|B1
+@PHAPLY|B3|B2
+@QUYET|BQ|B3|Q-QUYET-NS|nội dung và cam kết của công ty
+@KY|B4|BQ|Q-QD-KY
+B5 | NGUOI | B4 | Tổ chức | Hai bên | Hồ sơ đã ký | Ghi ý kiến, cam kết | Biên bản có chữ ký hai bên | Đủ thành phần | HCNS
+B6 | TU | B5 | Theo dõi cam kết | hr-dieu-phoi-viec | Biên bản | Mỗi cam kết một người, một hạn | Bảng cam kết | Không cam kết nào vô chủ | HCNS
+"""
+cot_ket_qua = ["Kỳ", "Đơn vị", "Nội dung", "Cam kết", "Người làm", "Hạn", "Kết quả"]
+vi_du = "Đối thoại thử: 4 nội dung, 2 cam kết, hạn 15/02/2027."
+
+[[luong]]
+ma = "08E"
+dung_chung = true
+ten = "Truyền thông nội bộ, vinh danh, giải đáp"
+anh_huong = 1
+rui_ro = 1
+muc_tieu = "Nhân viên nhận tin đúng, ngắn, theo văn bản đã ban hành."
+doi_tuong = "Một tin hoặc một câu hỏi"
+kich_hoat = "Cần thông báo ngắn, bản tin, khen thưởng, trả lời nhân viên"
+loai_tru = "Văn bản cần ký, đóng dấu thì vào 10A. Bài Facebook tuyển dụng thì vào 02F"
+cau_goi = ["Viết tin vinh danh nhân viên tháng", "Nhân viên hỏi thủ tục nghỉ cưới, trả lời giúp chị"]
+tu_khoa = ["vinh danh", "bản tin", "tin nội bộ", "nhân viên hỏi", "khen thưởng", "trả lời nhân viên", "thông báo cho nhân viên"]
+ket_thuc = "Tin được duyệt và phát, hoặc câu trả lời đã gửi"
+dau_vao = """
+Nội dung hoặc câu hỏi nguyên văn | Bắt buộc | Chị cho biết | Chữ | Có văn bản gốc | Hỏi chị
+Đơn vị của người nhận | Bắt buộc | Chị cho biết | Mã đơn vị | Đúng công ty | Hỏi chị
+"""
+buoc = """
+B1 | NHAP | - | Soạn tin, câu trả lời | hr-truyen-thong-noi-bo, hr-giai-dap-nhan-vien | Nội dung, văn bản đã ban hành | Quy định còn dự thảo thì không trả lời như đã áp dụng | Tin dưới 120 chữ hoặc bản tin | Có văn bản gốc | HCNS
+B2 | DUYET | B1 | Duyệt nội dung | HCNS | Bản nháp | Duyệt nội dung và người đứng tên | Quyết định | | Q-NOIBO
+B3 | NGUOI | B2 | Phát tin | HCNS | Bản đã duyệt | Chị gửi; AI không gửi | Đã gửi | Có giờ, kênh gửi | Nhân viên
+"""
+cot_ket_qua = ["Chủ đề", "Đơn vị nhận", "Văn bản gốc", "Người duyệt", "Kênh", "Giờ gửi"]
+vi_du = "Câu hỏi thử về nghỉ cưới: trả lời 80 chữ, dẫn văn bản gốc, chị gửi riêng."
+
+[[luong]]
+ma = "08F"
+ten = "Khảo sát gắn kết"
+anh_huong = 1
+rui_ro = 1
+muc_tieu = "Biết ba vấn đề chính và chọn hành động có người làm."
+doi_tuong = "Một đợt khảo sát"
+kich_hoat = "Đến kỳ khảo sát, cần hỏi thăm người ở lại, tổng hợp lý do nghỉ"
+loai_tru = "Phản ánh một vụ việc thì vào 08A"
+cau_goi = ["Làm khảo sát gắn kết quý 1", "Tổng hợp lý do nghỉ việc năm 2026"]
+tu_khoa = ["khảo sát", "gắn kết", "lý do nghỉ", "hỏi thăm nhân viên"]
+ket_thuc = "Báo cáo ẩn danh, hành động được chọn"
+dau_vao = """
+Mục đích, nhóm được hỏi | Bắt buộc | Chị cho biết | Chữ, đơn vị | Đủ số người để ẩn danh | Hỏi chị
+Câu trả lời | Bắt buộc ở bước phân tích | Biểu mẫu | Bảng | Đã bỏ tên, liên hệ | Hỏi chị tệp
+"""
+buoc = """
+B1 | NHAP | - | Bộ câu hỏi | hr-khao-sat-gan-ket | Mục đích | 10–12 câu, một câu mở, không hỏi thông tin nhận diện | Bộ câu hỏi | Không nhận ra được cá nhân | HCNS
+B2 | DUYET | B1 | Duyệt phát khảo sát | HCNS | Bộ câu hỏi | Duyệt câu hỏi, nhóm hỏi, hạn trả lời | Quyết định | | Q-NOIBO
+B3 | NGUOI | B2 | Phát và thu | HCNS | Biểu mẫu | Chị tạo biểu mẫu, gửi nhân viên | Tệp trả lời | Đủ số tối thiểu để ẩn danh | HCNS
+B4 | NHAP | B3 | Báo cáo | hr-khao-sat-gan-ket | Tệp trả lời ẩn danh | Nhóm ít người thì gộp, không nêu câu dễ lộ người | Báo cáo một trang, bảng hành động | Tỷ lệ trả lời có tử số, mẫu số | HCNS
+B5 | DUYET | B4 | Chọn hành động | Người có quyền | Báo cáo | Chọn hành động, người làm | Quyết định | | Q-PHUONGAN
+"""
+cot_ket_qua = ["Chủ đề", "Điểm", "Số trả lời", "Số được hỏi", "Vấn đề", "Hành động", "Người làm", "Hạn"]
+vi_du = "Khảo sát thử: 8/10 người trả lời; vấn đề số 1 là lịch ca báo muộn."
+
+[[luong]]
+ma = "08G"
+ten = "Hỗ trợ quản lý trò chuyện khó"
+anh_huong = 1
+rui_ro = 1
+muc_tieu = "Quản lý biết nói gì và ghi lại điều đã thống nhất."
+doi_tuong = "Một cuộc nói chuyện"
+kich_hoat = "Quản lý cần góp ý, hòa giải, giữ người giỏi"
+loai_tru = "Đã có biên bản vi phạm thì vào 08B. KPI thấp nhiều kỳ thì vào 07D"
+cau_goi = ["Chuẩn bị nói chuyện với nhân viên hay đi muộn"]
+tu_khoa = ["nói chuyện với", "góp ý nhân viên", "hòa giải", "giữ người", "đi muộn", "trò chuyện"]
+ket_thuc = "Buổi nói chuyện đã diễn ra, có ghi nhận"
+dau_vao = """
+Chuyện gì, với ai, muốn kết quả gì | Bắt buộc | Quản lý | Chữ, mã | Có sự việc cụ thể | Hỏi chị
+"""
+buoc = """
+B1 | NHAP! | - | Kịch bản | hr-ho-tro-quan-ly | Sự việc | Câu mở đầu, ba ý chính, cách đáp; không hứa về lương, kỷ luật | Kịch bản đọc trên điện thoại | Nói về việc, không nói về con người | Quản lý trực tiếp
+B2 | NGUOI | B1 | Nói chuyện và ghi nhận | Quản lý trực tiếp | Kịch bản | Quản lý trực tiếp nói | Mẫu ghi nhận, việc hẹn lại | Có ngày hẹn lại | HCNS
+"""
+cot_ket_qua = ["Mã nhân sự", "Mục tiêu buổi", "Đã thống nhất", "Ngày hẹn lại"]
+vi_du = "NS-THU-09: thống nhất báo trước khi đến muộn, hẹn lại sau 2 tuần."
+
+[[luong]]
+ma = "08H"
+ten = "Lao động đặc thù"
+anh_huong = 3
+rui_ro = 3
+mat = "M3"
+muc_tieu = "Lao động nữ, cao tuổi, chưa đủ 18, nước ngoài được xếp việc và hưởng quyền lợi đúng."
+doi_tuong = "Một nhân sự thuộc diện đặc thù"
+kich_hoat = "Có người thuộc diện, đổi việc, sắp hết giấy phép"
+loai_tru = "Hồ sơ hưởng bảo hiểm thì vào 06C"
+cau_goi = ["Kiểm quyền lợi lao động cao tuổi NS-THU-10"]
+tu_khoa = ["lao động nữ", "cao tuổi", "dưới 18", "người nước ngoài", "giấy phép lao động", "nuôi con nhỏ"]
+ket_thuc = "Phương án xếp việc được quyết, có mốc kế tiếp"
+dau_vao = """
+Mã nhân sự, diện, việc đang làm | Bắt buộc | DL12 | Mã, chữ | Đúng diện | Tự lấy một phần
+Ngày liên quan | Bắt buộc | Người lao động | dd/mm/yyyy | Có giấy tờ | Hỏi chị
+"""
+buoc = """
+B1 | NHAP | - | Bảng quyền lợi, mốc | hr-quan-ly-lao-dong-dac-thu | Diện, việc, ngày | Theo tham số DL05; nêu việc được làm, không được làm | Bảng quyền lợi, mốc kế | Có nguồn từng dòng | HCNS
+@PHAPLY|B2|B1
+B3 | DUYET | B2 | Quyết phương án | Người có quyền | Bảng quyền lợi | Quyết xếp việc, giờ làm | Quyết định | | Q-PHUONGAN
+B4 | NGUOI | B3 | Báo người lao động | HCNS | Quyết định | Trao đổi riêng | Xác nhận | Có ngày trao đổi | Người lao động
+"""
+cot_ket_qua = ["Mã nhân sự", "Diện", "Được làm", "Không được làm", "Quyền lợi", "Mốc kế", "Quyết định"]
+vi_du = "NS-THU-10: diện cao tuổi, không xếp ca nặng; xem lại hợp đồng trước ngày hết hạn."

@@ -1,0 +1,6 @@
+- Bán hàng cho doanh nghiệp: chỉ tính khi CV cho thấy khách là nhà máy, xưởng, đại lý, nhà phân phối hoặc công ty. Bán lẻ tại quầy, telesales cho khách cá nhân, chăm sóc khách không bán thì không tính.
+- CV có bán hàng mà không rõ khách là doanh nghiệp hay cá nhân: mức CHUA_RO, không phải TRAI.
+- Tên công ty, chức danh “Sales B2B” chưa đủ để coi là đã trực tiếp bán. Cần câu ghi việc đã làm.
+- Kết quả bán hàng: chép đủ đơn vị, kỳ đo, phạm vi cá nhân hay đội nhóm. Có bán hàng mà CV không ghi kết quả: CHUA_RO, không kết luận bán kém.
+- Mốc thời gian chép đúng như CV ghi, kèm tên công ty trên cùng dòng hoặc dòng liền kề. Không tự cộng số tháng, không tự điền tháng.
+- Tư duy tìm khách mới, sẵn sàng đi thị trường, đàm phán, động cơ, kỳ vọng thu nhập để dành cho sơ vấn. Không suy nơi ở thành khả năng đi thị trường.

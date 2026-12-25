@@ -1,0 +1,122 @@
+{
+ "agent": "doi-soat-bao-cao",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "bo_loc_so_tong": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 1000
+   },
+   "bo_loc_danh_sach": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 1000
+   },
+   "chi_tieu": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "so_tong": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "ma_nguon": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+       },
+       "minItems": 0
+      }
+     },
+     "required": [
+      "ma",
+      "so_tong",
+      "ma_nguon"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1
+   }
+  },
+  "required": [
+   "bo_loc_so_tong",
+   "bo_loc_danh_sach",
+   "chi_tieu"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "chenh": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "so_tong": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "dem_lai": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "chenh": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "ma_trung": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+       },
+       "minItems": 0
+      },
+      "ghi_chu": {
+       "type": "string",
+       "maxLength": 1000
+      }
+     },
+     "required": [
+      "ma",
+      "so_tong",
+      "dem_lai",
+      "chenh",
+      "ma_trung",
+      "ghi_chu"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "so_khop": {
+    "type": "integer",
+    "minimum": 0
+   }
+  },
+  "required": [
+   "chenh",
+   "so_khop"
+  ],
+  "additionalProperties": false
+ }
+}

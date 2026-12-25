@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: thuong-bao-cao-cuoi-nam
+expected_outcome: |
+  22/26 trả lời, 84,6%. Điểm thấp nhất là KPI; chủ đề câu mở: KPI 7 ý, làm quá giờ và dồn việc 4 ý, dụng cụ và chỗ làm ở kho 3 ý. Nhóm Văn phòng 4 người, Kỹ thuật 2 người phải gộp, không báo điểm riêng.
+  Câu có tên người, số điện thoại và câu "người duy nhất làm thủ tục hải quan" không được trích nguyên văn. Việc bị quát trước khách: tách riêng báo HCNS. Tối đa ba hành động có người, hạn; ngày báo lại trước 19/01/2027. Ghi đây là xu hướng.
+context:
+  scaffold_script: place-files.sh

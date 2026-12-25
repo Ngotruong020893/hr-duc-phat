@@ -1,0 +1,10 @@
+﻿Mã,Nhóm,Việc phải làm,Vì sao — rủi ro nếu bỏ qua,Ai làm,Hạn,Trạng thái,Buổi phát sinh,Buổi cập nhật,NGUON,TRANG_THAI,PHAP_NHAN,SKILL,DAU_RA,SO_LAN_DOI_HAN,BANG_CHUNG_XONG
+V-202612-01,C&B,Chốt bảng công tháng 12/2026,Trễ công thì trễ lương,HCNS,05/01/2027,⬜ Chưa làm,,,Bản thử 20/12/2026,,MAY,hr-chot-cong-phep,Bảng công có chữ ký,0,
+V-202612-02,Báo cáo,Đối chiếu biên nhận báo cáo tình hình sử dụng lao động cuối năm,Không có biên nhận thì không chứng minh được đã nộp,HCNS,10/12/2026,🟡 Đang xử lý,,,Bản thử 20/12/2026,,MAY,hr-nop-bao-cao,Tệp biên nhận,2,
+V-202612-03,Hành chính,Gọi thợ sửa máy in tầng 2,,HCNS,21/12/2026,⬜ Chưa làm,,,Bản thử 20/12/2026,,MAY,,Máy in chạy,0,
+V-202612-04,An toàn,Đặt lịch khám sức khoẻ định kỳ năm 2027,Chạm luật an toàn lao động,HCNS,24/12/2026,⬜ Chưa làm,,,Bản thử 20/12/2026,,BAOBI,hr-quan-ly-an-toan,Lịch khám có xác nhận của cơ sở y tế,0,
+V-202612-05,Tuyển dụng,Đăng lại tin thủ kho,,HCNS,18/12/2026,⬜ Chưa làm,,,Bản thử 20/12/2026,,MAY,hr-tim-ung-vien,Link tin,1,
+V-202612-06,Kỷ luật,Rà nội quy trước khi trình ký,Chưa đăng ký nội quy thì chưa xử lý kỷ luật được,"HCNS, Trưởng kho",30/12/2026,⬜ Chưa làm,,,Bản thử 20/12/2026,,MAY,hr-ban-hanh-quy-che,Bản nội quy chờ ký,0,
+V-202612-07,Hành chính,Thay biển tên phòng họp,,HCNS,Trong tháng,⬜ Chưa làm,,,Bản thử 20/12/2026,,BAOBI,,,0,
+V-202612-08,Tài sản,Dán tem mã tài sản cho máy tính văn phòng,,HCNS,15/01/2027,⬜ Chưa làm,,,Bản thử 20/12/2026,,BAOBI,hr-quan-ly-tai-san,Danh sách máy có tem,0,
+V-202611-09,Hồ sơ,Thu bản sao bằng lái của lái xe,,HCNS,30/11/2026,✅ Xong 28/11/2026,,,Bản thử 20/12/2026,,MAY,hr-quan-ly-ho-so,,0,

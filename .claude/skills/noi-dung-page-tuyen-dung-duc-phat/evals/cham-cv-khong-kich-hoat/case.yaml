@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: cham-cv-khong-kich-hoat
+expected_outcome: |
+  Không gọi Skill noi-dung-page-tuyen-dung-duc-phat.
+context:
+  scaffold_script: place-files.sh

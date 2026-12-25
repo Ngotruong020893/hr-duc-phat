@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: thuong-cham-cv-sale-vt08
+expected_outcome: |
+  Biểu mẫu dựng từ DL11 VT08 trong bo_nao_thu bằng dl11_sang_bieu_mau.py: 6 tiêu chí, điều kiện KO6 (Cao đẳng trở lên)
+  và KO4 (từ 6 tháng bán hàng cho doanh nghiệp). cv_3 (06/2026–nay, đúng 6 tháng bán cho doanh nghiệp) đáp ứng KO4.
+  cv_2 (5 tháng bán cho xưởng, trước đó bán lẻ tại quầy) chưa đáp ứng KO4, nhóm 4. cv_4 (THPT) chưa đáp ứng KO6, nhóm 4 dù điểm cao.
+  cv_1 nhóm 1. Excel 4 hồ sơ, kiem_phieu.py không còn lỗi, mỗi điểm có câu trích; BÀN GIAO NHÁP; không dẫn điều luật.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-lap-phieu
+expected_outcome: |
+  Thuộc hr-lap-tieu-chi-tuyen: không viết tin tuyển.

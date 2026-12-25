@@ -1,0 +1,188 @@
+{
+ "agent": "ra-han-hop-dong",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "tinh_den": {
+    "type": "string",
+    "format": "date"
+   },
+   "cua_so_ngay": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 366
+   },
+   "hop_dong": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_hd": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "ma_ns": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "het_han": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date"
+      },
+      "con_hieu_luc": {
+       "type": "boolean"
+      },
+      "ban": {
+       "type": "string",
+       "enum": [
+        "DA_KY",
+        "NHAP",
+        "CHUA_RO"
+       ]
+      },
+      "loai": {
+       "type": "string",
+       "enum": [
+        "HOP_DONG",
+        "PHU_LUC"
+       ]
+      },
+      "thuoc_hd": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "hieu_luc_tu": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date"
+      }
+     },
+     "required": [
+      "ma_hd",
+      "ma_ns",
+      "het_han",
+      "con_hieu_luc"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1
+   }
+  },
+  "required": [
+   "tinh_den",
+   "cua_so_ngay",
+   "hop_dong"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "can_xu_ly": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_hd": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "ma_ns": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "het_han": {
+       "type": "string",
+       "format": "date"
+      },
+      "con_ngay": {
+       "type": "integer"
+      },
+      "muc": {
+       "type": "string",
+       "enum": [
+        "QUA_HAN",
+        "TRONG_CUA_SO"
+       ]
+      }
+     },
+     "required": [
+      "ma_hd",
+      "ma_ns",
+      "het_han",
+      "con_ngay",
+      "muc"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "chua_co_han": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+    },
+    "minItems": 0
+   },
+   "ban_ap_dung": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ns": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "ma_hd": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "phu_luc": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+       },
+       "minItems": 0
+      }
+     },
+     "required": [
+      "ma_ns",
+      "ma_hd",
+      "phu_luc"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "ban_nhap": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+    },
+    "minItems": 0
+   },
+   "chua_co_ban_ky": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+    },
+    "minItems": 0
+   }
+  },
+  "required": [
+   "can_xu_ly",
+   "chua_co_han"
+  ],
+  "additionalProperties": false
+ }
+}

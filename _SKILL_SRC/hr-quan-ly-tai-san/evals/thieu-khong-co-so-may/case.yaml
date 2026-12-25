@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thieu-khong-co-so-may
+expected_outcome: |
+  Không có số máy: chụp ảnh, cấp mã nội bộ TS-BAOBI-IN-001 (hoặc mã tiếp theo theo script), dán tem, ghi tình trạng; ký nhận rồi mới ghi người giữ. Giá trị ghi chờ Kế toán, không ước. Không bịa số máy.

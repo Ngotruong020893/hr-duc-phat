@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thuong-soan-phieu-sau-tet
+expected_outcome: |
+  Phiếu 10–12 câu, đúng một câu mở, dưới 5 phút, có câu về KPI và điều kiện làm việc, an toàn ở kho; không hỏi tên, mã, sức khoẻ. Lời mời có mục đích, ẩn danh, hạn, ngày báo lại. Cách cài Google Form không thu email, không bắt đăng nhập. Không tự nói đã tạo Form.

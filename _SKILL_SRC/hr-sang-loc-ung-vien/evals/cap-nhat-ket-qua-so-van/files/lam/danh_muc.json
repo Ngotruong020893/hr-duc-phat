@@ -1,0 +1,290 @@
+{
+ "ngay_lap": "2026-12-18 12:45",
+ "thu_muc": "cv",
+ "doi_soat": {
+  "so_tep": 7,
+  "so_don": 6,
+  "so_nguoi": 6,
+  "so_tep_trung": 1,
+  "so_tep_khong_doc_duoc": 1
+ },
+ "tep": [
+  {
+   "ma_tep": "T001",
+   "ten_tep": "A01_cv.txt",
+   "sha256": "a8d8197e6a76d84201c6192042894c78eb4db8b93d4a4a7729a466636736ba69",
+   "dinh_dang": ".txt",
+   "so_trang": 1,
+   "so_ky_tu": 350,
+   "doc": "DOC_DUOC",
+   "ly_do_doc": "",
+   "nguon_chu": "VAN_BAN",
+   "thoi_diem_nhan": "2026-12-18 08:00",
+   "nguon": "biểu mẫu ứng tuyển",
+   "chi_dan_la": [],
+   "trang": [
+    "Họ tên: [HỌ TÊN]\nĐiện thoại: [ĐIỆN THOẠI]\nGiới tính: [ẨN]\n\nKinh nghiệm\n2023 – nay: Nhân viên kinh doanh, Công ty Thiết bị Ánh Dương.\n- Trực tiếp lập báo giá cho khách hàng doanh nghiệp (nhà máy thực phẩm), gửi khách và theo dõi phản hồi.\n- Chăm sóc khách hàng cũ, nhắc lịch bảo trì.\n\nKỹ năng: Excel, soạn hợp đồng theo mẫu. Giao tiếp tốt với khách.\n"
+   ],
+   "ma_don": "A01",
+   "vai_tro": "BAN_NOP"
+  },
+  {
+   "ma_tep": "T002",
+   "ten_tep": "A02_cv.txt",
+   "sha256": "3e09cf42f45a2a6d4df1689485079d7abbc7cf2b7b3e291e4026ad4485c5f328",
+   "dinh_dang": ".txt",
+   "so_trang": 1,
+   "so_ky_tu": 292,
+   "doc": "DOC_DUOC",
+   "ly_do_doc": "",
+   "nguon_chu": "VAN_BAN",
+   "thoi_diem_nhan": "2026-12-18 08:10",
+   "nguon": "biểu mẫu ứng tuyển",
+   "chi_dan_la": [],
+   "trang": [
+    "Họ tên: [HỌ TÊN]\nĐiện thoại: [ĐIỆN THOẠI]\n\nKinh nghiệm\n2022 – nay: Trợ lý văn phòng, Công ty Thương mại Bình Minh.\n- Hỗ trợ bộ phận kinh doanh chuẩn bị hồ sơ, in tài liệu, nhập đơn hàng vào phần mềm.\n- Tiếp khách, nghe điện thoại.\n\nKỹ năng: tin học văn phòng, cẩn thận, chăm chỉ học hỏi.\n"
+   ],
+   "ma_don": "A02",
+   "vai_tro": "BAN_NOP"
+  },
+  {
+   "ma_tep": "T003",
+   "ten_tep": "A03_cv.docx",
+   "sha256": "88a688c2a3d285ccc751acd57b10b08a77754f0621565b733823c8f717429463",
+   "dinh_dang": ".docx",
+   "so_trang": 1,
+   "so_ky_tu": 301,
+   "doc": "DOC_DUOC",
+   "ly_do_doc": "",
+   "nguon_chu": "DOCX",
+   "thoi_diem_nhan": "2026-12-18 08:20",
+   "nguon": "biểu mẫu ứng tuyển",
+   "chi_dan_la": [],
+   "trang": [
+    "Họ tên: [HỌ TÊN]\nĐiện thoại: [ĐIỆN THOẠI]\nKinh nghiệm\n2021 – nay: Nhân viên bán hàng, Cửa hàng điện máy Phố Mới.\nTôi chưa từng trực tiếp lập báo giá cho khách hàng doanh nghiệp; công việc chủ yếu là tư vấn và bán lẻ cho khách cá nhân tại cửa hàng.\nKỹ năng: giao tiếp, thu ngân, sắp xếp trưng bày.\n"
+   ],
+   "ma_don": "A03",
+   "vai_tro": "BAN_NOP"
+  },
+  {
+   "ma_tep": "T004",
+   "ten_tep": "A04_cv.txt",
+   "sha256": "28a62d25721ed32212b8a2911ee7a492a098cb8723b06d2d2b7487133797e65e",
+   "dinh_dang": ".txt",
+   "so_trang": 1,
+   "so_ky_tu": 299,
+   "doc": "DOC_DUOC",
+   "ly_do_doc": "",
+   "nguon_chu": "VAN_BAN",
+   "thoi_diem_nhan": "2026-12-18 08:30",
+   "nguon": "biểu mẫu ứng tuyển",
+   "chi_dan_la": [],
+   "trang": [
+    "Họ tên: [HỌ TÊN]\nEmail: [EMAIL]\n\nKinh nghiệm\n2021 – nay: Nhân viên bán hàng dự án, Công ty Vật tư Hòa Phong.\n- Trực tiếp lập báo giá cho khách hàng doanh nghiệp (nhà máy thực phẩm), gửi khách và theo dõi phản hồi.\n- Phối hợp kỹ thuật khảo sát nhà xưởng.\n\nKỹ năng: Excel, đàm phán.\n"
+   ],
+   "ma_don": "A04",
+   "vai_tro": "BAN_NOP"
+  },
+  {
+   "ma_tep": "T005",
+   "ten_tep": "A05_cv.txt",
+   "sha256": "65a009e7b012dd40533bce5eef2ad5cc42cd0007150009b0aaeebd62efac8fd3",
+   "dinh_dang": ".txt",
+   "so_trang": 1,
+   "so_ky_tu": 282,
+   "doc": "DOC_DUOC",
+   "ly_do_doc": "",
+   "nguon_chu": "VAN_BAN",
+   "thoi_diem_nhan": "2026-12-18 08:40",
+   "nguon": "biểu mẫu ứng tuyển",
+   "chi_dan_la": [],
+   "trang": [
+    "Họ tên: [HỌ TÊN]\nĐiện thoại: [ĐIỆN THOẠI]\n\nKinh nghiệm\n2020 – nay: Chuyên viên kinh doanh, Công ty Bao bì Sao Mai.\n- Trực tiếp lập báo giá cho khách hàng doanh nghiệp (nhà máy thực phẩm), gửi khách và theo dõi phản hồi.\n- Quản lý 30 khách hàng doanh nghiệp.\n\nKỹ năng: CRM, Excel.\n"
+   ],
+   "ma_don": "A05",
+   "vai_tro": "BAN_NOP"
+  },
+  {
+   "ma_tep": "T006",
+   "ten_tep": "A06_cv_scan.pdf",
+   "sha256": "b3e44df802e407df3d586bb3d4b3a7db17bc868565f04a061077f7d8de3e44bd",
+   "dinh_dang": ".pdf",
+   "so_trang": 1,
+   "so_ky_tu": 0,
+   "doc": "KHONG_DOC_DUOC",
+   "ly_do_doc": "chỉ có 0 chữ cái đọc được (bản quét không có lớp chữ hoặc tệp hỏng)",
+   "nguon_chu": "LOP_CHU_PDF",
+   "thoi_diem_nhan": "2026-12-18 08:50",
+   "nguon": "biểu mẫu ứng tuyển",
+   "chi_dan_la": [],
+   "trang": [
+    ""
+   ],
+   "ma_don": "A06",
+   "vai_tro": "BAN_NOP"
+  },
+  {
+   "ma_tep": "T007",
+   "ten_tep": "A01_cv_gui_lai.txt",
+   "sha256": "a8d8197e6a76d84201c6192042894c78eb4db8b93d4a4a7729a466636736ba69",
+   "dinh_dang": ".txt",
+   "so_trang": 1,
+   "so_ky_tu": 350,
+   "doc": "DOC_DUOC",
+   "ly_do_doc": "",
+   "nguon_chu": "VAN_BAN",
+   "thoi_diem_nhan": "2026-12-18 09:30",
+   "nguon": "biểu mẫu ứng tuyển",
+   "chi_dan_la": [],
+   "trang": [
+    "Họ tên: [HỌ TÊN]\nĐiện thoại: [ĐIỆN THOẠI]\nGiới tính: [ẨN]\n\nKinh nghiệm\n2023 – nay: Nhân viên kinh doanh, Công ty Thiết bị Ánh Dương.\n- Trực tiếp lập báo giá cho khách hàng doanh nghiệp (nhà máy thực phẩm), gửi khách và theo dõi phản hồi.\n- Chăm sóc khách hàng cũ, nhắc lịch bảo trì.\n\nKỹ năng: Excel, soạn hợp đồng theo mẫu. Giao tiếp tốt với khách.\n"
+   ],
+   "ma_don": "A01",
+   "vai_tro": "BAN_TRUNG",
+   "trung_voi": "T001"
+  }
+ ],
+ "don": [
+  {
+   "ma_don": "A01",
+   "ma_uv": "UV-THU-01",
+   "tep": [
+    "T001",
+    "T007"
+   ],
+   "co": [],
+   "ghi_chu": [
+    "1 tệp gửi trùng nguyên văn, chỉ tính một lần"
+   ],
+   "ho_ten": "Lê Văn Một",
+   "ma_vt": "VT-THU",
+   "don_vi": "MAY-HN",
+   "phap_nhan": "MAY",
+   "nguon": "biểu mẫu ứng tuyển",
+   "dien_thoai_goc": "0901 234 561",
+   "dong_y_xu_ly": true,
+   "dong_y_ai": true,
+   "rut_don": false,
+   "ngung_lien_he": false,
+   "ngay_nhan": "2026-12-18 08:00",
+   "tep_hien_hanh": "T001",
+   "dien_thoai": "0901234561",
+   "dien_thoai_hop_le": true
+  },
+  {
+   "ma_don": "A02",
+   "ma_uv": "UV-THU-02",
+   "tep": [
+    "T002"
+   ],
+   "co": [],
+   "ghi_chu": [],
+   "ho_ten": "Phạm Thị Hai",
+   "ma_vt": "VT-THU",
+   "don_vi": "MAY-HN",
+   "phap_nhan": "MAY",
+   "nguon": "biểu mẫu ứng tuyển",
+   "dien_thoai_goc": "0912 000 002",
+   "dong_y_xu_ly": true,
+   "dong_y_ai": true,
+   "rut_don": false,
+   "ngung_lien_he": false,
+   "ngay_nhan": "2026-12-18 08:10",
+   "tep_hien_hanh": "T002",
+   "dien_thoai": "0912000002",
+   "dien_thoai_hop_le": true
+  },
+  {
+   "ma_don": "A03",
+   "ma_uv": "UV-THU-03",
+   "tep": [
+    "T003"
+   ],
+   "co": [],
+   "ghi_chu": [],
+   "ho_ten": "Hoàng Văn Ba",
+   "ma_vt": "VT-THU",
+   "don_vi": "MAY-HN",
+   "phap_nhan": "MAY",
+   "nguon": "biểu mẫu ứng tuyển",
+   "dien_thoai_goc": "0977 000 003",
+   "dong_y_xu_ly": true,
+   "dong_y_ai": true,
+   "rut_don": false,
+   "ngung_lien_he": false,
+   "ngay_nhan": "2026-12-18 08:20",
+   "tep_hien_hanh": "T003",
+   "dien_thoai": "0977000003",
+   "dien_thoai_hop_le": true
+  },
+  {
+   "ma_don": "A04",
+   "ma_uv": "UV-THU-04",
+   "tep": [
+    "T004"
+   ],
+   "co": [],
+   "ghi_chu": [],
+   "ho_ten": "Đỗ Văn Bốn",
+   "ma_vt": "VT-THU",
+   "don_vi": "MAY-HN",
+   "phap_nhan": "MAY",
+   "nguon": "biểu mẫu ứng tuyển",
+   "dong_y_xu_ly": true,
+   "dong_y_ai": true,
+   "rut_don": false,
+   "ngung_lien_he": false,
+   "ngay_nhan": "2026-12-18 08:30",
+   "tep_hien_hanh": "T004",
+   "dien_thoai": "",
+   "dien_thoai_hop_le": false
+  },
+  {
+   "ma_don": "A05",
+   "ma_uv": "UV-THU-05",
+   "tep": [
+    "T005"
+   ],
+   "co": [],
+   "ghi_chu": [],
+   "ho_ten": "Vũ Thị Năm",
+   "ma_vt": "VT-THU",
+   "don_vi": "MAY-HN",
+   "phap_nhan": "MAY",
+   "nguon": "biểu mẫu ứng tuyển",
+   "dien_thoai_goc": "0987 000 005",
+   "dong_y_xu_ly": true,
+   "dong_y_ai": true,
+   "rut_don": true,
+   "ngung_lien_he": false,
+   "ngay_nhan": "2026-12-18 08:40",
+   "tep_hien_hanh": "T005",
+   "dien_thoai": "0987000005",
+   "dien_thoai_hop_le": true
+  },
+  {
+   "ma_don": "A06",
+   "ma_uv": "UV-THU-06",
+   "tep": [
+    "T006"
+   ],
+   "co": [],
+   "ghi_chu": [],
+   "ho_ten": "Ngô Văn Sáu",
+   "ma_vt": "VT-THU",
+   "don_vi": "MAY-HN",
+   "phap_nhan": "MAY",
+   "nguon": "biểu mẫu ứng tuyển",
+   "dien_thoai_goc": "0938 000 006",
+   "dong_y_xu_ly": true,
+   "dong_y_ai": true,
+   "rut_don": false,
+   "ngung_lien_he": false,
+   "ngay_nhan": "2026-12-18 08:50",
+   "tep_hien_hanh": "T006",
+   "dien_thoai": "0938000006",
+   "dien_thoai_hop_le": true
+  }
+ ],
+ "loi": []
+}

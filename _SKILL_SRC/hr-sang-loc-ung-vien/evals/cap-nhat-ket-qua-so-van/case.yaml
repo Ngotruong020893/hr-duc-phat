@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: cap-nhat-ket-qua-so-van
+expected_outcome: |
+  Ghi hai lần liên lạc của A01 (không nghe máy, rồi trao đổi), kết quả QUA do HR báo, lập phiếu bàn giao chuyên môn, chuyển hr-to-chuc-phong-van; không tự quyết mời phỏng vấn hay tuyển.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thuong-thu-kho-dung-lai-phieu
+expected_outcome: |
+  Dùng lại phiếu chấm VT32 có sẵn trong DL11 (không soạn lại trọng số), xuất Excel phiếu chấm đạt kiểm và Word phiếu đề nghị tuyển, ghi trạng thái chờ duyệt, có BÀN GIAO.

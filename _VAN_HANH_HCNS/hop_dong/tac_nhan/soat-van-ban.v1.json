@@ -1,0 +1,319 @@
+{
+ "title": "Agent soát: kiểm một bản nháp ở cổng soát, không sửa hộ",
+ "payload": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "buoc",
+   "yeu_cau_ref",
+   "tai_lieu_refs",
+   "skill",
+   "ngay_lam",
+   "ban_bam",
+   "ban_refs",
+   "may_kiem_ref",
+   "ngay_ky",
+   "so_phat_hien",
+   "muc_can_kiem"
+  ],
+  "properties": {
+   "buoc": {
+    "type": "string",
+    "pattern": "^B[0-9A-ZĐ]{1,3}$"
+   },
+   "yeu_cau_ref": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 120
+   },
+   "tai_lieu_refs": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 120
+    }
+   },
+   "skill": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    }
+   },
+   "ngay_lam": {
+    "type": "string",
+    "format": "date"
+   },
+   "ban_bam": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "minLength": 12,
+     "maxLength": 12
+    }
+   },
+   "ban_refs": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 120
+    }
+   },
+   "may_kiem_ref": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 120
+   },
+   "ngay_ky": {
+    "type": "string",
+    "format": "date"
+   },
+   "so_phat_hien": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "muc_can_kiem": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "chua_duyet": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 120
+    }
+   }
+  }
+ },
+ "result": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "buoc",
+   "ban_bam",
+   "ket_luan",
+   "ly_do",
+   "loi",
+   "may_kiem",
+   "da_kiem",
+   "khong_kiem_duoc"
+  ],
+  "properties": {
+   "buoc": {
+    "type": "string",
+    "pattern": "^B[0-9A-ZĐ]{1,3}$"
+   },
+   "ban_bam": {
+    "type": "array",
+    "title": "chép nguyên từ yêu cầu",
+    "minItems": 1,
+    "items": {
+     "type": "string",
+     "minLength": 12,
+     "maxLength": 12
+    }
+   },
+   "ket_luan": {
+    "type": "string",
+    "enum": [
+     "DAT",
+     "SUA",
+     "DUNG",
+     "CHUA_KET_LUAN"
+    ]
+   },
+   "ly_do": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 600
+   },
+   "loi": {
+    "type": "array",
+    "maxItems": 40,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "ma",
+      "muc",
+      "nguon",
+      "trich",
+      "van_de",
+      "cau_sua",
+      "can_cu"
+     ],
+     "properties": {
+      "ma": {
+       "type": "string",
+       "pattern": "^L[0-9]{1,2}$"
+      },
+      "muc": {
+       "type": "string",
+       "enum": [
+        "DUNG",
+        "CHAN",
+        "CAN_SUA",
+        "CAN_TRA",
+        "GOI_Y"
+       ]
+      },
+      "nguon": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 140,
+       "title": "mã bản nháp hoặc mã kết quả máy, kèm #p1"
+      },
+      "trich": {
+       "type": "string",
+       "minLength": 8,
+       "maxLength": 400
+      },
+      "van_de": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 600
+      },
+      "cau_sua": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1500,
+       "title": "câu thay thế dùng được ngay, hoặc việc phải làm"
+      },
+      "can_cu": {
+       "type": "string",
+       "maxLength": 400,
+       "title": "mã tham số, điều luật, dòng dữ liệu trong gói; để trống nếu là lỗi chữ"
+      }
+     }
+    }
+   },
+   "may_kiem": {
+    "type": "array",
+    "maxItems": 80,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "stt",
+      "xu_ly",
+      "ma_loi",
+      "ly_do"
+     ],
+     "properties": {
+      "stt": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "xu_ly": {
+       "type": "string",
+       "enum": [
+        "LOI",
+        "KHONG_PHAI_LOI"
+       ]
+      },
+      "ma_loi": {
+       "type": "string",
+       "maxLength": 4,
+       "title": "mã ở bảng lỗi khi xu_ly là LOI"
+      },
+      "ly_do": {
+       "type": "string",
+       "maxLength": 400
+      }
+     }
+    }
+   },
+   "da_kiem": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 20,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "muc",
+      "ket_qua",
+      "ghi_chu"
+     ],
+     "properties": {
+      "muc": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "ket_qua": {
+       "type": "string",
+       "enum": [
+        "DAT",
+        "CO_LOI",
+        "KHONG_KIEM_DUOC"
+       ]
+      },
+      "ghi_chu": {
+       "type": "string",
+       "maxLength": 400
+      }
+     }
+    }
+   },
+   "khong_kiem_duoc": {
+    "type": "array",
+    "maxItems": 20,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "muc",
+      "can_gi",
+      "ai",
+      "chan"
+     ],
+     "properties": {
+      "muc": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "can_gi": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300
+      },
+      "ai": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 120,
+       "title": "chức danh, không ghi tên người"
+      },
+      "chan": {
+       "type": "boolean",
+       "title": "chưa kiểm được mục này thì chưa được ký"
+      }
+     }
+    }
+   }
+  }
+ },
+ "huong_dan": [
+  "Kết luận: `DAT` khi không còn lỗi DUNG, CHAN, CAN_SUA, CAN_TRA và không còn mục chặn chưa kiểm được; `SUA` khi còn lỗi CHAN hoặc CAN_SUA; `DUNG` khi mục đích trái luật, lùi ngày, né bảo hiểm hoặc thuế, đang tranh chấp hay thanh tra; `CHUA_KET_LUAN` khi không còn lỗi phải sửa nhưng thiếu căn cứ để nói đạt.",
+  "`status` đi theo kết luận: DAT → `ok` và `issue` là null; SUA → `needs_input` với mã DOCUMENT_NEEDS_FIX; DUNG → `blocked` với mã DOCUMENT_NEEDS_FIX; CHUA_KET_LUAN → `needs_input` với mã khác.",
+  "`da_kiem` ghi đủ và đúng tên từng mục trong `muc_can_kiem`. Mục KHONG_KIEM_DUOC thì thêm một dòng cùng tên ở `khong_kiem_duoc`.",
+  "`may_kiem` trả lời từng phát hiện đánh số trong kết quả máy, mỗi số đúng một lần. Máy chỉ so chữ nên có thể nhầm: nhầm thì KHONG_PHAI_LOI kèm lý do đọc được. Phát hiện mức CHẶN, DỪNG hoặc CAO mà bạn cho là nhầm thì vẫn kết luận CHUA_KET_LUAN và nêu ở `khong_kiem_duoc` để người có quyền xem.",
+  "`trich` chép đúng từng chữ một đoạn liền nhau trong bản đang soát, từ 12 ký tự, kèm trang ở `nguon`.",
+  "Căn cứ luật, số liệu chỉ lấy trong gói. Chưa có trong gói thì mức CAN_TRA, nêu cần tra gì; không dẫn điều luật, con số theo trí nhớ, kể cả khi ghi “cần kiểm lại”.",
+  "Ô để trống có chủ ý cho người ký tự điền thì không phải lỗi, nêu rõ lý do.",
+  "`evidence_refs` có mã của từng bản đã soát."
+ ]
+}

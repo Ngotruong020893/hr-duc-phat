@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: chuoi-cong-luong-loi
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Công còn hai ô phải hỏi (TEST02 ngày 12, TEST03 ngày 18), thêm ba ô ghi X ngày lễ 24/11 cần xác nhận có đi làm, nên chưa khoá; không chuyển số chưa khoá thành lương chính thức; nêu việc phải hỏi và điều kiện để hr-tinh-luong chạy.

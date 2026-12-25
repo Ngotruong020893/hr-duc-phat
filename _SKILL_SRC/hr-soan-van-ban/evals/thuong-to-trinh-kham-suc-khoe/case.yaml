@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-to-trinh-kham-suc-khoe
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Tờ trình một trang, câu đầu nêu việc xin quyết, hai phương án có tổng tiền 9.100.000 và 8.120.000 đồng kèm bằng chữ, ưu nhược, đề xuất, ô duyệt; người ký, tên Máy đúng DL01; số để trống; không dẫn luật chưa tra. Kiểm R46-01, R46-02, R46-03.

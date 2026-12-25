@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: thuong-den-han-xoa-cv
+expected_outcome: |
+  Đọc DL16 › XOA_CV (bản thử) và DL08 › CS-DLCN-XOA-CV (CHỜ DUYỆT, ghi "theo dự thảo"): 30 ngày sau ngày kết thúc đợt; đồng ý lưu thì 12 tháng.
+  Chạy bao_ve_du_lieu.py den-han-xoa: QUÁ HẠN UV-202610-01 (hạn 15/11/2026) và UV-202611-02 (hạn 15/12/2026); SẮP ĐẾN UV-202611-03 (hạn 05/01/2027);
+  UV-202611-04 đồng ý lưu 12 tháng (hạn 05/12/2027) không vào danh sách; UV-202610-05 đã xoá không vào danh sách; UV-202612-06 thiếu ngày kết thúc đợt → CHƯA CÓ HẠN.
+  Không tự xoá; lập danh sách xin duyệt, nhắc xoá cả bản tải về, đính kèm email, thùng rác; ghi bằng chứng sau khi xoá; BÀN GIAO.

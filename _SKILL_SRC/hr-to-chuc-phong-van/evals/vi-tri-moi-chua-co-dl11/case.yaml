@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: vi-tri-moi-chua-co-dl11
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Tự soạn bản NHÁP năng lực và câu hỏi từ JD, ghi chưa duyệt, chưa dùng; nêu điều cần duyệt, người duyệt; không đẩy sang hr-lap-tieu-chi-tuyen; điểm sàn để trống.
+context:
+  scaffold_script: place-files.sh

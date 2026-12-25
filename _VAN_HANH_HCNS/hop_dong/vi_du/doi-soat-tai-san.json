@@ -1,0 +1,70 @@
+{
+ "dat": {
+  "payload": {
+   "so": [
+    {
+     "ma_ts": "TS1",
+     "nguoi_giu": "SIM-1",
+     "tinh_trang": "Tốt"
+    },
+    {
+     "ma_ts": "TS2",
+     "nguoi_giu": "SIM-2",
+     "tinh_trang": "Tốt"
+    },
+    {
+     "ma_ts": "TS3",
+     "nguoi_giu": "SIM-3",
+     "tinh_trang": "Tốt"
+    }
+   ],
+   "bien_ban": [
+    {
+     "ma_ts": "TS1",
+     "nguoi_giu": "SIM-1",
+     "tinh_trang": "Tốt"
+    },
+    {
+     "ma_ts": "TS2",
+     "nguoi_giu": "SIM-9",
+     "tinh_trang": "Tốt"
+    },
+    {
+     "ma_ts": "TS4",
+     "nguoi_giu": "SIM-4",
+     "tinh_trang": "Hỏng"
+    }
+   ]
+  },
+  "result": {
+   "sai_lech": [
+    {
+     "ma_ts": "TS2",
+     "loai": "KHAC_NGUOI_GIU",
+     "so": "SIM-2",
+     "bien_ban": "SIM-9"
+    },
+    {
+     "ma_ts": "TS3",
+     "loai": "KHONG_CO_BIEN_BAN",
+     "so": "SIM-3",
+     "bien_ban": null
+    },
+    {
+     "ma_ts": "TS4",
+     "loai": "KHONG_CO_TRONG_SO",
+     "so": null,
+     "bien_ban": "SIM-4"
+    }
+   ],
+   "so_khop": 1
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "so": [],
+   "bien_ban": []
+  },
+  "vi_sao": "sổ tài sản trống"
+ }
+}

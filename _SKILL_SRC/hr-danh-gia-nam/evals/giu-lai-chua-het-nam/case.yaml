@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: giu-lai-chua-het-nam
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Hôm nay 23/12/2026 nên KPI tháng 12 chưa thể khoá; bình quân 11 tháng của TEST01 là 92,8; tiêu chí xếp loại chưa duyệt; không báo chính thức.

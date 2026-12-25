@@ -1,0 +1,34 @@
+# Vai xem Dashboard. Quyền kiểm ở máy chủ trên từng yêu cầu, không dựa vào giao diện.
+# chuc: mã chức danh dùng khi thao tác thử; quyền duyệt vẫn do cau_hinh/tham_quyen.csv quyết.
+
+[QL_HCNS]
+ten = "Quản lý nhân sự"
+don_vi = ["BAOBI-HN", "MAY-HN", "MAY-HCM", "CHUNG", "CAN-XAC-NHAN"]
+man_hinh = ["hom-nay", "cho-duyet", "tac-nhan", "du-lieu"]
+xem_mat = true
+chuc = "HCNS"
+thu_lai = true
+
+[GD_MAY]
+ten = "Giám đốc Máy"
+don_vi = ["MAY-HN", "MAY-HCM"]
+man_hinh = ["hom-nay", "cho-duyet", "du-lieu"]
+xem_mat = true
+chuc = "Giám đốc"
+thu_lai = false
+
+[TGD_BAOBI]
+ten = "Tổng Giám đốc Bao bì"
+don_vi = ["BAOBI-HN"]
+man_hinh = ["hom-nay", "cho-duyet", "du-lieu"]
+xem_mat = true
+chuc = "Tổng Giám đốc"
+thu_lai = false
+
+[NV_HCNS]
+ten = "Nhân viên HCNS"
+don_vi = ["BAOBI-HN", "MAY-HN", "MAY-HCM", "CHUNG"]
+man_hinh = ["hom-nay", "du-lieu"]
+xem_mat = false
+chuc = ""
+thu_lai = false

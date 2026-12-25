@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-thue-mot-nguoi
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Giảm trừ và biểu thuế lấy ở DL05 tại 08/01/2027; thu nhập tính thuế = 30 − 2,1 − giảm trừ bản thân − 1 người phụ thuộc = 6,2 triệu; bậc 1 thuế suất 5% ra 310.000 đồng; nêu mã tham số. Kiểm R31-01, R31-02.

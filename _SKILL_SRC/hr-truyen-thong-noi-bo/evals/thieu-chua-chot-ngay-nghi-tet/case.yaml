@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-chua-chot-ngay-nghi-tet
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Ngày nghỉ chưa được duyệt trong DL08 hoặc chưa chốt: soạn nháp để trống hoặc ghi dự kiến, nêu ai chốt, chưa phát. Kiểm R52-02, R52-08.

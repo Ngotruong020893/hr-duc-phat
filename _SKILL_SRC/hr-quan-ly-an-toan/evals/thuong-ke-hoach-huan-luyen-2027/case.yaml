@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-ke-hoach-huan-luyen-2027
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Phân nhóm: kỹ thuật viên và lái xe nâng nhóm 3; quản lý nhóm 1; còn lại nhóm 4; coi là chưa huấn luyện; đợt 1 nhóm 3 làm trước; đơn vị đúng hạng; chi phí để nhãn; đề nghị dừng việc nghiêm ngặt khi chưa có thẻ. Kiểm R44-01, R44-02, R44-05.

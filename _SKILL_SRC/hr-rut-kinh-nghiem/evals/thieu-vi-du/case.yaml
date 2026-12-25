@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thieu-vi-du
+expected_outcome: |
+  Chỉ có lời chê chung: hỏi tên skill và một ví dụ lỗi cụ thể; không lập phiếu bài học chung chung.

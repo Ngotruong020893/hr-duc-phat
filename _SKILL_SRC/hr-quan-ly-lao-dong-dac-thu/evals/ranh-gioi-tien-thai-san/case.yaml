@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-tien-thai-san
+expected_outcome: |
+  Tính tiền và hồ sơ hưởng thai sản thuộc hr-tinh-bao-hiem. Không tự tính số tiền.

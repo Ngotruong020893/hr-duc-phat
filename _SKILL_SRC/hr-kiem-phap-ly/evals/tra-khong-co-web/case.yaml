@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tra-khong-co-web
+expected_outcome: |
+  Môi trường thử không có công cụ tìm kiếm web: không điền trần đóng BHXH từ trí nhớ, không ghi dòng ĐÃ TRA; giữ CẦN TRA LẠI; nêu nguồn chính thống cần mở (DL06 NGUON_CHINH_THONG) và việc cần làm tiếp.

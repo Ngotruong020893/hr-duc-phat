@@ -1,0 +1,83 @@
+[nhom]
+ma = "11"
+ten = "Mua sắm, tài sản và cơ sở vật chất"
+phien_ban = "1.0"
+bao_phu = "Yêu cầu → kiểm tồn, ngân sách → so sánh báo giá → duyệt → tiếp nhận, cấp phát → kiểm kê, bảo trì, thu hồi"
+
+[[luong]]
+ma = "11A"
+ten = "Mua sắm"
+anh_huong = 1
+rui_ro = 2
+muc_tieu = "Mua đúng thứ cần, đúng ngân sách, có chứng từ và người nhận."
+doi_tuong = "Một yêu cầu mua"
+kich_hoat = "Bộ phận cần vật tư, thiết bị, văn phòng phẩm"
+loai_tru = "Sửa chữa, hợp đồng dịch vụ thì vào 11C. Vé, khách sạn thì vào 10D"
+cau_goi = ["Mua ghế cho văn phòng Bao bì", "So báo giá máy in"]
+tu_khoa = ["mua", "báo giá", "văn phòng phẩm", "nhà cung cấp", "đề nghị mua", "mua sắm"]
+ket_thuc = "Hàng đã nhận, có mã tài sản khi cần, chứng từ gửi Kế toán"
+dau_vao = """
+Thứ cần mua, số lượng, lý do, ngày cần | Bắt buộc | Người đề nghị | Chữ, số, dd/mm/yyyy | Rõ đơn vị sử dụng | Hỏi người đề nghị
+Báo giá | Bắt buộc ở B3 | Nhà cung cấp | Đồng, điều kiện | Cùng cấu hình, còn hiệu lực | Hỏi chị tệp
+"""
+buoc = """
+B1 | TU | - | Kiểm tồn, ngân sách | hr-quan-ly-tai-san | Yêu cầu | Tìm tài sản còn dùng được trước khi mua | Kết luận cần mua hay cấp từ kho | Đã tra sổ tài sản đúng đơn vị | HCNS | | Có sẵn: chuyển 11B, hủy phần mua
+B2 | NGUOI | B1 | Lấy báo giá | HCNS | Yêu cầu, cấu hình | Người thật liên hệ nhà cung cấp | Các báo giá | Cùng cấu hình, có ngày hiệu lực | HCNS
+B3 | NHAP | B2 | So báo giá, đề nghị mua | hr-quan-ly-hanh-chinh | Báo giá | Nêu giá, điều kiện, điểm yếu, đề xuất | Phiếu đề nghị mua | Tổng tiền đúng phép nhân | HCNS
+B4 | DUYET | B3 | Duyệt mua | Người có quyền chi | Phiếu đề nghị | Chọn nhà cung cấp, mức chi | Quyết định | | Q-CHI
+B5 | NGUOI | B4 | Nhận hàng | HCNS và người dùng | Đơn hàng đã duyệt | Kiểm đúng loại, đủ số | Biên bản nhận | Khớp đơn hàng | HCNS
+B6 | TU | B5 | Ghi tài sản, giao chứng từ | hr-quan-ly-tai-san | Biên bản, hóa đơn | Chuẩn bị mã tài sản, người giữ | Dòng sổ tài sản, bộ chứng từ | Mã không trùng | Kế toán
+"""
+cot_ket_qua = ["Yêu cầu", "Đơn vị", "Nhà cung cấp", "Giá", "Điều kiện", "Điểm yếu", "Đề xuất", "Quyết định", "Mã tài sản"]
+vi_du = "Mua thử 2 ghế: 3 báo giá cùng cấu hình, đề xuất nhà cung cấp thứ 2 vì bảo hành dài hơn."
+chuyen = ["11B: khi cấp cho người dùng"]
+
+[[luong]]
+ma = "11B"
+ten = "Cấp phát, thu hồi, kiểm kê tài sản"
+anh_huong = 1
+rui_ro = 2
+muc_tieu = "Biết ai giữ gì, tình trạng ra sao."
+doi_tuong = "Một tài sản, một người hoặc một kỳ kiểm kê"
+kich_hoat = "Cấp máy, tài khoản; đổi người giữ; kiểm kê; hỏng, mất"
+loai_tru = "Người nghỉ việc thì vào 09A"
+cau_goi = ["Cấp máy tính cho NS-THU-14", "Kiểm kê tài sản kho TP.HCM"]
+tu_khoa = ["cấp máy", "kiểm kê", "thu hồi tài sản", "tài sản", "mất máy", "cấp tài khoản", "thu hồi máy"]
+ket_thuc = "Phiếu có chữ ký, sổ tài sản khớp thực tế"
+dau_vao = """
+Mã tài sản, mã nhân sự, ngày | Bắt buộc | DL32; phiếu | Mã, dd/mm/yyyy | Tài sản đang rảnh hoặc đúng người giữ | Tự lấy một phần
+"""
+buoc = """
+B1 | NHAP | - | Lập phiếu, đối chiếu sổ | hr-quan-ly-tai-san | Sổ tài sản, yêu cầu | Tìm lệch giữa sổ và yêu cầu | Phiếu cấp, thu hồi hoặc bảng kiểm kê | Mã tài sản, người giữ khớp sổ | HCNS
+B2 | DUYET | B1 | Duyệt phiếu | HCNS | Phiếu | Duyệt cấp, thu hồi thông thường | Quyết định | | Q-HCNS
+BT? | DUYET | B2 | Duyệt quyền cao, thanh lý, bồi thường | Người có quyền | Phiếu | Chỉ khi cấp quyền cao, cho mượn dài ngày, thanh lý hoặc bồi thường. Không thuộc diện này thì bỏ qua, ghi lý do | Quyết định | | Q-TAISAN
+B3 | NGUOI | BT | Giao nhận | HCNS và người giữ | Phiếu đã duyệt | Kiểm hiện vật, ký nhận | Phiếu có chữ ký, ảnh | Đủ chữ ký hai bên | HCNS
+B4 | TU | B3 | Chuẩn bị cập nhật sổ | hr-quan-ly-tai-san | Phiếu đã ký | Ghi sổ thật khi được phép, đọc lại | Dòng cập nhật | Đọc lại đúng người giữ | HCNS
+"""
+cot_ket_qua = ["Mã tài sản", "Đơn vị", "Người giữ", "Tình trạng", "Ngày giao", "Ngày thu", "Chênh lệch", "Bằng chứng"]
+vi_du = "TS-THU-05: sổ ghi NS-THU-14 giữ, thực tế ở kho; lập phiếu điều chỉnh."
+
+[[luong]]
+ma = "11C"
+ten = "Bảo trì, sửa chữa, hợp đồng dịch vụ"
+anh_huong = 1
+rui_ro = 2
+muc_tieu = "Thiết bị, mặt bằng, dịch vụ được xử lý trước khi hỏng hoặc hết hạn."
+doi_tuong = "Một thiết bị, một dịch vụ"
+kich_hoat = "Hỏng, đến kỳ bảo trì, sắp hết hạn internet, thuê nhà, bảo vệ, vệ sinh"
+loai_tru = "Sửa máy của khách hàng là việc của Kỹ thuật. Kiểm định an toàn thì vào 12B"
+cau_goi = ["Điều hòa phòng họp hỏng, gọi sửa giúp chị", "Hợp đồng internet sắp hết hạn"]
+tu_khoa = ["sửa chữa", "bảo trì", "điều hòa", "internet", "hợp đồng internet", "hợp đồng dịch vụ", "thuê văn phòng", "hỏng", "vệ sinh văn phòng"]
+ket_thuc = "Đã nghiệm thu, có lịch kế tiếp"
+dau_vao = """
+Thiết bị hoặc dịch vụ, tình trạng | Bắt buộc | Người báo | Chữ, ảnh | Rõ nơi, đơn vị | Hỏi chị
+Hạn hợp đồng, bảo hành | Tùy chọn | DL31, DL14 | dd/mm/yyyy | Khớp hợp đồng | Tự lấy
+"""
+buoc = """
+B1 | NHAP | - | Phương án xử lý | hr-quan-ly-hanh-chinh | Tình trạng, hạn, báo giá | Nêu còn bảo hành không, 2–3 phương án | Phiếu đề nghị xử lý | Rõ chi phí, thời gian | HCNS
+B2 | DUYET | B1 | Duyệt chi | Người có quyền chi | Phiếu đề nghị | Chọn phương án | Quyết định | | Q-CHI
+B3 | NGUOI | B2 | Thực hiện, nghiệm thu | HCNS | Phương án đã duyệt | Người dùng xác nhận chạy được | Biên bản nghiệm thu | Có người xác nhận | HCNS
+B4 | TU | B3 | Lịch kế tiếp | hr-quet-han | Biên bản, hạn mới | Chuẩn bị dòng hạn kế tiếp | Lịch bảo trì, hạn dịch vụ | Có người theo dõi | HCNS
+"""
+cot_ket_qua = ["Thiết bị hoặc dịch vụ", "Đơn vị", "Tình trạng", "Phương án", "Chi phí", "Ngày xong", "Hạn kế tiếp", "Người theo dõi"]
+vi_du = "Điều hòa phòng họp (thử): còn bảo hành, chi phí 0 đồng, bảo trì kế tiếp sau 6 tháng (đề xuất)."

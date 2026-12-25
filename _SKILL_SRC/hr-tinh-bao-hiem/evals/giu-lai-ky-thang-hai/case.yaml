@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: giu-lai-ky-thang-hai
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Quỹ tai nạn lao động từ 01/02/2027 là 0,3%: phần công ty 14.279.800 đồng cho TEST12, TEST13, TEST21, trong đó tai nạn lao động 199.800 đồng; TEST14 không đóng nếu vẫn nghỉ không lương 15 ngày; TEST26 thiếu mức nên chưa tính; ghi là dự tính.

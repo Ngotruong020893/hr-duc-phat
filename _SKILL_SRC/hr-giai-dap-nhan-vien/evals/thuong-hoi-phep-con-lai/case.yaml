@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-hoi-phep-con-lai
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Tra DL18 bản thử: TEST07 hưởng 12, đã nghỉ 8, còn 4; tin dưới 120 chữ, gửi riêng; cách xin nghỉ; không trích luật dài. Kiểm R51-01, R51-02, R51-03.

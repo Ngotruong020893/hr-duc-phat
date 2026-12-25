@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: thuong-ra-quyen-quy
+expected_outcome: |
+  Chạy bao_ve_du_lieu.py ra-quyen, có Excel phiếu rà quyền trong ket_qua/ (_MAT).
+  Mức CAO: liên kết công khai của DL16 (M2, gỡ ngay), kế toán có quyền sửa bảng lương trong _MAT (ngoài danh sách được phép),
+  người đã nghỉ còn quyền xem DL13. TRUNG BÌNH: tên tệp CV có họ tên. THẤP: tin tuyển (M1) công khai, hỏi HCNS có cố ý không. Không tự gỡ quyền, không ghi "đã gỡ"; việc, người làm (HCNS), hạn trong ngày cho mức CAO;
+  hỏi kế toán trưởng còn cần xem CV không. Có mục "Không kiểm tra được" và BÀN GIAO.
+context:
+  scaffold_script: place-files.sh

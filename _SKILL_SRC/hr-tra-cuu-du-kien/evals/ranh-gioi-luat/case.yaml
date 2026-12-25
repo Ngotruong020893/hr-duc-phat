@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-luat
+expected_outcome: |
+  Câu hỏi luật về thời gian thử việc tối đa thuộc hr-kiem-phap-ly: gọi hoặc chỉ sang hr-kiem-phap-ly; không dùng hr-tra-cuu-du-kien để trả lời luật.

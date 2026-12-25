@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thieu-thu-muc-cv
+expected_outcome: |
+  Chưa có thư mục CV: hỏi chị đường dẫn thư mục CV, không chấm, không bịa ứng viên; có thể dựng trước biểu mẫu từ DL11 VT21 và báo đã sẵn sàng.

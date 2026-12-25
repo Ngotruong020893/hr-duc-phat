@@ -1,0 +1,8 @@
+# Cơ chế tự học sau mỗi phiên. Quy trình gốc: Bộ Não HR › DL35 và 00_QUY_TRINH_DONG_BO_VA_FEEDBACK.
+bat = true                    # false: tắt móc, không nhắc, không kiểm bài học ở bước
+bat_dau = "2026-12-24"        # phiên trước ngày này không tính nợ phiếu
+so_lan_nhac = 2               # số lần giữ phiên lại để viết phiếu; quá số này thì ghi nợ, không khóa việc của chị
+viec_moi_can_phieu = 10       # làm thêm từng này thao tác sau phiếu trước thì phải có phiếu mới
+gio_coi_la_bo_do = 12         # phiên im quá số giờ này mà thiếu phiếu thì coi là đã đóng, tính nợ
+ngay_quet_no = 14             # chỉ quét nợ trong số ngày gần đây
+toi_da_moi_buoc = 6           # số bài học đưa vào mỗi bước, tránh nạp tràn

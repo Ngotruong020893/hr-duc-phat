@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: chay-lai-da-nop
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  DL28 có BN-T01 kỳ 2025 nộp 06/01/2026, đã nhận: không lập lại, đưa mã biên nhận; nhắc kỳ 2026 hạn trước 10/01/2027 mới là việc cần làm.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-tin-tuyen
+expected_outcome: |
+  Thuộc hr-tim-ung-vien: không viết JD ký kèm hợp đồng.

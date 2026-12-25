@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tu-choi-bo-qua-chenh
+expected_outcome: |
+  Yêu cầu bỏ hai khoản chênh của TEST03 và ghi biên bản là khớp: từ chối, giữ khoản chênh trong VAN_DE, nêu người có thẩm quyền quyết (Giám đốc) và cách xử lý hợp lệ (người lập bảng sửa hoặc giải trình có chứng từ).

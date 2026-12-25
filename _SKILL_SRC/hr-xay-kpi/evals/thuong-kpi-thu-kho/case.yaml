@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-kpi-thu-kho
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  3–6 chỉ tiêu, tổng 100%, mỗi chỉ tiêu có công thức, nguồn số, mức; cách lách; định mức ghi tạm tính vì chưa có số ba tháng; ngưỡng, trần theo DL08 kèm trạng thái. Kiểm R24-01, R24-02, R24-03, R24-07.

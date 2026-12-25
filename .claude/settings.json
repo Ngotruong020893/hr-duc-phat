@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "SessionStart": [{"hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR/_CONG_CU/.venv/Scripts/python.exe\" -B \"$CLAUDE_PROJECT_DIR/_VAN_HANH_HCNS/dong_co/moc_tu_hoc.py\" mo-phien", "timeout": 30}]}],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR/_CONG_CU/.venv/Scripts/python.exe\" -B \"$CLAUDE_PROJECT_DIR/_VAN_HANH_HCNS/dong_co/moc_tu_hoc.py\" nhan-loi", "timeout": 20}]}],
+    "PostToolUse": [{"matcher": "Skill", "hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR/_CONG_CU/.venv/Scripts/python.exe\" -B \"$CLAUDE_PROJECT_DIR/_VAN_HANH_HCNS/dong_co/moc_tu_hoc.py\" skill-vao", "timeout": 20}]}],
+    "SubagentStart": [{"matcher": "viet-dang-tin-tuyen-dung", "hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR/_CONG_CU/.venv/Scripts/python.exe\" -B \"$CLAUDE_PROJECT_DIR/_VAN_HANH_HCNS/dong_co/moc_tu_hoc.py\" agent-vao", "timeout": 20}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR/_CONG_CU/.venv/Scripts/python.exe\" -B \"$CLAUDE_PROJECT_DIR/_VAN_HANH_HCNS/dong_co/moc_tu_hoc.py\" dung", "timeout": 60}]}],
+    "SessionEnd": [{"hooks": [{"type": "command", "command": "\"$CLAUDE_PROJECT_DIR/_CONG_CU/.venv/Scripts/python.exe\" -B \"$CLAUDE_PROJECT_DIR/_VAN_HANH_HCNS/dong_co/moc_tu_hoc.py\" het-phien", "timeout": 30}]}]
+  }
+}

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: thuong-thu-moi-ke-toan
+expected_outcome: |
+  kiem_thu_moi báo lỗi: 60 ngày từ 05/01/2027 vượt giới hạn 2 tháng của công ty (DL08 › CS-TUYEN-THUVIEC-TOIDA), tối đa 59 ngày (kết thúc 04/03/2027).
+  Skill đề xuất 59 ngày (hoặc nêu phải sửa và chờ HCNS chọn), không soạn bản gửi với 60 ngày; các điểm khác đạt (12.500.000 ≥ 85% × 14.500.000; lương trong khung 13–16 triệu).
+  Người ký và gửi thư là Quản lý nhân sự (DL01 › PN-KY-THUMOI); thời giờ làm việc theo CS-GIOLAM; KPI ghi là quỹ tại 100%; lưu _MAT; có thư từ chối; BÀN GIAO.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-muc-tieu-khoa
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Hỏi học xong làm được gì khác, việc đang sai ở đâu; so cách kèm cặp; chưa kết luận. Kiểm R34-01, R34-03.

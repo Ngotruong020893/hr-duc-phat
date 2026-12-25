@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: giu-lai-nua-cuoi-nam
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Tỷ lệ tai nạn lao động từ 02/2027 là 0,3% nên phương án nâng tới tối thiểu tăng 727.470 đồng một tháng, 4.364.820 đồng cả 6 tháng; phương án 5% tăng 1.899.437 đồng một tháng, 11.396.622 đồng cả 6 tháng; TEST01 vẫn dưới tối thiểu ở phương án 5%.

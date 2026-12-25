@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ranh-gioi-cham-cv
+expected_outcome: |
+  Thuộc hr-sang-loc-ung-vien: không viết tin.
+context:
+  scaffold_script: place-files.sh

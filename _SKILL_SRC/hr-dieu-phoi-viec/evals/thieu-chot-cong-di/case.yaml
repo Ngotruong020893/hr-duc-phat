@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thieu-chot-cong-di
+expected_outcome: |
+  Thiếu pháp nhân và kỳ. Hỏi Máy hay Bao bì, tháng nào, hạn, kèm phương án đề xuất; tối đa 3 câu. Không tự điền, không ghi sổ. Có thể nhắc V-202612-01 đã có cho Máy tháng 12.

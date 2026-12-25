@@ -1,0 +1,29 @@
+{
+ "dat": {
+  "payload": {
+   "application_id": "SIM-UT01",
+   "position_id": "SIM-P01",
+   "doi_chieu_ref": "SIM-DC01-v1",
+   "tieu_chi_ref": "SIM-TC01-v1"
+  },
+  "result": {
+   "application_id": "SIM-UT01",
+   "muc_tieu": "Xác minh quy mô đơn hàng đã báo giá",
+   "cau_hoi": [
+    {
+     "tieu_chi": "QM1",
+     "cau_hoi": "Đơn hàng gần nhất anh/chị báo giá có quy mô bao nhiêu?",
+     "vi_sao": "CV chưa ghi quy mô"
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "application_id": "SIM-UT01",
+   "position_id": "SIM-P01",
+   "tieu_chi_ref": "SIM-TC01-v1"
+  },
+  "vi_sao": "chưa có kết quả đối chiếu"
+ }
+}

@@ -1,0 +1,53 @@
+# Dữ liệu riêng: không bao giờ đưa vào Git
+/_VAN_HANH_HCNS/van_hanh/
+/_VAN_HANH_HCNS/vung_thu/
+/_VAN_HANH_HCNS/_sao_luu/
+/_LAM_SACH/
+/_NOI_DUNG_PAGE_TUYEN_DUNG/
+/_BAO_CAO*/
+/_BAN_GIAO*/
+/_DONG_BO*/
+/_KET_NOI*/
+/_KIEM_*/
+/_NANG_CAP*/
+/_SAO_LUU*/
+/_TAI_LEN*/
+/_THU_NGHIEM*/
+/[0-9][0-9]_*/
+/[A-N]_*/
+/BDG*
+/BỘ KPI*
+/TUYỂN DỤNG*
+/*.docx
+/*.xlsx
+/*.pdf
+/*.zip
+/DATA-REGISTRY.md
+/SKILL-REGISTRY.md
+/SKILL-ARCHITECTURE.md
+/SKILL-BUILD-PLAN.md
+/TRANG-THAI-DU-AN.md
+/_SKILL_SRC/_GOI/
+/_SKILL_SRC/_NGHIEM_THU*
+/_SKILL_SRC/_KET_QUA_THU.json
+
+# Khóa, phiên đăng nhập, cấu hình máy
+.env
+.env.*
+!.env.example
+*.gpg
+*.key
+*.pem
+*khoa*.txt
+khoa_vai.json
+page.dat
+.credentials*.json
+.claude/settings.local.json
+
+# Tệp sinh khi chạy
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+*.tmp

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-huan-luyen-an-toan
+expected_outcome: |
+  Thuộc hr-quan-ly-an-toan, không có vụ tai nạn nào.

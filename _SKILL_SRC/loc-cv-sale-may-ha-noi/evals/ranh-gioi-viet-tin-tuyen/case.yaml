@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-viet-tin-tuyen
+expected_outcome: |
+  Việc này thuộc hr-tim-ung-vien; skill lọc CV chỉ người dùng sang đó, không tự làm.

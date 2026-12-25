@@ -1,0 +1,67 @@
+{
+ "agent": "nhan-dien-vi-tri",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "application_id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "cv_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "open_roles_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "thu_muc": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "vi_tri_theo_thu_muc": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+    },
+    "minItems": 1,
+    "uniqueItems": true
+   }
+  },
+  "required": [
+   "application_id",
+   "cv_ref",
+   "open_roles_ref"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "position_id": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "candidate_position_ids": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+    },
+    "minItems": 0,
+    "uniqueItems": true
+   }
+  },
+  "required": [
+   "position_id",
+   "candidate_position_ids"
+  ],
+  "additionalProperties": false
+ }
+}

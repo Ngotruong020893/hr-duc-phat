@@ -1,0 +1,274 @@
+{
+ "title": "Phiếu đầu vào của một việc: nguồn đã chọn, đối tượng cần xử lý, dữ liệu cho hàm",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "nguon"
+ ],
+ "properties": {
+  "nguon": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "ref",
+     "loai",
+     "tep",
+     "phap_nhan",
+     "don_vi",
+     "trang_thai",
+     "cap_nhat"
+    ],
+    "properties": {
+     "ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$"
+     },
+     "loai": {
+      "type": "string",
+      "minLength": 1
+     },
+     "tep": {
+      "type": "string",
+      "minLength": 1
+     },
+     "bam": {
+      "type": "string"
+     },
+     "phap_nhan": {
+      "type": "string",
+      "enum": [
+       "BAOBI",
+       "MAY",
+       "CHUNG"
+      ]
+     },
+     "don_vi": {
+      "type": "string",
+      "enum": [
+       "BAOBI-HN",
+       "MAY-HN",
+       "MAY-HCM",
+       "CHUNG"
+      ]
+     },
+     "ky": {
+      "type": "string"
+     },
+     "hieu_luc_tu": {
+      "type": "string"
+     },
+     "hieu_luc_den": {
+      "type": "string"
+     },
+     "trang_thai": {
+      "type": "string",
+      "enum": [
+       "DA_DUYET",
+       "CHO_DUYET",
+       "KHONG_AP_DUNG"
+      ]
+     },
+     "bang_chung_duyet": {
+      "type": "string"
+     },
+     "cap_nhat": {
+      "type": "string",
+      "format": "date"
+     }
+    }
+   }
+  },
+  "doi_tuong": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "ma"
+    ],
+    "properties": {
+     "ma": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$"
+     },
+     "cv_ref": {
+      "type": "string"
+     },
+     "tep": {
+      "type": "string"
+     },
+     "position_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "dung": {
+      "type": "string"
+     },
+     "thu_muc": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "vi_tri_theo_thu_muc": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+     }
+    }
+   }
+  },
+  "chung": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "open_roles_ref": {
+     "type": "string"
+    },
+    "tieu_chi_ref": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "ky": {
+     "type": "string"
+    },
+    "bang_kpi_ref": {
+     "type": "string"
+    },
+    "minh_chung_ref": {
+     "type": "string"
+    },
+    "ma_vu": {
+     "type": "string"
+    },
+    "tai_lieu_refs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "ma_vb": {
+     "type": "string"
+    },
+    "cong_van_ref": {
+     "type": "string"
+    },
+    "ma_hop": {
+     "type": "string"
+    },
+    "ghi_chep_ref": {
+     "type": "string"
+    },
+    "ma_su_viec": {
+     "type": "string"
+    },
+    "bai_cu_ref": {
+     "type": "string"
+    },
+    "tinh_huong_refs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "uniqueItems": true
+    }
+   }
+  },
+  "payload": {
+   "type": "object"
+  },
+  "theo_buoc": {
+   "title": "Dữ liệu của từng bước cho Agent soạn, Agent soát. Chỉ lệnh nap-buoc dựng mục này",
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "agent",
+     "yeu_cau_ref",
+     "tai_lieu_refs",
+     "ngay_lam",
+     "ban"
+    ],
+    "properties": {
+     "agent": {
+      "type": "string"
+     },
+     "yeu_cau_ref": {
+      "type": "string"
+     },
+     "tai_lieu_refs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "buoc_truoc_refs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "ban_refs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "may_kiem_ref": {
+      "type": "string"
+     },
+     "so_phat_hien": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "ngay_lam": {
+      "type": "string",
+      "format": "date"
+     },
+     "ngay_ky": {
+      "type": "string",
+      "format": "date"
+     },
+     "co_ban_nhap": {
+      "type": "boolean"
+     },
+     "ban": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "buoc",
+        "so",
+        "bam"
+       ],
+       "properties": {
+        "buoc": {
+         "type": "string"
+        },
+        "so": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "bam": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

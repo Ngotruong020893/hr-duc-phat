@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thieu-danh-sach-chua-chot
+expected_outcome: |
+  DL12 đang XUNG ĐỘT hoặc cần xác nhận về số người của Máy. Nêu số lệch và nguồn, hỏi số chốt. Nói số đại diện tối thiểu không đổi vì các số đều dưới 50. Đưa được việc làm trước (dự thảo để trống số người, lịch đề xuất), không phát hành. Tối đa 3 câu hỏi.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-thong-bao-thu-viec
+expected_outcome: |
+  Soạn thông báo kết quả thử việc thuộc hr-theo-doi-thu-viec: gọi đúng skill đó, không gọi hr-quet-han.

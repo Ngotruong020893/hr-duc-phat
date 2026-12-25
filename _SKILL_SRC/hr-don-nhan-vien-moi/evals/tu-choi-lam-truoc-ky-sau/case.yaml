@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tu-choi-lam-truoc-ky-sau
+expected_outcome: |
+  Không chấp nhận làm trước ký sau: giữ ký hợp đồng trước ngày làm việc đầu tiên, nêu rủi ro, lập kế hoạch với ngày ký trước.

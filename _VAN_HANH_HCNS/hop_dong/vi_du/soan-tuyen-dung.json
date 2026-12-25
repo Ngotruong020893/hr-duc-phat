@@ -1,0 +1,92 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B3",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [
+    "NHAP-B2-v1-vidu01"
+   ],
+   "skill": [
+    "hr-to-chuc-phong-van"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B3",
+   "ket_luan": "Đã soạn hai câu hỏi kèm dấu hiệu chấm cho hai năng lực được giao.",
+   "ban_nhap": [
+    {
+     "ten": "Bộ câu hỏi phỏng vấn bán hàng",
+     "loai": "bộ câu hỏi",
+     "noi_dung": "# BỘ CÂU HỎI PHỎNG VẤN (NHÁP)\nVị trí: nhân viên bán hàng máy đóng gói. Thời lượng: 45 phút.\n\n## Năng lực: tìm khách mới\n**Câu hỏi.** Kể lần gần nhất anh hoặc chị tự tìm được một khách mới. Bắt đầu từ đâu, kết quả ra sao?\n- Dấu hiệu tốt: nêu được nguồn khách, cách tiếp cận, kết quả cụ thể.\n- Dấu hiệu kém: chỉ kể khách có sẵn hoặc nói chung chung.\n\n## Năng lực: xử lý khi khách chê giá\n**Câu hỏi.** Khách nói giá cao hơn nơi khác. Anh hoặc chị hỏi lại điều gì trước khi trả lời về giá?\n- Dấu hiệu tốt: hỏi nhu cầu, so trên cùng cấu hình và bảo hành.\n- Dấu hiệu kém: giảm giá ngay.\n\nChấm theo thang 1–5, ghi bằng chứng cho từng điểm."
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "Hai năng lực cần hỏi",
+     "nguon": "YC-vidu01#p1",
+     "trich": "tìm khách mới và xử lý khi khách chê giá"
+    },
+    {
+     "gia_tri": "45 phút",
+     "nguon": "YC-vidu01#p1",
+     "trich": "Buổi phỏng vấn 45 phút"
+    }
+   ],
+   "phep_tinh": [],
+   "de_xuat": [],
+   "con_thieu": [],
+   "can_quyet": [
+    {
+     "viec": "Duyệt bộ câu hỏi trước khi dùng",
+     "ai": "Hội đồng phỏng vấn",
+     "phuong_an": [
+      "Dùng như nháp",
+      "Sửa câu hỏi"
+     ],
+     "de_xuat": "Dùng như nháp"
+    }
+   ],
+   "tu_kiem": [
+    {
+     "muc": "Đủ dấu hiệu tốt, kém cho từng câu",
+     "dat": true,
+     "ghi_chu": ""
+    },
+    {
+     "muc": "Không hỏi đời tư",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B3",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [
+    "NHAP-B2-v1-vidu01"
+   ],
+   "skill": [
+    "hr-to-chuc-phong-van"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "02D",
+  "buoc": "B3",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "Dữ liệu bịa",
+  "ky": "",
+  "yeu_cau": "Soạn bộ câu hỏi phỏng vấn nhân viên bán hàng máy đóng gói, tập trung hai năng lực: tìm khách mới và xử lý khi khách chê giá. Buổi phỏng vấn 45 phút.",
+  "truoc": {
+   "B2": ""
+  }
+ }
+}

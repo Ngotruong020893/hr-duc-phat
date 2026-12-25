@@ -1,0 +1,139 @@
+[nhom]
+ma = "07"
+ten = "KPI, đào tạo và phát triển"
+phien_ban = "1.0"
+bao_phu = "Giao mục tiêu → thu minh chứng → đối chiếu → đánh giá → xác định nhu cầu đào tạo → theo dõi sau đào tạo"
+
+[[luong]]
+ma = "07A"
+ten = "Xây bộ KPI, giao mục tiêu"
+anh_huong = 2
+rui_ro = 2
+muc_tieu = "Mỗi vị trí có chỉ tiêu đo được, nguồn số thật, trọng số được duyệt."
+doi_tuong = "Một vị trí hoặc bộ phận"
+kich_hoat = "Vị trí chưa có KPI hoặc chỉ tiêu không còn đúng"
+loai_tru = "Tính điểm kỳ thì vào 07B"
+cau_goi = ["Xây KPI cho thủ kho Bao bì"]
+tu_khoa = ["kpi", "xây kpi", "bộ kpi", "đặt mục tiêu", "chỉ tiêu kpi", "giao mục tiêu"]
+ket_thuc = "Bộ KPI được duyệt, có ngày áp dụng"
+dau_vao = """
+JD, kết quả phải đạt | Bắt buộc | DL11 | Tài liệu | Bản đang hiệu lực | Tự lấy
+Nguồn số liệu | Bắt buộc | Quản lý, Kế toán | Tệp; tháng | Có thật, lấy được hằng tháng | Hỏi quản lý
+"""
+buoc = """
+B1 | NHAP | - | Soạn bộ KPI | hr-xay-kpi | JD, nguồn số | Thử với số liệu 3 tháng; nêu cách lách và cách chặn. Ngưỡng, vị trí được vượt 100%: DL08 › CS-KPI-SAN, CS-KPI-VUOT | Bộ KPI nháp | Tổng trọng số 100%; đúng ngưỡng, đúng trần | HCNS
+B2 | DUYET | B1 | Duyệt chỉ tiêu | Người có quyền | Bộ KPI | Duyệt chỉ tiêu, trọng số, định mức | Quyết định | | Q-KPI-CHITIEU
+B3 | NGUOI | B2 | Giao mục tiêu | Quản lý trực tiếp | Bộ KPI đã duyệt | Trao đổi và ký nhận với nhân viên | Phiếu giao có xác nhận | Đủ người trong bộ phận | Nhân viên
+"""
+cot_ket_qua = ["Mã vị trí", "Chỉ tiêu", "Công thức", "Nguồn số", "Trọng số", "Mức đạt", "Trạng thái duyệt"]
+vi_du = "VT32 Bao bì (thử): 5 chỉ tiêu, tổng 100%, 1 chỉ tiêu thiếu nguồn số nên bị trả lại."
+chuyen = ["07B: từ kỳ áp dụng"]
+
+[[luong]]
+ma = "07B"
+ten = "Khóa KPI tháng"
+anh_huong = 3
+rui_ro = 2
+muc_tieu = "Điểm KPI kỳ có minh chứng, đủ xác nhận, khóa một phiên bản."
+doi_tuong = "Một đơn vị, một kỳ"
+kich_hoat = "Đầu tháng, nhân viên đã tự chấm"
+loai_tru = "Đổi chỉ tiêu thì vào 07A"
+cau_goi = ["Rà KPI tháng 12 Máy TP.HCM", "Khóa KPI tháng này"]
+tu_khoa = ["rà kpi", "khóa kpi", "điểm kpi", "kpi tháng", "minh chứng kpi", "tự chấm"]
+ket_thuc = "Bảng KPI khóa, bàn giao sang 06A"
+dau_vao = """
+Tệp KPI cá nhân của kỳ | Bắt buộc | Nhân viên, quản lý | Phần trăm; tháng | Đủ người, đúng kỳ | Hỏi chị thư mục
+Minh chứng | Bắt buộc | Nhân viên | Tệp, liên kết | Khớp chỉ tiêu | Tự lấy khi có tệp
+"""
+buoc = """
+B1 | TU | - | Kiểm đủ tệp | hr-ra-soat-kpi | Danh sách nhân sự kỳ, tệp KPI | Đếm người, tìm người thiếu | Danh sách thiếu | Số tệp khớp số người | HCNS | Ngày 01–02 tự chấm (DL07 › LICH-KPI-TU-CHAM, chờ duyệt)
+B2 | NHAP | B1 | Rà điểm, minh chứng | hr-ra-soat-kpi | Tệp KPI, minh chứng | Nêu dòng cần sửa, không tự đổi điểm. Áp ngưỡng, trần ở DL08 › CS-KPI-SAN, CS-KPI-VUOT; ngoài danh mục được vượt thì tính tối đa 100% | Bảng tổng hợp, dòng cần sửa | Mỗi đề xuất có lý do | HCNS | Ngày 03–04 (DL07 › LICH-KPI-HCNS-RA, chờ duyệt)
+B3 | DUYET | B2 | Xác nhận điểm | Quản lý trực tiếp | Bảng tổng hợp | Xác nhận từng người thuộc quyền | Điểm được xác nhận | | Q-KPI-DIEM | Ngày 05–06 (DL07 › LICH-KPI-QL-XN, chờ duyệt)
+B4 | DUYET | B3 | Quyết điểm cuối, khóa kỳ | Người có quyền | Bảng đã xác nhận | Quyết dòng vượt 100%, dòng không phát sinh; khóa đúng phiên bản | KPI đã khóa | | Q-KPI-KHOA
+"""
+cot_ket_qua = ["Mã nhân sự", "Đơn vị", "Kỳ", "Điểm tự chấm", "Điểm xác nhận", "Dòng cần sửa", "Minh chứng", "Phiên bản"]
+vi_du = "Kỳ thử, 10 mã giả: 2 người thiếu minh chứng, 1 dòng sai công thức; khóa bản 2."
+chuyen = ["06A: khi đã khóa", "07D: khi điểm thấp nhiều kỳ"]
+
+[[luong]]
+ma = "07C"
+ten = "Đào tạo: nhu cầu, mở lớp, theo dõi"
+anh_huong = 1
+rui_ro = 1
+muc_tieu = "Khóa học gắn với năng lực thiếu và được đánh giá lại sau khi học."
+doi_tuong = "Một nhu cầu hoặc một khóa"
+kich_hoat = "Có năng lực thiếu, kế hoạch năm hoặc xin đi học"
+loai_tru = "Hội nhập người mới thì vào 03A. Huấn luyện an toàn thì vào 12B"
+cau_goi = ["Lập kế hoạch đào tạo 2027", "Mở lớp hướng dẫn vận hành máy cho kỹ thuật"]
+tu_khoa = ["đào tạo", "mở lớp", "khóa học", "giáo án", "khung năng lực", "đi học"]
+tu_khoa_tru = ["an toàn"]
+ket_thuc = "Khóa đã tổ chức, có kết quả trước, sau và mốc đánh giá lại"
+cho = "Chưa có đủ khung năng lực và ngân sách đào tạo được duyệt"
+dau_vao = """
+Nhu cầu, người học | Bắt buộc | Quản lý, KPI | Chữ, mã | Gắn với việc phải làm được | Hỏi quản lý
+Ngân sách | Bắt buộc khi có chi phí | Người có quyền | Đồng | Đã duyệt | Hỏi chị
+"""
+buoc = """
+B1 | NHAP | - | Kế hoạch đào tạo | hr-lap-ke-hoach-dao-tao | Nhu cầu, KPI, năng lực | Nêu mức cần, mức có, chênh | Kế hoạch, chi phí, chỉ số đo | Mỗi khóa có kết quả đo được | HCNS
+B2 | DUYET | B1 | Duyệt kế hoạch | Người có quyền | Kế hoạch | Duyệt người học, chi phí, cam kết | Quyết định | | Q-DAOTAO
+B3 | NHAP | B2 | Giáo án, bài kiểm tra | hr-to-chuc-khoa-hoc | Kế hoạch đã duyệt | Bài trước và sau cùng thang đo | Giáo án, bài kiểm tra | Mục tiêu dạng “làm được gì” | Người dạy
+B4 | NGUOI | B3 | Tổ chức lớp | Người dạy | Giáo án | Điểm danh, chấm bài trước, sau | Kết quả lớp | Có danh sách ký tên | HCNS
+B5 | TU | B4 | Theo dõi sau đào tạo | hr-to-chuc-khoa-hoc | Kết quả lớp | Đặt mốc đánh giá lại tại nơi làm | Sổ khóa học, mốc đánh giá lại | Mỗi người có mốc | Quản lý trực tiếp
+"""
+cot_ket_qua = ["Khóa", "Mã nhân sự", "Năng lực thiếu", "Điểm trước", "Điểm sau", "Mốc đánh giá lại", "Kết quả tại nơi làm"]
+vi_du = "Khóa thử vận hành máy: 4 người, điểm trung bình trước 5, sau 8; đánh giá lại sau 30 ngày (đề xuất)."
+
+[[luong]]
+ma = "07D"
+ten = "Kế hoạch cải thiện hiệu suất"
+anh_huong = 3
+rui_ro = 3
+muc_tieu = "Người kém nhiều kỳ có kế hoạch rõ, được hỗ trợ và có kết luận theo bằng chứng."
+doi_tuong = "Một nhân sự"
+kich_hoat = "KPI thấp nhiều kỳ hoặc quản lý đề nghị"
+loai_tru = "Vi phạm nội quy thì vào 08B. Đang thử việc thì vào 03C"
+cau_goi = ["Lập kế hoạch cải thiện cho NS-THU-07"]
+tu_khoa = ["cải thiện hiệu suất", "kế hoạch cải thiện", "kpi thấp", "kém nhiều tháng", "pip"]
+ket_thuc = "Có kết luận sau mốc 60 ngày hoặc sớm hơn"
+dau_vao = """
+KPI 3 kỳ gần nhất | Bắt buộc | DL18 | Phần trăm; tháng | Kỳ đã khóa | Tự lấy
+Nhận xét có ví dụ | Bắt buộc | Quản lý trực tiếp | Chữ | Việc cụ thể, có ngày | Hỏi quản lý
+"""
+buoc = """
+B1 | NHAP | - | Soạn kế hoạch | hr-cai-thien-hieu-suat | KPI, JD, nhận xét | Kịch bản 30 phút; mục tiêu đo được; hỗ trợ cụ thể | Kế hoạch BM01-DG, kịch bản | Mỗi mục tiêu có mốc 30, 60 ngày | Quản lý trực tiếp
+@SOAT|B2|B1
+@PHAPLY|B3|B2
+@QUYET|BQ|B3|Q-QUYET-NS|mở kế hoạch, mục tiêu, hướng xử lý sau mốc
+@KY|B4|BQ|Q-QD-KY
+B5 | NGUOI | B4 | Gặp và ký nhận | Quản lý trực tiếp | Kế hoạch đã ký | Nghe ý kiến nhân viên, ghi biên bản | Biên bản BM02-DG | Hai bên xác nhận | HCNS
+B6 | NGUOI | B5 | Đánh giá mốc | Quản lý trực tiếp | Minh chứng sau 30, 60 ngày | So với mục tiêu đã giao | Kết quả từng mục tiêu | Có minh chứng | HCNS
+"""
+cot_ket_qua = ["Mã nhân sự", "Khoảng cách", "Mục tiêu", "Hỗ trợ", "Người kèm", "Mốc", "Kết quả", "Bước tiếp"]
+vi_du = "NS-THU-07: 2 mục tiêu, người kèm là trưởng nhóm; mốc 30 ngày đạt 1/2."
+chuyen = ["07C: khi cần đào tạo thêm", "09A: khi hai bên chấm dứt"]
+
+[[luong]]
+ma = "07E"
+ten = "Đánh giá cả năm"
+anh_huong = 2
+rui_ro = 2
+muc_tieu = "Xếp loại năm có căn cứ 12 kỳ, được người có quyền chốt."
+doi_tuong = "Một công ty, một năm"
+kich_hoat = "Cuối năm"
+loai_tru = "Điểm một tháng thì vào 07B"
+cau_goi = ["Tổng hợp đánh giá năm 2026"]
+tu_khoa = ["đánh giá năm", "xếp loại năm", "xếp loại cả năm", "tổng kết năm"]
+ket_thuc = "Bảng xếp loại được duyệt"
+cho = "Chưa có tiêu chí xếp loại năm được duyệt"
+dau_vao = """
+KPI 12 tháng | Bắt buộc | DL18 | Phần trăm; tháng | Kỳ đã khóa; tháng thiếu để trống | Tự lấy
+Tiêu chí xếp loại | Bắt buộc | DL08 | Bảng mức | Dòng đã duyệt | Tự lấy
+"""
+buoc = """
+B1 | NHAP | - | Tổng hợp năm | hr-danh-gia-nam | KPI 12 tháng, tiêu chí | Tháng thiếu không quy 0 | Bảng tổng hợp, phiếu cá nhân | Đủ người, đúng ngày vào làm | HCNS
+B2 | DUYET | B1 | Chốt xếp loại | Người có quyền | Bảng tổng hợp | Quyết xếp loại, danh sách đề xuất | Quyết định | | Q-CHINHSACH
+B3 | NGUOI | B2 | Trao đổi cá nhân | Quản lý trực tiếp | Phiếu cá nhân | Trao đổi riêng từng người | Phiếu có xác nhận | Đủ người | HCNS
+"""
+cot_ket_qua = ["Mã nhân sự", "KPI bình quân", "Số tháng có điểm", "Xu hướng", "Đề xuất xếp loại", "Quyết định"]
+vi_du = "Năm thử: 10 mã giả, 1 người mới 7 tháng có điểm nên ghi rõ 7/12."
+chuyen = ["06E: khi xét nâng bậc", "07C: khi có nhu cầu đào tạo"]

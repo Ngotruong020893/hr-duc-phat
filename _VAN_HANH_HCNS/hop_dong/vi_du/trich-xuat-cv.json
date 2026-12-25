@@ -1,0 +1,45 @@
+{
+ "dat": {
+  "payload": {
+   "application_id": "SIM-UT01",
+   "position_id": "SIM-P01",
+   "cv_ref": "SIM-CV01-v1",
+   "truong_can": [
+    "kinh_nghiem_bao_gia",
+    "ky_nang"
+   ]
+  },
+  "result": {
+   "application_id": "SIM-UT01",
+   "bang_chung": [
+    {
+     "truong": "kinh_nghiem_bao_gia",
+     "gia_tri": "Trực tiếp lập báo giá",
+     "trich": "Trực tiếp lập báo giá cho khách hàng doanh nghiệp",
+     "vi_tri": "p1"
+    },
+    {
+     "truong": "ky_nang",
+     "gia_tri": null,
+     "trich": null,
+     "vi_tri": null
+    }
+   ],
+   "khong_doc_duoc": [],
+   "ghi_chu": [
+    "p2: mốc thời gian nằm tách khỏi tên công ty, cần đối chiếu bản gốc"
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "application_id": "SIM-UT01",
+   "position_id": null,
+   "cv_ref": "SIM-CV01-v1",
+   "truong_can": [
+    "ky_nang"
+   ]
+  },
+  "vi_sao": "chưa xác định vị trí"
+ }
+}

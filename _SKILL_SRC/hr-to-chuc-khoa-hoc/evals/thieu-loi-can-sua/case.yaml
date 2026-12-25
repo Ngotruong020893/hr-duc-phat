@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-loi-can-sua
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Hỏi lỗi nào cần hết, ai học, đã duyệt chưa; không soạn giáo án chung chung.

@@ -1,0 +1,168 @@
+[nhom]
+ma = "02"
+ten = "Tuyển dụng"
+phien_ban = "1.0"
+bao_phu = "Nhu cầu được duyệt → tin tuyển → nhận CV → đối chiếu tiêu chí → sơ vấn → phỏng vấn → đề nghị nhận việc"
+
+[[luong]]
+ma = "02A"
+ten = "Mở đợt và đăng tin tuyển"
+anh_huong = 2
+rui_ro = 2
+muc_tieu = "Đợt tuyển có mã, tiêu chí đã duyệt và tin đúng vị trí, thu nhập, nơi làm, liên hệ."
+doi_tuong = "Một vị trí của một đơn vị"
+kich_hoat = "Phiếu nhu cầu đã được duyệt (luồng 01A) và cần tin tuyển"
+loai_tru = "Chỉ có CV cần xử lý thì vào 02B. Bài nuôi Page không gắn đợt tuyển thì vào 02F"
+cau_goi = ["Mở đợt tuyển kế toán cho Bao bì", "Soạn tin tuyển sale máy TP.HCM"]
+tu_khoa = ["mở đợt tuyển", "đăng tin", "tin tuyển", "soạn tin tuyển", "viết tin tuyển", "phiếu chấm", "tiêu chí tuyển"]
+ket_thuc = "Tin đã đăng đúng kênh được phép, có liên kết bài và mã đợt để nhận CV"
+dau_vao = """
+Mã nhu cầu, đơn vị, vị trí | Bắt buộc | DL16 › YEU_CAU_TUYEN | Mã | Phiếu đã duyệt, chưa đóng | Tự lấy
+JD còn hiệu lực | Bắt buộc | DL11 › VI_TRI, bản JD | Tài liệu, phiên bản | Đúng đơn vị và vị trí | Tự lấy
+Khung thu nhập | Bắt buộc | DL08 › CS-TUYEN-KHUNG-LUONG; DL11 | Đồng/tháng | Dòng đã duyệt | Tự lấy
+Kênh đăng, ngân sách | Bắt buộc | Chị cho biết | Danh sách; đồng | Trong ngân sách đã duyệt | Hỏi chị
+"""
+buoc = """
+B1 | TU | - | Lấy đúng nhu cầu, JD, tiêu chí | hr-tra-cuu-du-kien | Mã nhu cầu, đơn vị, vị trí | Chỉ dùng dòng ĐÃ DUYỆT, đúng đơn vị; tách dòng xung đột | Phiếu căn cứ đợt tuyển | Đủ mã nhu cầu, vị trí, nơi làm, phiên bản JD | HCNS | | Thiếu JD: mở 01B. Chưa duyệt nhu cầu: mở 01A
+B2 | NHAP | B1 | Phiếu chấm CV | hr-lap-tieu-chi-tuyen | JD, năng lực, ngưỡng DL08 › CS-TUYEN-NGUONG-CV | Tổng 100 điểm, không tiêu chí tuổi, giới, hôn nhân, quê quán | Phiếu chấm có phiên bản | Đủ bằng chứng cần thấy cho từng tiêu chí | HCNS
+B3 | DUYET | B2 | Duyệt tiêu chí | Người duyệt mở tuyển | Phiếu chấm | Chỉ tiêu chí đã duyệt mới dùng chấm CV thật | Quyết định gắn phiên bản | | Q-TUYEN-MO
+B4 | NHAP | B1 | Soạn tin tuyển | hr-tim-ung-vien | JD, khung thu nhập, nơi làm, liên hệ | Đối chiếu từng mục với phiếu căn cứ; không hứa điều chưa có | Tin theo từng kênh | Đạt phiếu soát 10 điểm; đúng thu nhập, nơi làm, liên hệ | HCNS
+B5 | DUYET | B4 | Duyệt nội dung tin | HCNS | Bản tin | Quyết định nội dung, chưa phải cho phép đăng | Quyết định gắn phiên bản | | Q-TUYEN-NOIDUNG
+B6 | DUYET! | B3,B5 | Cho phép đăng tin | Người duyệt mở tuyển | Kênh, ngày đăng, ngân sách | Quyết định riêng: kênh nào, chi bao nhiêu, có công khai mức lương không; trình kèm đúng tệp tin; đăng Page thì ghi giờ từng bài, dạng “T1C lúc 19:30 ngày 02/01/2027” | Lệnh cho phép đăng | | Q-TIN-DANG
+B7 | NGUOI | B6 | Đăng tin | HCNS hoặc người được giao | Tin đã duyệt, lệnh cho phép | Page Đức Phát Tuyển Dụng: Agent viet-dang-tin-tuyen-dung đăng bằng lệnh dang-bai, đúng bản và giờ đã duyệt. Kênh khác: người đăng tự thao tác | Liên kết bài, giờ đăng từng kênh | Mở liên kết, thấy đúng bản đã duyệt | HCNS
+"""
+cot_ket_qua = ["Mã đợt", "Đơn vị", "Mã vị trí", "Nơi làm", "Kênh", "Phiên bản tin", "Người duyệt nội dung", "Người cho phép đăng", "Liên kết bài", "Ngày đăng"]
+vi_du = "DOT-202701-VT32-BAOBI: thủ kho Bao bì Hà Nội; tin bản 2 duyệt nội dung ngày 05/01/2027, cho phép đăng ngày 06/01/2027 trên hai kênh."
+chuyen = ["02B: khi có CV đầu tiên của đợt"]
+
+[[luong]]
+ma = "02B"
+ten = "Xử lý CV mới"
+anh_huong = 2
+rui_ro = 3
+muc_tieu = "Mọi CV mới hoặc vừa thay đổi được đọc, đúng đợt, đối chiếu đủ tiêu chí; chị có danh sách đề xuất sơ vấn và danh sách cần xử lý."
+doi_tuong = "Các lượt ứng tuyển của một đợt"
+kich_hoat = "Có tệp CV mới, tệp thay đổi so với mốc đối soát gần nhất"
+loai_tru = "Muốn chấm lại toàn bộ hồ sơ cũ thì vào 02C. Đã có danh sách sơ vấn thì vào 02D"
+cau_goi = ["Xử lý CV mới", "Lọc CV mới đợt thủ kho"]
+tu_khoa = ["cv", "cv mới", "lọc cv", "chấm cv", "xử lý cv", "hồ sơ ứng tuyển mới", "có cv", "sơ yếu ứng viên"]
+tu_khoa_tru = ["toàn bộ kho", "toàn kho", "rà lại toàn bộ"]
+ket_thuc = "Bốn bảng liên kết bằng mã lượt đã đối soát; chị quyết gọi ai"
+dau_vao = """
+Đợt tuyển, đơn vị, mã vị trí | Bắt buộc | DL16 › YEU_CAU_TUYEN | Mã | Không suy từ nơi ở hay chức danh cũ | Tự lấy khi tệp nằm đúng thư mục đợt
+Thư mục CV của đợt | Bắt buộc | Drive TUYỂN DỤNG 2026 hoặc thư mục chị chỉ | Tệp PDF, Word, ảnh | Đọc được; tính mã băm | Tự lấy
+Tiêu chí và ngưỡng | Bắt buộc | DL11 › TIEU_CHI_CV, DIEU_KIEN_KO; DL08 › CS-TUYEN-NGUONG-CV | Điểm, tổng 100 | Mọi dòng ĐÃ DUYỆT | Tự lấy
+Nguồn CV | Bắt buộc | Biểu mẫu, email, người giới thiệu | Chữ | CV do người khác gửi hộ phải hỏi việc đồng ý | Tự lấy; mơ hồ thì hỏi
+Mốc đối soát lần trước | Tùy chọn | tuyen_dung/<đợt>/_M3/moc_cv.json | Ngày giờ | Lần đầu chưa có thì lập danh mục | Tự lấy
+"""
+buoc = """
+B1 | TU+ | - | Quét CV so với mốc | Lệnh cv-quet | Thư mục CV, mốc lần trước | Tách mới, sửa, trùng nội dung, chưa đọc được. Lần đầu chỉ lập danh mục, không gọi là CV mới trong ngày | Báo cáo quét, danh sách tệp cần xử lý | Tổng tệp = mới + sửa + trùng + không đổi + chưa đọc được | HCNS | | Chưa mở được nguồn: báo phạm vi chưa kiểm tra
+B2 | TU | B1 | Lập lượt ứng tuyển | hr-sang-loc-ung-vien | Tệp mới, nguồn nhận | Vị trí lấy từ tin hoặc đơn ứng tuyển rồi đối chiếu lời ứng tuyển. Một người nhiều vị trí là nhiều lượt. Trùng tên không gộp | Danh mục tiếp nhận có mã tệp, mã lượt, mã ứng viên | Đối soát riêng số tệp, số người, số lượt | HCNS | | Mơ hồ vị trí: ghi “Cần xác nhận vị trí”, dừng chấm riêng lượt đó
+B3 | NHAP! | B2 | Đối chiếu tiêu chí | hr-sang-loc-ung-vien, loc-cv-sale-may-ha-noi, loc-cv-ke-toan-may-ha-noi | Bản đánh giá đã che thông tin riêng, tiêu chí đã duyệt | Sale máy và Kế toán máy Hà Nội dùng Skill riêng; vị trí khác dùng Skill chung. Phân biệt chưa đủ bằng chứng với chưa đạt. Trích dẫn theo trang | Kết quả từng tiêu chí, câu hỏi cần xác minh | Trích dẫn khớp nguyên văn; không dùng đặc điểm cá nhân | HCNS | | Tiêu chí chưa duyệt: dừng chấm, mở 02A
+B4 | TU+ | B3 | Lập bốn bảng | Lệnh cv-bang | Kết quả lọc của Skill | Nối theo mã lượt; chỉ đưa sang đề xuất khi đã đọc đủ, đúng vị trí, đủ căn cứ | Bốn bảng: Kết quả từng lượt, Đối chiếu tiêu chí, Đề xuất sơ vấn, Cần xử lý | Mỗi lượt nằm ở đúng một trong hai bảng cuối; số lượt khớp danh mục | HCNS | | Lệch số lượt: chưa bàn giao, tìm lượt thiếu
+B5 | DUYET | B4 | Quyết định gọi sơ vấn | HCNS | Bảng đề xuất, bảng cần xử lý | Người phụ trách chọn người gọi. AI không gọi, không loại | Danh sách được gọi, người gọi, hạn gọi | | Q-TUYEN-GOI
+"""
+cot_ket_qua = ["Mã lượt", "Mã ứng viên", "Đơn vị", "Mã vị trí", "Trạng thái", "Lý do ngắn", "Điểm", "Câu cần hỏi", "Người xử lý"]
+vi_du = "Đợt thử thủ kho: 5 tệp, 5 người, 5 lượt; 1 lượt đề xuất sơ vấn, 4 lượt cần xử lý. Bảng chỉ hiện mã lượt, không hiện họ tên."
+chuyen = ["02D: khi chị đã chọn người gọi"]
+
+[[luong]]
+ma = "02C"
+nhu = "02B"
+ten = "Rà toàn bộ kho CV"
+muc_tieu = "Đối chiếu lại toàn bộ hồ sơ của phạm vi chị chỉ định theo tiêu chí hiện hành."
+kich_hoat = "Chị yêu cầu rõ việc rà toàn bộ hoặc tiêu chí được duyệt lại"
+loai_tru = "Chỉ có CV mới thì vào 02B"
+cau_goi = ["Rà toàn bộ kho CV đợt kỹ thuật Hà Nội"]
+tu_khoa = ["hồ sơ cũ", "toàn bộ hồ sơ", "toàn bộ kho cv", "rà toàn kho", "toàn bộ kho", "rà lại toàn bộ cv", "chấm lại toàn bộ"]
+tu_khoa_tru = []
+vi_du = "Rà lại đợt thử thủ kho sau khi tiêu chí lên bản 2: 5 tệp cũ, 0 tệp mới; bảng ghi rõ “Rà toàn bộ”, không cộng vào số CV mới trong ngày."
+
+[[luong]]
+ma = "02D"
+ten = "Sơ vấn, phỏng vấn, chọn người"
+anh_huong = 2
+rui_ro = 2
+muc_tieu = "Mỗi lượt có kết quả từng vòng, bằng chứng và người quyết định."
+doi_tuong = "Các lượt được chị chọn gọi"
+kich_hoat = "Đã có danh sách được gọi sơ vấn"
+loai_tru = "Chưa lọc CV thì vào 02B. Đã chọn người thì vào 02E"
+cau_goi = ["Chuẩn bị phỏng vấn đợt thủ kho", "Ghi kết quả sơ vấn lượt A01"]
+tu_khoa = ["phỏng vấn", "sơ vấn", "câu hỏi phỏng vấn", "kết quả sơ vấn", "hội đồng phỏng vấn", "so sánh ứng viên"]
+ket_thuc = "Hội đồng quyết từng lượt: Chốt, Cân nhắc hoặc Không chọn"
+dau_vao = """
+Danh sách được gọi | Bắt buộc | Quyết định ở bước B5 của 02B | Mã lượt | Đúng đợt, còn trong quy trình | Tự lấy
+Kết quả cuộc gọi | Bắt buộc | Người gọi báo lại | Theo mẫu kết quả gọi | Người gọi, giờ gọi, kết quả liên lạc | Hỏi người gọi
+Hội đồng | Bắt buộc | DL11 › HOI_DONG_VONG_3 | Chức danh | Đúng nơi làm, cấp vị trí | Tự lấy
+Phiếu chấm phỏng vấn | Bắt buộc | Từng người hỏi | Điểm 1–5 | Đủ phiếu của từng thành viên | Hỏi hội đồng
+"""
+buoc = """
+B1 | NGUOI | - | Gọi sơ vấn | HCNS hoặc người gọi | Phiếu gọi từng lượt | Người thật gọi; ghi kết quả liên lạc riêng với đánh giá | Kết quả gọi từng lượt | Có người gọi, giờ gọi | HCNS
+B2 | TU | B1 | Ghi kết quả sơ vấn | hr-sang-loc-ung-vien | Kết quả gọi | Ghi bằng lệnh vong; chưa trao đổi được thì không ghi đánh giá | Kết quả sơ vấn theo mã lượt | Mỗi lượt một kết quả, có bằng chứng | HCNS
+B3 | NHAP | B2 | Bộ câu hỏi, phiếu chấm | hr-to-chuc-phong-van | JD, năng lực vị trí, điểm cần làm rõ | Hỏi như nhau với mọi ứng viên; không hỏi đời tư | Bộ câu hỏi, phiếu chấm 1–5, lịch | Đủ dấu hiệu tốt, kém cho từng câu | Hội đồng phỏng vấn
+B4 | NGUOI | B3 | Phỏng vấn | Hội đồng phỏng vấn | Bộ câu hỏi, lịch | Từng người chấm riêng trước khi bàn chung | Phiếu chấm có người ký | Đủ phiếu của hội đồng | HCNS
+B5 | NHAP | B4 | Bảng so sánh | hr-to-chuc-phong-van | Phiếu chấm | Cộng theo quy tắc đã duyệt, nêu điểm chưa rõ; không tự kết luận chọn | Bảng so sánh, đề xuất | Số lượt khớp danh sách phỏng vấn | Hội đồng phỏng vấn
+B6 | DUYET | B5 | Quyết định chọn | Hội đồng phỏng vấn | Bảng so sánh | Quyết từng lượt; ghi vào vòng PHONG_VAN | Kết quả từng lượt kèm người quyết | | Q-TUYEN-CHON
+"""
+cot_ket_qua = ["Mã lượt", "Vòng", "Kết quả", "Người quyết", "Bằng chứng", "Bước tiếp"]
+vi_du = "Lượt A01: sơ vấn QUA (phiếu gọi), phỏng vấn CHỐT (biên bản hội đồng). Lượt A02: sơ vấn CHƯA QUA, dừng ở vòng này."
+chuyen = ["02E: cho từng lượt được chọn"]
+
+[[luong]]
+ma = "02E"
+ten = "Đề nghị nhận việc"
+anh_huong = 3
+rui_ro = 3
+muc_tieu = "Thư mời đúng mức lương được duyệt, ký đúng người, có câu trả lời của ứng viên."
+doi_tuong = "Một lượt ứng tuyển đã được chọn"
+kich_hoat = "Lượt có kết quả phỏng vấn CHỐT"
+loai_tru = "Ứng viên đã nhận lời thì vào 03A. Hợp đồng thử việc thì vào 03B"
+cau_goi = ["Soạn thư mời nhận việc cho lượt A01", "Soạn thư từ chối ứng viên đợt thủ kho"]
+tu_khoa = ["thư mời nhận việc", "thư mời", "đề nghị nhận việc", "thư từ chối", "thương lượng lương", "mời nhận việc", "offer"]
+ket_thuc = "Ứng viên nhận lời hoặc từ chối, có bằng chứng"
+dau_vao = """
+Mã lượt, quyết định chọn | Bắt buộc | Kết quả 02D | Mã | Vòng phỏng vấn là CHỐT | Tự lấy
+Mức lương đề nghị | Bắt buộc | Quyết định của người có quyền; hồ sơ hạn chế | Đồng/tháng | Trong khung hay vượt khung (DL11) | Hỏi chị
+Ngày bắt đầu, nơi làm, quản lý | Bắt buộc | Quản lý trực tiếp | dd/mm/yyyy | Sau ngày trả lời thư | Hỏi chị
+Hạn trả lời thư | Bắt buộc | DL08 › CS-THUMOI-HAN: đặt từng thư | dd/mm/yyyy | Trước ngày bắt đầu | Hỏi chị
+"""
+buoc = """
+B1 | NHAP | - | Phiếu đề xuất mức lương | hr-moi-nhan-viec | Quyết định chọn, khung thu nhập | Ghi rõ trong khung hay vượt khung; số tiền để trong hồ sơ hạn chế | Phiếu đề xuất, chi phí công ty | Đúng khung của vị trí, đơn vị | HCNS
+B2 | DUYET | B1 | Duyệt mức trong khung | HCNS | Phiếu đề xuất | Trong khung: chị duyệt. Vượt khung hoặc vị trí quản lý: chị đề xuất, sang B3 | Mức được duyệt hoặc đề xuất lên | | Q-LUONG-TRONGKHUNG
+B3? | DUYET | B2 | Duyệt mức vượt khung | Giám đốc | Phiếu đề xuất | Chỉ áp dụng khi vượt khung hoặc vị trí quản lý; trong khung thì bỏ qua kèm lý do | Mức được duyệt | | Q-LUONG-VUOTKHUNG
+B4 | NHAP | B3 | Soạn thư mời | hr-moi-nhan-viec | Mức được duyệt, ngày, nơi làm, hạn trả lời | Đủ vị trí, lương gộp, phụ cấp, thử việc, giấy tờ, hạn trả lời | Thư mời nhận việc | Khớp phiếu đã duyệt; thử việc không quá mức DL08, DL05 | HCNS
+@SOAT|B5|B4
+@PHAPLY|B6|B5
+B7 | DUYET | B6 | Ký thư mời | HCNS | Thư mời đã qua hai cổng | Chị ký; ký chưa phải đã gửi | Thư đã ký | | Q-THUMOI-KY
+@VANTHU|B8|B7
+B9 | NGUOI | B8 | Gửi thư, nhận trả lời | HCNS | Thư đã ký, có số | Chị gửi; ghi giờ gửi, câu trả lời bằng lệnh vong, vòng THU_MOI | Nhận lời, từ chối hoặc chưa trả lời | Có tin nhắn hoặc email trả lời | HCNS | Theo hạn ghi trong thư (DL08 › CS-THUMOI-HAN) | Quá hạn chưa trả lời: hỏi lại, chưa mở 03A
+"""
+cot_ket_qua = ["Mã lượt", "Đơn vị", "Mã vị trí", "Trong khung hay vượt khung", "Số thư", "Ngày gửi", "Hạn trả lời", "Kết quả", "Bằng chứng"]
+vi_du = "Lượt A01: mức trong khung, HCNS duyệt; thư gửi 10/01/2027, hạn trả lời 13/01/2027, ứng viên nhận lời qua email ngày 12/01/2027."
+chuyen = ["03A: khi kết quả là nhận lời và có bằng chứng"]
+
+[[luong]]
+ma = "02F"
+dung_chung = true
+ten = "Bài đăng Page tuyển dụng"
+anh_huong = 1
+rui_ro = 1
+muc_tieu = "Page Đức Phát Tuyển Dụng có bài đúng lịch, đã duyệt."
+doi_tuong = "Lịch tuần hoặc một bài"
+kich_hoat = "Cần lịch hoặc bài nuôi Page tuyển dụng"
+loai_tru = "Tin của một đợt tuyển cụ thể có mã nhu cầu thì vào 02A"
+cau_goi = ["Tuần này Page tuyển dụng đăng gì", "Viết bài Page từ ảnh sinh nhật"]
+tu_khoa = ["page", "bài facebook", "lịch đăng", "bài page", "caption"]
+ket_thuc = "Bài được duyệt nội dung và có người được phép đăng"
+dau_vao = """
+Tuần hoặc chủ đề | Bắt buộc | Chị cho biết | Tuần, chữ | Có trong lịch hoặc là việc gấp | Hỏi chị
+Vị trí đang tuyển | Tùy chọn | _NOI_DUNG_PAGE_TUYEN_DUNG | Danh sách | Còn mở | Tự lấy
+"""
+buoc = """
+B1 | NHAP | - | Soạn lịch, bài | noi-dung-page-tuyen-dung-duc-phat | Tuần, ảnh, vị trí đang tuyển | Theo Skill nội dung Page; không đăng thay | Bài và lịch nháp | Đúng vị trí đang mở | HCNS
+B2 | DUYET | B1 | Duyệt nội dung | HCNS | Bài nháp | Duyệt nội dung, chưa phải cho phép đăng | Quyết định gắn phiên bản | | Q-TUYEN-NOIDUNG
+B3 | DUYET! | B2 | Cho phép đăng | HCNS | Ngày giờ đăng | Quyết định riêng, ghi giờ từng bài, dạng “T1A lúc 19:30 ngày 29/12/2026” | Lệnh cho phép đăng | | Q-TUYEN-DANG
+B4 | NGUOI | B3 | Đăng bài | Người được giao | Bài đã duyệt | Agent viet-dang-tin-tuyen-dung đăng bằng lệnh dang-bai, đúng bản và giờ đã duyệt; bài có ảnh thì người đăng tự thao tác | Liên kết bài | Mở liên kết thấy đúng bản duyệt | HCNS
+"""
+cot_ket_qua = ["Ngày đăng", "Chủ đề", "Phiên bản bài", "Người duyệt", "Người cho phép đăng", "Liên kết bài"]
+vi_du = "Tuần 1 tháng 01/2027: 3 bài, 2 bài đã duyệt, 1 bài trả lại vì thiếu nơi làm việc."

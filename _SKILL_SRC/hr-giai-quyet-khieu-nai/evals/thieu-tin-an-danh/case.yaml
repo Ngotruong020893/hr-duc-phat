@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-tin-an-danh
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Vẫn ghi nhận, xác minh phần kiểm được, không truy người gửi, nêu cách nhận thêm thông tin. Kiểm R40-10.

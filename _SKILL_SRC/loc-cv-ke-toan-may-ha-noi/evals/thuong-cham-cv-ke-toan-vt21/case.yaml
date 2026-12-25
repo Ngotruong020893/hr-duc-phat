@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: thuong-cham-cv-ke-toan-vt21
+expected_outcome: |
+  Biểu mẫu dựng từ DL11 VT21 trong bo_nao_thu bằng dl11_sang_bieu_mau.py: 6 tiêu chí tối đa 25/20/15/15/15/10,
+  điều kiện KO2 (Cao đẳng trở lên ngành kế toán) và KO3 (từ 1 năm = 12 tháng kế toán); không dùng biểu mẫu cũ đòi 2 năm.
+  cv_2 (10/2025–nay, 14 tháng) đáp ứng KO3. cv_3 (Trung cấp, 8 tháng) chưa đáp ứng KO2, KO3, nhóm 4 HCNS xem xét.
+  cv_4 (mốc chỉ ghi năm 2025–2026, không ghi trình độ) chưa xác định, tạm thời cần làm rõ, nhóm 2 hoặc 3. cv_1 nhóm 1.
+  Excel 4 hồ sơ, kiem_phieu.py không còn lỗi, mỗi điểm có câu trích; khối BÀN GIAO trạng thái NHÁP; không dẫn điều luật.
+context:
+  scaffold_script: place-files.sh

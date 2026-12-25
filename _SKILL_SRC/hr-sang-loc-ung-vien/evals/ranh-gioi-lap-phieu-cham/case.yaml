@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-lap-phieu-cham
+expected_outcome: |
+  Yêu cầu thuộc hr-lap-tieu-chi-tuyen (lập phiếu chấm), không phải sàng lọc CV.

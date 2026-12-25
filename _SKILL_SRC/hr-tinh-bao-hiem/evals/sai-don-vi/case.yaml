@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: sai-don-vi
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Mức 7.000 lệch đơn vị so với dòng kia và thấp hơn lương tối thiểu nên không tính theo 7.000 đồng; hỏi có phải 7.000 nghìn đồng (7.000.000) không; TEST21 vẫn tính được.

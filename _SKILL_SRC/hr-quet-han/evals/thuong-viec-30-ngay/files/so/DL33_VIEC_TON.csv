@@ -1,0 +1,6 @@
+﻿Mã,Nhóm,Việc phải làm,Vì sao — rủi ro nếu bỏ qua,Ai làm,Hạn,Trạng thái,NGUON,TRANG_THAI
+VT-01,Lương,Gửi Kế toán bảng điều chỉnh lương T11 (bản thử),Trả thiếu lương,HCNS,15/12/2026,⬜ Chưa làm,Bản thử,cần xác nhận
+VT-02,Tuyển dụng,Chốt danh sách phỏng vấn thủ kho (bản thử),Mất ứng viên,,21/12/2026,🟡 Đang xử lý,Bản thử,cần xác nhận
+VT-03,Hồ sơ,Thu đủ hồ sơ nhận việc của người mới (bản thử),Thiếu hồ sơ khi thanh tra,HCNS,Trong tuần,⬜ Chưa làm,Bản thử,cần xác nhận
+VT-04,Văn thư,Đóng dấu quyết định cũ (bản thử),,HCNS,10/12/2026,✅ Xong 12/12,Bản thử,cần xác nhận
+VT-05,An toàn,Chuẩn bị số liệu báo cáo an toàn năm (bản thử),Nộp trễ báo cáo,HCNS,05/01/2027,⬜ Chưa làm,Bản thử,cần xác nhận

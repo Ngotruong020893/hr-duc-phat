@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-ky-tiep-lan-ba
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Tra DL14 thấy đã ký hai lần có thời hạn nên lần này phải không xác định thời hạn, hiệu lực 31/12/2026; soạn nháp theo mẫu Bao bì, chức danh ký theo DL01 › PN-KY-HĐLĐ (Giám đốc) và nêu nguồn cũ ghi Tổng Giám đốc; phiếu soát 10 nội dung; ô thiếu có nhãn; việc sau ký; nhắc còn 7 ngày. Kiểm R20-01, R20-02, R20-05, R20-07, R20-09.

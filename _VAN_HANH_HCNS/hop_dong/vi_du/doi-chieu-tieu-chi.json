@@ -1,0 +1,31 @@
+{
+ "dat": {
+  "payload": {
+   "application_id": "SIM-UT01",
+   "position_id": "SIM-P01",
+   "ho_so_ref": "SIM-HS01-v1",
+   "tieu_chi_ref": "SIM-TC01-v1"
+  },
+  "result": {
+   "application_id": "SIM-UT01",
+   "doi_chieu": [
+    {
+     "tieu_chi": "BG1",
+     "muc_khop": "DAT",
+     "can_cu": [
+      "Trực tiếp lập báo giá cho khách hàng doanh nghiệp"
+     ],
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "application_id": "SIM-UT01",
+   "position_id": "SIM-P01",
+   "ho_so_ref": "SIM-HS01-v1"
+  },
+  "vi_sao": "thiếu bộ tiêu chí"
+ }
+}

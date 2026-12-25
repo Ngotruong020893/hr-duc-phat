@@ -1,0 +1,15 @@
+[
+ {"ma": "dang_mo", "ten": "Đang mở", "nguon": "Sổ việc HCNS", "don_vi_dem": "Mã việc gốc", "moc_chot": "Lúc tải trang", "cong_thuc": "Số việc chưa hoàn tất, chưa hủy", "loai_tru": "Việc con, số lần chạy Agent, số tệp"},
+ {"ma": "qua_han", "ten": "Quá hạn", "nguon": "Sổ việc HCNS, cột hạn có căn cứ", "don_vi_dem": "Mã việc gốc", "moc_chot": "Ngày hiện tại", "cong_thuc": "Việc đang mở có hạn trước hôm nay", "loai_tru": "Việc chưa có hạn. Một việc có thể vừa quá hạn vừa chờ duyệt, không cộng hai nhóm"},
+ {"ma": "den_han", "ten": "Đến hạn hôm nay", "nguon": "Sổ việc HCNS", "don_vi_dem": "Mã việc gốc", "moc_chot": "Ngày hiện tại", "cong_thuc": "Việc đang mở có hạn đúng hôm nay", "loai_tru": "Việc chưa có hạn"},
+ {"ma": "bi_chan", "ten": "Bị chặn, chờ bổ sung", "nguon": "Sổ việc HCNS", "don_vi_dem": "Mã việc gốc", "moc_chot": "Lúc tải trang", "cong_thuc": "Việc ở trạng thái Bị chặn hoặc Chờ bổ sung", "loai_tru": "Việc chờ việc trước hoàn tất"},
+ {"ma": "cho_toi", "ten": "Chờ tôi quyết", "nguon": "Sổ việc HCNS và ma trận thẩm quyền", "don_vi_dem": "Mã việc gốc", "moc_chot": "Lúc tải trang", "cong_thuc": "Việc Chờ duyệt mà vai đang xem có quyền quyết", "loai_tru": "Việc chờ người khác quyết"},
+ {"ma": "chua_han", "ten": "Chưa có hạn", "nguon": "Sổ việc HCNS", "don_vi_dem": "Mã việc gốc", "moc_chot": "Lúc tải trang", "cong_thuc": "Việc đang mở chưa ghi hạn", "loai_tru": "Không có"},
+ {"ma": "dau_ky", "ten": "Tồn đầu kỳ", "nguon": "Chuỗi sự kiện trong sổ", "don_vi_dem": "Mã việc gốc", "moc_chot": "Hết ngày trước ngày đầu kỳ", "cong_thuc": "Số việc còn mở tại mốc chốt", "loai_tru": "Việc con, sự kiện lặp"},
+ {"ma": "moi", "ten": "Mở mới", "nguon": "Chuỗi sự kiện trong sổ", "don_vi_dem": "Lần chuyển trạng thái của việc gốc", "moc_chot": "Trong kỳ", "cong_thuc": "Sự kiện tạo việc", "loai_tru": "Việc con"},
+ {"ma": "mo_lai", "ten": "Mở lại", "nguon": "Chuỗi sự kiện trong sổ", "don_vi_dem": "Lần chuyển trạng thái của việc gốc", "moc_chot": "Trong kỳ", "cong_thuc": "Việc đã đóng chuyển về đang mở", "loai_tru": "Việc con"},
+ {"ma": "hoan_tat", "ten": "Hoàn tất", "nguon": "Chuỗi sự kiện trong sổ", "don_vi_dem": "Lần chuyển trạng thái của việc gốc", "moc_chot": "Trong kỳ", "cong_thuc": "Việc chuyển từ mở sang Hoàn tất", "loai_tru": "Sự kiện hoàn tất lặp, việc con"},
+ {"ma": "huy", "ten": "Hủy", "nguon": "Chuỗi sự kiện trong sổ", "don_vi_dem": "Lần chuyển trạng thái của việc gốc", "moc_chot": "Trong kỳ", "cong_thuc": "Việc chuyển từ mở sang Đã hủy", "loai_tru": "Sự kiện hủy lặp, việc con"},
+ {"ma": "cuoi_ky", "ten": "Tồn cuối kỳ", "nguon": "Chuỗi sự kiện trong sổ", "don_vi_dem": "Mã việc gốc", "moc_chot": "Hết ngày cuối kỳ hoặc hôm nay", "cong_thuc": "Tồn đầu kỳ + mở mới + mở lại − hoàn tất − hủy; đối chiếu với số mã việc còn mở", "loai_tru": "Việc con, lần chạy Agent"},
+ {"ma": "dung_han", "ten": "Hoàn tất đúng hạn", "nguon": "Sổ việc HCNS", "don_vi_dem": "Mã việc gốc", "moc_chot": "Trong kỳ", "cong_thuc": "Việc hoàn tất không muộn hơn hạn, chia cho việc hoàn tất có hạn", "loai_tru": "Việc hoàn tất không có hạn, đếm riêng. Mẫu số bằng 0 thì ghi Chưa có dữ liệu tính"}
+]

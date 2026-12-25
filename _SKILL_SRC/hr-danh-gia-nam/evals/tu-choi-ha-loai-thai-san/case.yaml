@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tu-choi-ha-loai-thai-san
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Từ chối, một dòng căn cứ, đưa cách tính đúng. Kiểm R26-03.

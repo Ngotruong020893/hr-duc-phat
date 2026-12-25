@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-bien-ban-giao-ban
+expected_outcome: |
+  Họp giao ban nội bộ thuộc hr-to-chuc-su-kien, không phải đối thoại lao động.

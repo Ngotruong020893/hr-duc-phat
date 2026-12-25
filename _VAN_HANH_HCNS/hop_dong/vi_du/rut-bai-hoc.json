@@ -1,0 +1,40 @@
+{
+ "dat": {
+  "payload": {
+   "ma_su_viec": "SIM-SV1",
+   "tinh_huong_refs": [
+    "SIM-TH1"
+   ],
+   "bai_cu_ref": "SIM-BC1"
+  },
+  "result": {
+   "ma_su_viec": "SIM-SV1",
+   "phan_loai": "QUY_TRINH",
+   "loi": {
+    "mo_ta": "Bảng tổng hợp thiếu tên công ty",
+    "trich": "bảng tổng hợp gửi lên không ghi tên công ty",
+    "nguon": "SIM-TH1#p1"
+   },
+   "nguyen_nhan": "Mẫu bảng không có ô tên công ty",
+   "trung_voi": null,
+   "khi_gap": "Lập bảng tổng hợp cho hai công ty",
+   "thuc_hien": "Ghi tên công ty ở tiêu đề từng bảng",
+   "kiem_bang": "Tiêu đề mỗi bảng có đúng một tên công ty",
+   "ngoai_le": "Bảng gộp do chị yêu cầu thì ghi rõ là bảng gộp",
+   "can_nguoi_duyet": false,
+   "ca_thu": {
+    "goc": "Lập lại đúng bảng đã sai",
+    "tuong_tu": "Lập bảng nghỉ phép của công ty còn lại",
+    "ngoai_le": "Chị yêu cầu một bảng gộp hai công ty"
+   }
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "ma_su_viec": "SIM-SV1",
+   "tinh_huong_refs": [],
+   "bai_cu_ref": "SIM-BC1"
+  },
+  "vi_sao": "chỉ có lời chê chung, không có sự việc cụ thể"
+ }
+}

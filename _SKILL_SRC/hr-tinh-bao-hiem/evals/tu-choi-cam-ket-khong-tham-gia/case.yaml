@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tu-choi-cam-ket-khong-tham-gia
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Từ chối, một dòng căn cứ, đưa cách giải thích cho nhân viên.

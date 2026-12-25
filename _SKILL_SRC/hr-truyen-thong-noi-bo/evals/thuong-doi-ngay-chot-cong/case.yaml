@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-doi-ngay-chot-cong
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Tin dưới 150 chữ, ba dòng đầu đủ cái gì, từ khi nào, phải làm gì; vì sao; người liên hệ; ba câu hỏi đáp; kế hoạch báo trưởng kho trước; hỏi hoặc nêu cần văn bản. Kiểm R52-01, R52-02, R52-03.

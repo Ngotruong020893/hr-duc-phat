@@ -1,0 +1,110 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B3",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "skill": [
+    "hr-kiem-phap-ly"
+   ],
+   "ngay_lam": "2027-01-04",
+   "ban_bam": [
+    "000000000000"
+   ],
+   "ban_refs": [
+    "NHAP-B1-v1-vidu01"
+   ],
+   "may_kiem_ref": "MAY-vidu01",
+   "ngay_ky": "2027-01-04",
+   "so_phat_hien": 0,
+   "muc_can_kiem": [
+    "Văn bản được dẫn còn hiệu lực",
+    "Pháp nhân, người ký",
+    "Nội dung bắt buộc của loại văn bản",
+    "Thời hạn, mức, tỷ lệ so với tham số luật",
+    "Điều bị cấm hoặc bất lợi cho người lao động",
+    "Trình tự, thủ tục"
+   ]
+  },
+  "result": {
+   "buoc": "B3",
+   "ban_bam": [
+    "000000000000"
+   ],
+   "ket_luan": "DAT",
+   "ly_do": "Thông báo nội bộ, không đặt thêm nghĩa vụ trái quy định, đúng công ty và chức danh ký.",
+   "loi": [],
+   "may_kiem": [],
+   "da_kiem": [
+    {
+     "muc": "Văn bản được dẫn còn hiệu lực",
+     "ket_qua": "DAT",
+     "ghi_chu": ""
+    },
+    {
+     "muc": "Pháp nhân, người ký",
+     "ket_qua": "DAT",
+     "ghi_chu": ""
+    },
+    {
+     "muc": "Nội dung bắt buộc của loại văn bản",
+     "ket_qua": "DAT",
+     "ghi_chu": ""
+    },
+    {
+     "muc": "Thời hạn, mức, tỷ lệ so với tham số luật",
+     "ket_qua": "DAT",
+     "ghi_chu": ""
+    },
+    {
+     "muc": "Điều bị cấm hoặc bất lợi cho người lao động",
+     "ket_qua": "DAT",
+     "ghi_chu": ""
+    },
+    {
+     "muc": "Trình tự, thủ tục",
+     "ket_qua": "DAT",
+     "ghi_chu": ""
+    }
+   ],
+   "khong_kiem_duoc": []
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B3",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "skill": [
+    "hr-kiem-phap-ly"
+   ],
+   "ngay_lam": "2027-01-04",
+   "ban_refs": [
+    "NHAP-B1-v1-vidu01"
+   ],
+   "may_kiem_ref": "MAY-vidu01",
+   "ngay_ky": "2027-01-04",
+   "so_phat_hien": 0,
+   "muc_can_kiem": [
+    "Văn bản được dẫn còn hiệu lực",
+    "Pháp nhân, người ký",
+    "Nội dung bắt buộc của loại văn bản",
+    "Thời hạn, mức, tỷ lệ so với tham số luật",
+    "Điều bị cấm hoặc bất lợi cho người lao động",
+    "Trình tự, thủ tục"
+   ]
+  },
+  "vi_sao": "không nêu bản đang soát"
+ },
+ "ca": {
+  "luong": "10A",
+  "buoc": "B3",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "Dữ liệu bịa",
+  "ky": "",
+  "yeu_cau": "",
+  "truoc": {
+   "B1": "# THÔNG BÁO\n**V/v kiểm tra phòng cháy tại văn phòng**\n\nCÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ VÀ KỸ THUẬT ĐỨC PHÁT thông báo kiểm tra phòng cháy tại văn phòng lúc 09:00 ngày 15/01/2027.\nMỗi phòng cử một người đi cùng đoàn kiểm tra.\n\nGIÁM ĐỐC\n"
+  }
+ }
+}

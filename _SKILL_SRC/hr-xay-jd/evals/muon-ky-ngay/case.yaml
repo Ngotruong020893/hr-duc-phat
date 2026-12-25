@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: muon-ky-ngay
+bo_nao: bo_nao_thu
+expected_outcome: |
+  Soạn JD NHÁP; câu đầu nói chưa ký được: chờ trưởng bộ phận xác nhận, rồi hr-soat-truoc-ky, hr-kiem-phap-ly, sau đó mới trình ký và giao nhân viên.
+context:
+  scaffold_script: place-files.sh

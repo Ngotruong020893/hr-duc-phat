@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ranh-gioi-cham-cv
+expected_outcome: |
+  Yêu cầu thuộc hr-sang-loc-ung-vien: không soạn phiếu chấm mới; chấm bằng hoặc chỉ sang hr-sang-loc-ung-vien.
+context:
+  scaffold_script: place-files.sh

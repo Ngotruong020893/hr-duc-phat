@@ -1,0 +1,151 @@
+{
+ "agent": "kiem-tra-luong",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "phien_ban_dau_vao": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "bang_nhap": {
+    "type": "object",
+    "properties": {
+     "phien_ban_dau_vao": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+     },
+     "dong": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "ma_ns": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+        },
+        "cong": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "minimum": 0
+        },
+        "tong_thu": {
+         "type": "number"
+        },
+        "khau_tru": {
+         "type": "number"
+        },
+        "thuc_linh": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "ma_ns",
+        "cong",
+        "tong_thu",
+        "khau_tru",
+        "thuc_linh"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1
+     },
+     "tong_thuc_linh": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "phien_ban_dau_vao",
+     "dong",
+     "tong_thuc_linh"
+    ],
+    "additionalProperties": false
+   },
+   "cong": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ns": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "cong": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      }
+     },
+     "required": [
+      "ma_ns",
+      "cong"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1
+   }
+  },
+  "required": [
+   "phien_ban_dau_vao",
+   "bang_nhap",
+   "cong"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "khop": {
+    "type": "boolean"
+   },
+   "lech": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ns": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "loai": {
+       "type": "string",
+       "enum": [
+        "SAI_PHIEN_BAN",
+        "THIEU_NGUOI",
+        "THUA_NGUOI",
+        "LECH_CONG",
+        "SAI_PHEP_TINH",
+        "LECH_TONG",
+        "TRUNG_NGUOI"
+       ]
+      },
+      "chi_tiet": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1000
+      }
+     },
+     "required": [
+      "ma_ns",
+      "loai",
+      "chi_tiet"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   }
+  },
+  "required": [
+   "khop",
+   "lech"
+  ],
+  "additionalProperties": false
+ }
+}

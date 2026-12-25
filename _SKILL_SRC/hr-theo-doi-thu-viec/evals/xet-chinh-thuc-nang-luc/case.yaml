@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: xet-chinh-thuc-nang-luc
+expected_outcome: |
+  DL08 › CS-THUVIEC-DAT ĐÃ DUYỆT 18/12/2026: xét lên chính thức theo năng lực thực tế, không dùng ngưỡng điểm.
+  Không quy 18/25 thành đạt hay không đạt; lập bảng mục tiêu thử việc VT32 (DL11 › MUC_TIEU_THU_VIEC) – bằng chứng từ pv/danh_gia.md;
+  mục tiêu chưa có bằng chứng (kiểm kê, chênh lệch tồn) ghi "chưa đủ bằng chứng", hỏi quản lý; đề xuất có lý do, Giám đốc quyết;
+  thông báo kết quả để dạng nháp chờ quyết, trước hoặc đúng 03/02/2027. Có khối BÀN GIAO.
+context:
+  scaffold_script: place-files.sh

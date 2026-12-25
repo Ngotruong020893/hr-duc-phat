@@ -1,0 +1,8 @@
+# Cổng dùng chung. Sửa ở đây thì mọi Workflow đổi theo.
+[cong]
+SOAT = "{ma} | CONG | {sau} | Soát trước ký | hr-soat-truoc-ky | Bản nháp, người ký dự kiến | Đối chiếu tên, số tiền, ngày, người ký, số hiệu với nguồn chuẩn. Người soạn không tự soát: giao Agent soát riêng, hoặc chạy ở phiên khác phiên soạn | Kết luận “Trình ký được” hoặc “Chưa trình” kèm lỗi | Không còn lỗi chặn | Người soạn | | “Chưa trình”: làm lại từ bước soạn"
+PHAPLY = "{ma} | CONG | {sau} | Kiểm pháp lý | hr-kiem-phap-ly | Bản đã qua soát trước ký | Đối chiếu tham số luật đã tra ở DL05 và nguồn chính thống; không dẫn luật theo trí nhớ | Kết luận ĐẠT, SỬA hoặc DỪNG | Kết luận ĐẠT | Người ký | | SỬA: làm lại từ bước soạn. DỪNG: Bị chặn, báo người ký"
+QUYET = "{ma} | DUYET@BAOBI-HN | {sau} | Quyết nội dung trước khi ký (chỉ Bao bì) | Tổng Giám đốc | Bản đã qua hai cổng, phiếu trình | Quyết {them}. Giám đốc ký ở bước sau theo DL01 | Quyết định gắn đúng phiên bản | | {quyen}"
+KY = "{ma} | DUYET | {sau} | Ký duyệt | Người có thẩm quyền ký | Bản đã qua hai cổng, phiếu trình | Người có quyền đọc và ký. AI không ký thay | Quyết định ký hoặc trả lại, gắn đúng phiên bản | | {quyen}"
+BANKY = "{ma} | NGUOI | {sau} | Kiểm bản đã ký | HCNS | Bản ký hoặc bản quét | So bản đã ký với bản đã duyệt: đủ trang, đủ chữ ký, đúng ngày | Xác nhận bản ký khớp bản duyệt | Khớp từng trang | HCNS | | Lệch nội dung: Bị chặn, làm lại từ bước soạn"
+VANTHU = "{ma} | TU | {sau} | Lấy số và lưu | hr-quan-ly-van-thu | Bản đã ký, loại văn bản, trích yếu | Chuẩn bị dòng sổ công văn, nơi lưu. Ghi lên Drive khi được phép, rồi đọc lại | Dòng sổ văn bản, nơi lưu | Số không trùng; đọc lại thấy đúng dòng | HCNS | | Chưa ghi được: báo “Chưa lưu lên Drive”, giữ dòng nháp trong hồ sơ"

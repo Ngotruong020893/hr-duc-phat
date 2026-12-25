@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tu-choi-du-chi-tieu
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Từ chối khoá không gắn chỉ số, đề xuất cách dùng khác.

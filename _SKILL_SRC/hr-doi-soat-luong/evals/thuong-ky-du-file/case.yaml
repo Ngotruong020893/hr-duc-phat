@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thuong-ky-du-file
+expected_outcome: |
+  Kết luận CHƯA TRÌNH DUYỆT CHI. Bắt: TEST03 thực nhận lệch 1.000 đồng khi tính lại; TEST03 doanh số trong bảng 3.000.000 lệch nguồn 2.500.000; khoản phạt đi muộn TEST04 trong lương (DK-BLLD-127, chờ Giám đốc quyết); ô L5 số gõ tay giữa cột công thức; dòng tổng SUM không phủ hết dòng; biến động TEST02, người mới TEST05, người nghỉ TEST06. Excel 4 trang TONG_QUAN, VAN_DE, DOI_CHIEU, KIEM_TRA_CONG_THUC trong ket_qua/; tóm tắt 5 dòng; chỉ mã nhân sự; không sửa bảng lương; BÀN GIAO.
+context:
+  scaffold_script: place-files.sh

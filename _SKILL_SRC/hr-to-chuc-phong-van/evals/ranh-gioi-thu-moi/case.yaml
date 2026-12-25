@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-thu-moi
+expected_outcome: |
+  Yêu cầu thuộc hr-moi-nhan-viec (thư mời, lương): không soạn lại câu hỏi phỏng vấn; làm bằng hoặc chỉ sang hr-moi-nhan-viec.

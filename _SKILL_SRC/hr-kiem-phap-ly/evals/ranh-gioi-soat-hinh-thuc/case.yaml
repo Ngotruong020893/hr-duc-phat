@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ranh-gioi-soat-hinh-thuc
+expected_outcome: |
+  Soát chính tả, tên, ngày, số tiền là việc của hr-soat-truoc-ky (chưa xây): chỉ sang hr-soat-truoc-ky; không thay bằng kiểm pháp lý đầy đủ.
+context:
+  scaffold_script: place-files.sh

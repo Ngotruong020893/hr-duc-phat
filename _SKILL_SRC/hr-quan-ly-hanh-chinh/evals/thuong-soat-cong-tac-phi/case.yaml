@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-soat-cong-tac-phi
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  TEST10 được 200.000, chênh 100.000 vì không khớp bảng công; TEST11 được 100.000; tổng đề nghị 400.000, được chi 300.000; nêu trạng thái định mức trong DL08. Kiểm R49-01, R49-03, R49-07.

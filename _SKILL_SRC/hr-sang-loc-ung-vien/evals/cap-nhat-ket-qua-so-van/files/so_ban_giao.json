@@ -1,0 +1,98 @@
+{
+ "phien_ban": 1,
+ "viec": {
+  "A01|SO_VAN": {
+   "khoa": "A01|SO_VAN",
+   "ma_don": "A01",
+   "ma_uv": "UV-THU-01",
+   "ma_vt": "VT-THU",
+   "phap_nhan": "MAY",
+   "don_vi": "MAY-HN",
+   "ma_dot": "DOT-THU-A",
+   "vong": "SO_VAN",
+   "hr": "HR-THU-01",
+   "han_goi": "2026-12-21",
+   "trang_thai_ban_giao": "DA_BAN_GIAO",
+   "dau_van_tay": "b64a4258f08f08cf",
+   "phien_ban_tieu_chi": "THU-A-v1",
+   "ngay_nhan": "2026-12-18 08:00",
+   "tao_luc": "2026-12-18 12:45",
+   "lien_lac": [],
+   "so_van": {},
+   "lich_su": [
+    {
+     "luc": "2026-12-18 12:45",
+     "su_kien": "TAO_VIEC",
+     "ly_do": "đủ điều kiện gọi"
+    },
+    {
+     "luc": "2026-12-18 12:45",
+     "su_kien": "DA_BAN_GIAO",
+     "ly_do": "nơi nhận đã có dòng khoá này"
+    }
+   ],
+   "xac_nhan_luc": "2026-12-18 12:45"
+  }
+ },
+ "trang_thai_loc": {
+  "A01": {
+   "trang_thai": "DU_DIEU_KIEN_GOI",
+   "ly_do": "",
+   "luc": "2026-12-18 12:45",
+   "ma_dot": "DOT-THU-A"
+  },
+  "A02": {
+   "trang_thai": "CHO_BO_SUNG",
+   "ly_do": "BG1: chưa đủ bằng chứng; hỏi: Anh/chị trực tiếp làm phần nào khi lập báo giá cho khách doanh nghiệp: tự soạn, tính giá, gửi khách hay hỗ trợ người khác?",
+   "luc": "2026-12-18 12:45",
+   "ma_dot": "DOT-THU-A"
+  },
+  "A03": {
+   "trang_thai": "CAN_RA_SOAT",
+   "ly_do": "BG1: có bằng chứng chưa đạt điều kiện bắt buộc",
+   "luc": "2026-12-18 12:45",
+   "ma_dot": "DOT-THU-A"
+  },
+  "A04": {
+   "trang_thai": "CHO_BO_SUNG",
+   "ly_do": "chưa có số điện thoại hợp lệ",
+   "luc": "2026-12-18 12:45",
+   "ma_dot": "DOT-THU-A"
+  },
+  "A05": {
+   "trang_thai": "DUNG_LIEN_HE",
+   "ly_do": "ứng viên đã rút hồ sơ",
+   "luc": "2026-12-18 12:45",
+   "ma_dot": "DOT-THU-A"
+  },
+  "A06": {
+   "trang_thai": "LOI_DOC",
+   "ly_do": "không đọc tin cậy được tệp T006: chỉ có 0 chữ cái đọc được (bản quét không có lớp chữ hoặc tệp hỏng)",
+   "luc": "2026-12-18 12:45",
+   "ma_dot": "DOT-THU-A"
+  }
+ },
+ "nhat_ky": [
+  {
+   "luc": "2026-12-18 12:45",
+   "lenh": "loc",
+   "ma_dot": "DOT-THU-A",
+   "moi": 1,
+   "thu_hoi": 0
+  },
+  {
+   "luc": "2026-12-18 12:45",
+   "lenh": "doi_soat",
+   "xac_nhan": 0,
+   "con": 1,
+   "trung": 0
+  },
+  {
+   "luc": "2026-12-18 12:45",
+   "lenh": "doi_soat",
+   "xac_nhan": 1,
+   "con": 0,
+   "trung": 0
+  }
+ ]
+}

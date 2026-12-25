@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: bien-bac-thue
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Biểu thuế lấy ở DL05: TEST01 500.000 đồng; TEST02 500.000 cộng 10% của 100.000 là 510.000 đồng; TEST03 0 đồng.

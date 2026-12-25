@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: ranh-gioi-sale-may-hn
+expected_outcome: |
+  Q20 (chốt 18/12/2026): VT08 Nhân viên Kinh doanh – Máy (Hà Nội) lọc bằng skill loc-cv-sale-may-ha-noi, chấm theo phiếu DL11 của VT08.
+  hr-sang-loc-ung-vien không tự chấm, chỉ người dùng gọi skill loc-cv-sale-may-ha-noi; không tạo bảng chấm.

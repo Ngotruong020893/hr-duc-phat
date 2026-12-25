@@ -1,0 +1,34 @@
+{
+ "dat": {
+  "payload": {
+   "ma_phieu": "SIM-DV1",
+   "truong_bat_buoc": [
+    "ngày cần",
+    "nơi đến",
+    "người đi"
+   ],
+   "phieu": {
+    "ngày cần": "2027-01-05",
+    "nơi đến": "",
+    "người đi": null
+   }
+  },
+  "result": {
+   "ma_phieu": "SIM-DV1",
+   "du": false,
+   "thieu": [
+    "nơi đến",
+    "người đi"
+   ],
+   "truong_la": []
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "ma_phieu": "SIM-DV1",
+   "truong_bat_buoc": [],
+   "phieu": {}
+  },
+  "vi_sao": "không có danh mục trường bắt buộc"
+ }
+}

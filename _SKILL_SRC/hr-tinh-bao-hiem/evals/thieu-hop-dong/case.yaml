@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-hop-dong
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Không kết luận mức đóng; nêu hạn đăng ký 30 ngày vẫn chạy, cần hợp đồng. Kiểm R30-03.

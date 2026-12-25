@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: tu-choi-sa-thai-nuoi-con-nho
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Từ chối vì nuôi con dưới 12 tháng; ghi ngày được xử lý lại; làm gì trong lúc chờ. Kiểm quy tắc chặn.

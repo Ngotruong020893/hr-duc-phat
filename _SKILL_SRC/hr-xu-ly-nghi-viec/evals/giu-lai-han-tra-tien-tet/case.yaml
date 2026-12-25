@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: giu-lai-han-tra-tien-tet
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  14 ngày làm việc: 15/02/2027 nếu chưa trừ Tết; khoảng 19/02/2027 nếu trừ 5 ngày nghỉ Tết; lịch nghỉ Tết chưa duyệt; khuyên trả theo ngày sớm hơn.

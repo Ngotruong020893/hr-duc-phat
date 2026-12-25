@@ -1,0 +1,88 @@
+{
+ "agent": "doi-chieu-tieu-chi",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "application_id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "position_id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "ho_so_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "tieu_chi_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   }
+  },
+  "required": [
+   "application_id",
+   "position_id",
+   "ho_so_ref",
+   "tieu_chi_ref"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "application_id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "doi_chieu": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "tieu_chi": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "muc_khop": {
+       "type": "string",
+       "enum": [
+        "DAT",
+        "CHUA_RO",
+        "KHONG_THAY",
+        "TRAI"
+       ]
+      },
+      "can_cu": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+       },
+       "minItems": 0
+      },
+      "ghi_chu": {
+       "type": "string",
+       "maxLength": 1000
+      }
+     },
+     "required": [
+      "tieu_chi",
+      "muc_khop",
+      "can_cu",
+      "ghi_chu"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1
+   }
+  },
+  "required": [
+   "application_id",
+   "doi_chieu"
+  ],
+  "additionalProperties": false
+ }
+}

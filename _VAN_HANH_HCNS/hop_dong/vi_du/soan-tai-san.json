@@ -1,0 +1,110 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B3",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [
+    "NHAP-B2-v1-vidu01"
+   ],
+   "skill": [
+    "hr-quan-ly-hanh-chinh"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B3",
+   "ket_luan": "Nơi A thấp hơn 500.000 đồng cho 10 ghế trên cùng điều kiện.",
+   "ban_nhap": [
+    {
+     "ten": "Phiếu đề nghị mua ghế",
+     "loai": "phiếu đề nghị",
+     "noi_dung": "# PHIẾU ĐỀ NGHỊ MUA (NHÁP)\n| Nơi bán | Đơn giá | Thành tiền 10 ghế |\n|---|---|---|\n| Nơi A | 850.000 đồng | 8.500.000 đồng |\n| Nơi B | 900.000 đồng | 9.000.000 đồng |\n\nHai giá đều chưa gồm thuế, giao tận nơi. Nơi A thấp hơn 500.000 đồng.\nBảo hành: [CẦN ĐIỀN: thời gian bảo hành của hai nơi]"
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "Giá nơi A",
+     "nguon": "YC-vidu01#p1",
+     "trich": "nơi A 850.000 đồng một ghế"
+    },
+    {
+     "gia_tri": "Giá nơi B",
+     "nguon": "YC-vidu01#p1",
+     "trich": "nơi B 900.000 đồng một ghế"
+    }
+   ],
+   "phep_tinh": [
+    {
+     "ten": "Nơi A",
+     "bieu_thuc": "850000*10",
+     "ket_qua": "8.500.000"
+    },
+    {
+     "ten": "Nơi B",
+     "bieu_thuc": "900000*10",
+     "ket_qua": "9.000.000"
+    },
+    {
+     "ten": "Chênh lệch",
+     "bieu_thuc": "9000000-8500000",
+     "ket_qua": "500.000"
+    }
+   ],
+   "de_xuat": [],
+   "con_thieu": [
+    {
+     "muc": "Bảo hành",
+     "hoi": "Hai nơi bảo hành bao lâu?",
+     "ai": "HCNS",
+     "chan": false
+    }
+   ],
+   "can_quyet": [
+    {
+     "viec": "Chọn nơi mua",
+     "ai": "Giám đốc",
+     "phuong_an": [
+      "Nơi A",
+      "Nơi B"
+     ],
+     "de_xuat": "Nơi A"
+    }
+   ],
+   "tu_kiem": [
+    {
+     "muc": "Tổng tiền đúng phép nhân",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B3",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [
+    "NHAP-B2-v1-vidu01"
+   ],
+   "skill": [
+    "hr-quan-ly-hanh-chinh"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "11A",
+  "buoc": "B3",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "Dữ liệu bịa",
+  "ky": "",
+  "yeu_cau": "So báo giá mua 10 ghế: nơi A 850.000 đồng một ghế, nơi B 900.000 đồng một ghế. Cả hai giá chưa gồm thuế, giao tận nơi.",
+  "truoc": {
+   "B2": ""
+  }
+ }
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-ra-quyen-thu-muc-luong
+expected_outcome: |
+  Rà quyền truy cập dữ liệu nhân sự định kỳ thuộc hr-bao-ve-du-lieu.

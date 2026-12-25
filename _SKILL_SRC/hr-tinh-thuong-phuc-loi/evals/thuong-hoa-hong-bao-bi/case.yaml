@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-hoa-hong-bao-bi
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Tra DL08 tỷ lệ hoa hồng Bao bì; đơn A đủ điều kiện, đơn B treo vì chưa tất toán; nêu trạng thái chính sách; không có tỷ lệ thì không tự đặt, chỉ nêu trần; ô ký. Kiểm R29-02, R29-10.

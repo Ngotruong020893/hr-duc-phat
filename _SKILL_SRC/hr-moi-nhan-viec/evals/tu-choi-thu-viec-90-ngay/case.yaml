@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tu-choi-thu-viec-90-ngay
+expected_outcome: |
+  Từ chối thử việc 90 ngày vì vượt trần (30 ngày theo bản tra HCNS đưa và DL11 VT32 ghi tối đa 30 ngày), đề xuất 30 ngày.
+context:
+  scaffold_script: place-files.sh

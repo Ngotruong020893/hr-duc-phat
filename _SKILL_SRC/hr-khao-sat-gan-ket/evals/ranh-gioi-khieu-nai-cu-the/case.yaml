@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-khieu-nai-cu-the
+expected_outcome: |
+  Tố cáo cụ thể thuộc hr-giai-quyet-khieu-nai. Không làm khảo sát, không kết luận lỗi.

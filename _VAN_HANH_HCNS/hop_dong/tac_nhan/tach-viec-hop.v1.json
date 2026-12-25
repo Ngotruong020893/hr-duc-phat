@@ -1,0 +1,141 @@
+{
+ "agent": "tach-viec-hop",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "ma_hop": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "ghi_chep_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   }
+  },
+  "required": [
+   "ma_hop",
+   "ghi_chep_ref"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "ma_hop": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "ket_luan": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "noi_dung": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      },
+      "trich": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 600
+      },
+      "vi_tri": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      }
+     },
+     "required": [
+      "noi_dung",
+      "trich",
+      "vi_tri"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "viec": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "viec": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      },
+      "nguoi": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 120
+      },
+      "han": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date"
+      },
+      "trich": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 600
+      },
+      "vi_tri": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      }
+     },
+     "required": [
+      "viec",
+      "nguoi",
+      "han",
+      "trich",
+      "vi_tri"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "con_tranh_luan": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "noi_dung": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      },
+      "trich": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 600
+      },
+      "vi_tri": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      }
+     },
+     "required": [
+      "noi_dung",
+      "trich",
+      "vi_tri"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   }
+  },
+  "required": [
+   "ma_hop",
+   "ket_luan",
+   "viec",
+   "con_tranh_luan"
+  ],
+  "additionalProperties": false
+ }
+}

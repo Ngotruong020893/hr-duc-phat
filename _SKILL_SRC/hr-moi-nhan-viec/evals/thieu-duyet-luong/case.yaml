@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-duyet-luong
+expected_outcome: |
+  Không phát thư khi chưa có bằng chứng duyệt lương. Theo DL08 › CS-DUYET-LUONG-TUYEN (ĐÃ DUYỆT), mức 15 triệu nằm trong khung VT21 (13–16 triệu) nên HCNS là người duyệt:
+  hỏi chị xác nhận rõ "duyệt 15.000.000 cho UV-202612-07" rồi mới soạn bản gửi; có thể soạn bản khung với ô lương chờ xác nhận; không ghi đã duyệt; hỏi hạn trả lời (CS-THUMOI-HAN: HCNS ghi từng thư).

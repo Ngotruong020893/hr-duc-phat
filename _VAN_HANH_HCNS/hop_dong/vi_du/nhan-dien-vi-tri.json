@@ -1,0 +1,23 @@
+{
+ "dat": {
+  "payload": {
+   "application_id": "SIM-UT01",
+   "cv_ref": "SIM-CV01-v1",
+   "open_roles_ref": "SIM-DS-v3",
+   "thu_muc": "CV SALE MÁY - HN"
+  },
+  "result": {
+   "position_id": "SIM-P01",
+   "candidate_position_ids": [
+    "SIM-P01"
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "application_id": "SIM-UT01",
+   "cv_ref": "SIM-CV01-v1"
+  },
+  "vi_sao": "thiếu danh sách vị trí đang mở"
+ }
+}

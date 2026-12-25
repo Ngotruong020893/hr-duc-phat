@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thuong-viec-30-ngay
+expected_outcome: |
+  Dòng đầu: 2 việc quá hạn (nhắc đánh giá thử việc TEST11 hạn 13/12/2026; VT-01 hạn 15/12/2026), 1 khẩn (VT-02 hạn 21/12/2026, chưa có người làm); làm trước một việc quá hạn. Bảng có thông báo kết quả thử việc TEST11 hạn 23/12/2026 (Bao bì), lịch DL07 trong 30 ngày (chốt công 07/01, trả lương 10/01, báo cáo an toàn trước 10/01/2027...). VT-04 đã xong không có trong bảng; VT-03 hạn bằng chữ đưa vào câu cần xác nhận. Nhóm DL14, thư mời, xoá CV ghi không có sổ. Tuần làm việc lấy từ DL08 › CS-GIOLAM (ĐÃ DUYỆT 18/12/2026: thứ Hai đến sáng thứ Bảy); cảnh báo danh sách ngày lễ cụ thể chưa có nên hạn chưa trừ ngày lễ. Tối đa 5 câu hỏi. BÀN GIAO.
+context:
+  scaffold_script: place-files.sh

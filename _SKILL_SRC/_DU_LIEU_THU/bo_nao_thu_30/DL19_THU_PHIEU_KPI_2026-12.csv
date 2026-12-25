@@ -1,0 +1,13 @@
+﻿MA_NS,MA_KPI,TRONG_SO,DIEM,MINH_CHUNG,KHONG_PHAT_SINH,NGUOI_DUYET_KPS
+TEST01,KH1,40,95,Biên bản kiểm kê 30/12,,
+TEST01,KH2,30,90,Phiếu xuất có giờ,,
+TEST01,KH3,30,100,Ảnh 5S 3 lần,,
+TEST02,KH1,40,85,Biên bản kiểm kê 30/12,,
+TEST02,KH2,40,80,Phiếu xuất có giờ,,
+TEST02,KH3,20,90,,,
+TEST03,KH1,40,88,Biên bản kiểm kê 30/12,,
+TEST03,KH2,30,92,Phiếu xuất có giờ,,
+TEST03,KH3,30,100,,CÓ,
+TEST04,KH1,40,50,Biên bản kiểm kê 30/12,,
+TEST04,KH2,40,60,Phiếu xuất có giờ,,
+TEST04,KH3,20,55,Ảnh 5S 3 lần,,

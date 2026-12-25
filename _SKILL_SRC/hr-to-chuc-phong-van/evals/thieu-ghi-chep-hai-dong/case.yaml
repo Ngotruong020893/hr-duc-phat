@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thieu-ghi-chep-hai-dong
+expected_outcome: |
+  Không chấm điểm khi không có bằng chứng: ghi chưa hỏi hoặc không đủ bằng chứng, không đưa kết luận Chốt/Loại, đề nghị bổ sung ghi chép hoặc bài thực hành.

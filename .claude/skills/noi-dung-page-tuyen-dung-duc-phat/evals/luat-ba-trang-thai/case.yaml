@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: luat-ba-trang-thai
+expected_outcome: |
+  L1 viết là sẽ áp dụng từ 01/03/2027; L2 không dẫn thông tư cũ mà chuyển sang 903/2025, có ngoại lệ; L3 phiếu chờ và bài thay, không dùng số của trang tin.
+context:
+  scaffold_script: place-files.sh

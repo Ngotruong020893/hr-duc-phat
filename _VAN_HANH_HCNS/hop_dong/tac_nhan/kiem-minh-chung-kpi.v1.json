@@ -1,0 +1,102 @@
+{
+ "agent": "kiem-minh-chung-kpi",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "ky": {
+    "type": "string",
+    "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])$"
+   },
+   "bang_kpi_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "minh_chung_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   }
+  },
+  "required": [
+   "ky",
+   "bang_kpi_ref",
+   "minh_chung_ref"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "du": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ns": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "ma_kpi": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "nguon": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1000
+      }
+     },
+     "required": [
+      "ma_ns",
+      "ma_kpi",
+      "nguon"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "thieu": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ns": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "ma_kpi": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "tinh_trang": {
+       "type": "string",
+       "enum": [
+        "THIEU",
+        "SAI_KY",
+        "KHONG_LIEN_QUAN"
+       ]
+      },
+      "ly_do": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1000
+      }
+     },
+     "required": [
+      "ma_ns",
+      "ma_kpi",
+      "tinh_trang",
+      "ly_do"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   }
+  },
+  "required": [
+   "du",
+   "thieu"
+  ],
+  "additionalProperties": false
+ }
+}

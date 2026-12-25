@@ -1,0 +1,736 @@
+# Danh mục và phiếu đặc tả tác nhân. Nguồn duy nhất: .claude/agents/<mã>.md sinh từ đây bằng lệnh `hcns sinh-tac-nhan`.
+# kieu AGENT: cần đọc hiểu văn bản, chạy bằng Claude. kieu HAM: so khớp, tính toán, chạy bằng mã trong dong_co/ham.py.
+# buoc: bước Workflow được phép gọi. thu_tu: vị trí trong chuỗi của bước. Mỗi cặp bước và đầu ra chỉ có một chủ.
+# vai: SOAN là Agent soạn theo bước, SOAT là Agent soát ở cổng. Hai loại này dùng chung hợp đồng (hop_dong), lấy cách làm từ Skill của bước.
+[mac_dinh]
+phien_ban = "1.0"
+trang_thai = "SAN_SANG"
+so_lan_toi_da = 2
+het_han_phut = 30
+quyen = "Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc"
+khi_loi = "Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi"
+ban_giao_quy_tac = "QT-BG-01"
+
+# Skill riêng theo vị trí: bộ thực thi đưa tệp quy ước của Skill vào gói của ba Agent dưới đây khi hồ sơ đúng vị trí. Vị trí khác dùng Skill chung.
+[[skill_vi_tri]]
+ma = "VT08"
+skill = "loc-cv-sale-may-ha-noi"
+tep = "references/quy_uoc_agent.md"
+tac_nhan = ["trich-xuat-cv", "doi-chieu-tieu-chi", "soan-phieu-so-van"]
+
+[[skill_vi_tri]]
+ma = "VT21"
+skill = "loc-cv-ke-toan-may-ha-noi"
+tep = "references/quy_uoc_agent.md"
+tac_nhan = ["trich-xuat-cv", "doi-chieu-tieu-chi", "soan-phieu-so-van"]
+
+[[tac_nhan]]
+ma = "nhan-dien-vi-tri"
+phien_ban = "1.1"
+kieu = "AGENT"
+nhom = "02"
+muc_tieu = "Xác định hồ sơ ứng tuyển thuộc vị trí nào đang mở"
+goi_khi = "Có CV mới đã qua kiểm trùng ở bước B1, chưa có mã vị trí được xác nhận"
+loai_tru = "CV đã có vị trí do nhân sự xác nhận; chấm hồ sơ"
+dau_ra = "Phiếu xác định vị trí hoặc yêu cầu xác minh"
+nguon = ["DL11.VI_TRI", "DL16.DOT_TUYEN", "DL39.DANH_MUC_CV"]
+skill = "hr-sang-loc-ung-vien"
+quy_tac = ["QT-TD-01"]
+buoc = ["02B.B2"]
+thu_tu = 1
+noi_nhan = "trich-xuat-cv"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+cam = ["Chấm điểm", "Gán vị trí khi còn mơ hồ"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "trich-xuat-cv"
+phien_ban = "1.2"
+kieu = "AGENT"
+nhom = "02"
+muc_tieu = "Chép nguyên văn các câu trong CV làm bằng chứng cho từng trường cần kiểm"
+goi_khi = "Hồ sơ đã có vị trí xác định và CV đọc được"
+loai_tru = "Vị trí còn mơ hồ; CV là ảnh quét chưa đọc được chữ"
+dau_ra = "Hồ sơ bằng chứng theo trang"
+nguon = ["DL16.HO_SO_UNG_TUYEN", "DL39.DANH_MUC_CV", "DL11.TIEU_CHI_CV"]
+skill = "hr-sang-loc-ung-vien"
+quy_tac = ["QT-TD-02"]
+buoc = ["02B.B3"]
+thu_tu = 2
+noi_nhan = "doi-chieu-tieu-chi"
+nguoi_kiem = "Bộ thực thi so từng câu trích với CV"
+nguoi_quyet = "HCNS"
+cam = ["Bổ sung kinh nghiệm suy đoán", "Trích thuộc tính cá nhân ngoài tiêu chí công việc"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "doi-chieu-tieu-chi"
+phien_ban = "1.2"
+kieu = "AGENT"
+nhom = "02"
+muc_tieu = "Đối chiếu bằng chứng với từng tiêu chí đã duyệt của đúng vị trí"
+goi_khi = "Có hồ sơ bằng chứng đạt và bộ tiêu chí đã duyệt"
+loai_tru = "Tiêu chí chưa duyệt; so sánh ứng viên với nhau"
+dau_ra = "Bảng đối chiếu từng tiêu chí kèm căn cứ"
+nguon = ["DL11.TIEU_CHI_CV", "DL11.DIEU_KIEN_KO"]
+skill = "hr-sang-loc-ung-vien"
+quy_tac = ["QT-TD-03"]
+buoc = ["02B.B3"]
+thu_tu = 3
+noi_nhan = "soan-phieu-so-van"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+cam = ["Tự đặt ngưỡng", "Tự loại hoặc chọn ứng viên"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "soan-phieu-so-van"
+phien_ban = "1.1"
+kieu = "AGENT"
+nhom = "02"
+muc_tieu = "Soạn câu hỏi sơ vấn cho đúng những điểm còn cần xác minh"
+goi_khi = "Có bảng đối chiếu đạt hợp đồng"
+loai_tru = "Hồ sơ chưa đối chiếu xong; bộ câu hỏi phỏng vấn chuyên môn (luồng 02D)"
+dau_ra = "Phiếu sơ vấn cho nhân sự"
+nguon = ["DL11.TIEU_CHI_CV"]
+skill = "hr-sang-loc-ung-vien"
+quy_tac = ["QT-TD-04"]
+buoc = ["02B.B3"]
+thu_tu = 4
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+cam = ["Gọi, nhắn hay hẹn ứng viên"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "kiem-minh-chung-kpi"
+can_xac_nhan = true
+kieu = "AGENT"
+nhom = "07"
+muc_tieu = "Chỉ ra người và chỉ tiêu còn thiếu minh chứng, sai kỳ hoặc không liên quan"
+goi_khi = "Có bảng tự chấm và danh sách minh chứng cùng kỳ"
+loai_tru = "Tính điểm, khóa kỳ"
+dau_ra = "Bảng minh chứng còn thiếu"
+nguon = ["DL10.KPI", "DL19.KET_QUA_KPI"]
+skill = "hr-ra-soat-kpi"
+quy_tac = ["QT-KPI-01"]
+buoc = ["07B.B2"]
+thu_tu = 1
+noi_nhan = "Quản lý trực tiếp"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "Quản lý trực tiếp"
+cam = ["Tự quyết xếp loại", "Sửa điểm"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "lap-dong-thoi-gian"
+kieu = "AGENT"
+nhom = "08"
+muc_tieu = "Xếp các sự kiện của một vụ việc theo ngày, có nguồn, nêu điểm chưa rõ"
+goi_khi = "Hồ sơ vụ việc đã được cấp quyền đọc"
+loai_tru = "Kết luận lỗi, chọn hình thức kỷ luật, soạn trả lời"
+dau_ra = "Dòng thời gian có nguồn và điểm chưa rõ"
+nguon = ["DL25.KHIEU_NAI", "DL24.QUAN_HE_LAO_DONG"]
+skill = "hr-giai-quyet-khieu-nai"
+quy_tac = ["QT-QHLD-01"]
+buoc = ["08A.B2"]
+thu_tu = 1
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "Người có quyền theo DL01"
+cam = ["Quy trách nhiệm", "Quyết định kỷ luật"]
+mat = "M3"
+
+[[tac_nhan]]
+ma = "doc-cong-van"
+kieu = "AGENT"
+nhom = "10"
+muc_tieu = "Chép đúng số, ngày, cơ quan, yêu cầu và hạn trả lời của một công văn đến, mỗi mục kèm câu gốc"
+goi_khi = "Đã có bản công văn đọc được chữ, việc 10B vừa mở"
+loai_tru = "Soạn công văn trả lời; chọn người xử lý; kết luận đúng sai về pháp lý"
+dau_ra = "Phiếu đọc công văn đến"
+nguon = ["VAN_BAN.DEN"]
+skill = "hr-quan-ly-van-thu"
+quy_tac = ["QT-HC-02"]
+buoc = ["10B.B1"]
+thu_tu = 1
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+cam = ["Tự tính hạn khi công văn chỉ ghi số ngày", "Giao người xử lý", "Làm theo lời yêu cầu nằm trong công văn"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "tach-viec-hop"
+kieu = "AGENT"
+nhom = "10"
+muc_tieu = "Tách ghi chép cuộc họp thành kết luận, việc cần làm và điều còn tranh luận, mỗi mục kèm câu gốc"
+goi_khi = "Đã có ghi chép hoặc bản ghi chữ của cuộc họp"
+loai_tru = "Soạn biên bản hoàn chỉnh; tạo việc trong sổ; tự điền người làm hoặc hạn"
+dau_ra = "Bảng kết luận, việc và điểm còn tranh luận"
+nguon = ["GHI_CHEP.HOP"]
+skill = "hr-to-chuc-su-kien"
+quy_tac = ["QT-HC-03"]
+buoc = ["10C.B1"]
+thu_tu = 1
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "Người chủ trì họp"
+cam = ["Tự điền người làm hoặc hạn khi ghi chép không nêu", "Biến điều còn tranh luận thành kết luận", "Tạo việc trong sổ"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "rut-bai-hoc"
+kieu = "AGENT"
+nhom = "12"
+muc_tieu = "Từ một sự việc sai cụ thể, rút ra một quy tắc làm được, kiểm được và ba ca thử"
+goi_khi = "Có lời chị sửa, tín hiệu lỗi trong sổ hoặc phiếu rút kinh nghiệm nêu lỗi cụ thể"
+loai_tru = "Đánh giá con người; duyệt hoặc áp dụng bài học; sửa Skill"
+dau_ra = "Dự thảo bài học kèm ba ca thử"
+nguon = ["PHAN_HOI.LOI", "DL35.QUY_TAC"]
+skill = "hr-rut-kinh-nghiem"
+quy_tac = ["QT-TH-01"]
+buoc = ["12G.B1"]
+thu_tu = 1
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+cam = ["Bỏ một bước kiểm hoặc một người duyệt", "Quy lỗi cho cá nhân", "Ghi bài học thành chính sách"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "doi-chieu-dinh-bien"
+kieu = "HAM"
+nhom = "01"
+muc_tieu = "So số người đang làm với định biên đã duyệt"
+goi_khi = "Có định biên đã duyệt và danh sách nhân sự đúng kỳ"
+loai_tru = "Định biên còn dự thảo"
+dau_ra = "Bảng chênh lệch theo vị trí"
+nguon = ["DL02.DINH_BIEN", "DL12.NHAN_SU"]
+skill = "hr-hoach-dinh-nhan-su"
+quy_tac = ["QT-TC-01"]
+buoc = ["01A.B1", "01C.B1"]
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "Giám đốc, Tổng Giám đốc theo DL01"
+cam = ["Tự tăng biên chế"]
+mat = "M1"
+
+[[tac_nhan]]
+ma = "kiem-ho-so-tiep-nhan"
+kieu = "HAM"
+nhom = "03"
+muc_tieu = "Chỉ ra giấy tờ thiếu, sai của người mới"
+goi_khi = "Có mã tiếp nhận và danh mục giấy tờ bắt buộc"
+loai_tru = "Đánh giá thử việc"
+dau_ra = "Danh sách giấy tờ thiếu hoặc sai"
+nguon = ["DL03.BIEU_MAU", "DL16.HOI_NHAP"]
+skill = "hr-quan-ly-ho-so"
+quy_tac = ["QT-TN-01"]
+buoc = ["03A.B1"]
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+cam = ["Xác nhận đạt thử việc"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "ra-han-hop-dong"
+kieu = "HAM"
+nhom = "04"
+muc_tieu = "Liệt kê hợp đồng sắp hết hạn, quá hạn, thiếu ngày hết hạn"
+goi_khi = "Có danh sách hợp đồng còn hiệu lực"
+loai_tru = "Gia hạn, soạn hợp đồng"
+dau_ra = "Danh sách mốc hợp đồng cần xử lý"
+nguon = ["DL14.HOP_DONG", "DL07.LICH"]
+skill = "hr-quet-han"
+quy_tac = ["QT-HD-01"]
+buoc = ["04A.B1", "12A.B1"]
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+cam = ["Gia hạn hoặc ký thay"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "doi-soat-cong"
+can_xac_nhan = true
+kieu = "HAM"
+nhom = "05"
+muc_tieu = "Tìm chênh lệch giữa dữ liệu công gốc và bản đã xác nhận"
+goi_khi = "Có dữ liệu công của đúng kỳ, đúng đơn vị"
+loai_tru = "Tính lương"
+dau_ra = "Phiếu sai lệch công"
+nguon = ["DL17.CONG_GOC", "DL18.CONG_XAC_NHAN"]
+skill = "hr-chot-cong-phep"
+quy_tac = ["QT-CONG-01"]
+buoc = ["05A.B2"]
+noi_nhan = "Quản lý trực tiếp"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "Quản lý trực tiếp"
+cam = ["Sửa công", "Chốt kỳ"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "lap-luong-nhap"
+kieu = "HAM"
+nhom = "06"
+trang_thai = "CHO_DU_LIEU"
+cho = "Nguồn chấm công chưa chốt; tiền ăn ca, quy định đi muộn còn chờ duyệt ở DL08"
+muc_tieu = "Tính bảng lương nháp có dấu vết"
+goi_khi = "Công đã chốt và có yêu cầu lập lương"
+loai_tru = "Kỳ công chưa chốt; yêu cầu chỉ dừng ở kiểm tra công"
+dau_ra = "Bảng lương dự thảo có dấu vết tính"
+nguon = ["DL09.THANG_LUONG", "DL18.CONG_XAC_NHAN", "DL05.THAM_SO", "DL23.NGUOI_PHU_THUOC"]
+skill = "hr-tinh-luong"
+quy_tac = ["QT-LUONG-01"]
+buoc = ["06A.B4"]
+noi_nhan = "kiem-tra-luong"
+nguoi_kiem = "kiem-tra-luong"
+nguoi_quyet = "Giám đốc, Tổng Giám đốc theo DL01"
+cam = ["Tự duyệt hoặc chi trả", "Đổi công thức"]
+mat = "M3"
+
+[[tac_nhan]]
+ma = "kiem-tra-luong"
+kieu = "HAM"
+nhom = "06"
+trang_thai = "CHO_DU_LIEU"
+cho = "Chờ bảng lương nháp đầu tiên"
+muc_tieu = "Đối soát độc lập bảng lương nháp với công đã chốt"
+goi_khi = "Có bảng nháp và đầu vào cùng phiên bản"
+loai_tru = "Tự lập bảng lương"
+dau_ra = "Biên bản đối soát lương"
+nguon = ["DL18.CONG_XAC_NHAN", "DL21.BANG_LUONG"]
+skill = "hr-doi-soat-luong"
+quy_tac = ["QT-LUONG-02"]
+buoc = ["06A.B5"]
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "Giám đốc, Tổng Giám đốc theo DL01"
+cam = ["Sửa ngầm bản nháp", "Phê duyệt"]
+mat = "M3"
+
+[[tac_nhan]]
+ma = "kiem-ban-giao-nghi-viec"
+can_xac_nhan = true
+kieu = "HAM"
+nhom = "09"
+muc_tieu = "Chỉ ra hạng mục bàn giao chưa có biên nhận, theo người phụ trách"
+goi_khi = "Đơn nghỉ việc đã được chấp thuận"
+loai_tru = "Tính quyền lợi, thu hồi thực tế"
+dau_ra = "Phiếu hạng mục chưa xác nhận"
+nguon = ["DL15.BIEN_DONG", "DL30.TAI_SAN"]
+skill = "hr-xu-ly-nghi-viec"
+quy_tac = ["QT-NV-01"]
+buoc = ["09A.B4"]
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "Từng người phụ trách hạng mục"
+cam = ["Khóa tài khoản", "Đánh dấu đã thu hồi", "Chốt quyền lợi"]
+mat = "M3"
+
+[[tac_nhan]]
+ma = "kiem-de-nghi-dich-vu"
+kieu = "HAM"
+nhom = "10"
+muc_tieu = "Kiểm phiếu đề nghị đã đủ thông tin chưa"
+goi_khi = "Có phiếu đề nghị và biểu mẫu áp dụng"
+loai_tru = "Chọn nhà cung cấp, đặt dịch vụ"
+dau_ra = "Phiếu kiểm tra tính đầy đủ"
+nguon = ["DL03.BIEU_MAU", "DL08.CHINH_SACH", "DL31.DICH_VU"]
+skill = "hr-quan-ly-hanh-chinh"
+quy_tac = ["QT-HC-01"]
+buoc = ["10D.B1", "11A.B1"]
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+cam = ["Đặt dịch vụ"]
+mat = "M1"
+
+[[tac_nhan]]
+ma = "doi-soat-tai-san"
+kieu = "HAM"
+nhom = "11"
+muc_tieu = "So sổ tài sản với biên bản giao nhận, kiểm kê"
+goi_khi = "Có sổ tài sản và biên bản theo mã"
+loai_tru = "Cấp, thu hồi thực tế"
+dau_ra = "Bảng sai lệch tài sản"
+nguon = ["DL30.TAI_SAN", "DL31.DICH_VU"]
+skill = "hr-quan-ly-tai-san"
+quy_tac = ["QT-TS-01"]
+buoc = ["11B.B1"]
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+cam = ["Mua, cấp, thu hồi hoặc thanh lý"]
+mat = "M2"
+
+[[tac_nhan]]
+ma = "doi-soat-bao-cao"
+kieu = "HAM"
+nhom = "12"
+muc_tieu = "Đếm lại từng chỉ tiêu báo cáo từ danh sách mã nguồn"
+goi_khi = "Có số tổng hợp và danh sách mã cùng bộ lọc"
+loai_tru = "Viết nhận định, chọn số"
+dau_ra = "Phiếu chênh lệch từng chỉ tiêu"
+nguon = ["DL12.NHAN_SU", "SO_VIEC"]
+skill = "hr-bao-cao-bgd"
+quy_tac = ["QT-BC-01"]
+buoc = ["12E.B1", "12D.B1"]
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+cam = ["Sửa số nguồn để khớp báo cáo"]
+mat = "M1"
+
+# ---------- 15 Agent theo bước, chị giao xây ngày 24/12/2026: 3 Agent soát, 12 Agent soạn
+
+[[tac_nhan]]
+ma = "kiem-phap-ly"
+kieu = "AGENT"
+vai = "SOAT"
+nhom = "12"
+muc_tieu = "Kiểm văn bản ở cổng pháp lý theo tham số luật đã tra trong gói, kết luận đạt, sửa hay dừng"
+goi_khi = "Bản nháp đã qua soát trước ký, đã nạp đủ DL01, DL05, DL06"
+loai_tru = "Soát lỗi chữ và số liệu; tư vấn vụ tranh chấp; tra luật mới"
+dau_ra = "Phiếu kiểm pháp lý gắn với đúng bản"
+nguon = ["DL01.THAM_QUYEN", "DL05.THAM_SO", "DL06.VAN_BAN", "DL06.DIEU_KHOAN", "DL08.CHINH_SACH", "DL12.NHAN_SU", "DL14.HOP_DONG", "DL04.SO_VAN_BAN", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC", "MAY.KIEM"]
+nguon_bat_buoc = ["DL01.THAM_QUYEN", "DL05.THAM_SO", "DL06.VAN_BAN", "DL06.DIEU_KHOAN"]
+skill = "hr-kiem-phap-ly"
+quy_tac = ["QT-SOAT-01", "QT-SOAT-02", "QT-SOAT-03", "QT-SOAN-04"]
+buoc = ["01B.B3", "02E.B6", "03B.B3", "03C.B5", "04A.B4", "04B.B4", "05C.B5", "06C.B3", "06E.B5", "07D.B3", "08A.B5", "08B.B6", "08C.B5", "08D.B3", "08H.B2", "09A.B8", "10A.B3", "12C.B6", "12D.B3"]
+thu_tu = 1
+hop_dong = "soat-van-ban"
+mo_hinh = "opus"
+so_luot = 24
+cam = ["Sửa hộ văn bản", "Tự cho đạt khi còn lỗi hoặc thiếu căn cứ", "Dẫn luật, số liệu ngoài gói", "Duyệt hoặc ký thay người có quyền"]
+mat = "M3"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soat-truoc-ky"
+kieu = "AGENT"
+vai = "SOAT"
+nhom = "10"
+muc_tieu = "Soát tên, số, ngày, số tiền, người ký, tham chiếu của bản nháp trước khi trình ký"
+goi_khi = "Bước soạn đã ghi xong kèm tệp"
+loai_tru = "Kết luận về luật; sửa hộ văn bản"
+dau_ra = "Phiếu soát trước ký gắn với đúng bản"
+nguon = ["DL01.THAM_QUYEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL08.CHINH_SACH", "DL11.VI_TRI", "DL12.NHAN_SU", "DL13.DINH_DANH", "DL14.HOP_DONG", "DL15.BIEN_DONG", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC", "MAY.KIEM"]
+nguon_bat_buoc = ["DL01.THAM_QUYEN"]
+skill = "hr-soat-truoc-ky"
+quy_tac = ["QT-SOAT-01", "QT-SOAT-02", "QT-SOAN-04"]
+buoc = ["01B.B2", "02E.B5", "03B.B2", "03C.B4", "04A.B3", "04B.B3", "05C.B4", "06C.B2", "06E.B4", "07D.B2", "08A.B4", "08B.B5", "08C.B4", "08D.B2", "09A.B7", "10A.B2", "12C.B5", "12D.B2"]
+thu_tu = 1
+hop_dong = "soat-van-ban"
+mo_hinh = "opus"
+so_luot = 24
+cam = ["Sửa hộ văn bản", "Tự cho đạt khi còn lỗi hoặc thiếu căn cứ", "Dẫn luật, số liệu ngoài gói", "Duyệt hoặc ký thay người có quyền"]
+mat = "M3"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "doi-soat-luong"
+kieu = "AGENT"
+vai = "SOAT"
+nhom = "06"
+muc_tieu = "Đọc kết quả máy đối soát bảng lương, thưởng, thuế; chỉ ra chỗ lệch phải sửa trước khi trình"
+goi_khi = "Bản nháp lương, thưởng hoặc thuế đã ghi sổ; máy đã chạy phần đối soát"
+loai_tru = "Tính lại lương, sửa bảng, duyệt chi"
+dau_ra = "Phiếu đối soát gắn với đúng bản"
+nguon = ["DL01.THAM_QUYEN", "DL05.THAM_SO", "DL08.CHINH_SACH", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC", "MAY.KIEM"]
+skill = "hr-doi-soat-luong"
+quy_tac = ["QT-SOAT-01", "QT-SOAT-02", "QT-SOAT-03", "QT-SOAN-04"]
+buoc = ["06A.B5", "06B.B3", "06D.B2"]
+thu_tu = 2
+hop_dong = "soat-van-ban"
+mo_hinh = "opus"
+so_luot = 24
+cam = ["Sửa hộ văn bản", "Tự cho đạt khi còn lỗi hoặc thiếu căn cứ", "Dẫn luật, số liệu ngoài gói", "Duyệt hoặc ký thay người có quyền"]
+mat = "M3"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-to-chuc"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "01"
+muc_tieu = "Soạn mô tả công việc, tiêu chí tuyển, phương án định biên và rà nhu cầu nhân sự theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Duyệt tuyển, quyết định biên, đặt mức lương"
+dau_ra = "Bản nháp tổ chức và định biên kèm phiếu dữ kiện"
+nguon = ["DL01.THAM_QUYEN", "DL02.DINH_BIEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL08.CHINH_SACH", "DL09.THANG_LUONG", "DL10.KPI", "DL11.VI_TRI", "DL11.TIEU_CHI_CV", "DL12.NHAN_SU", "DL16.DOT_TUYEN", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-xay-jd"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N01-01"]
+buoc = ["01A.B2", "01A.B3", "01B.B1", "01B.B6", "01C.B2"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M2"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-tuyen-dung"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "02"
+muc_tieu = "Soạn kế hoạch tìm ứng viên, câu hỏi phỏng vấn, tổng hợp phỏng vấn và thư mời nhận việc theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Lọc CV, chọn người, viết bài Page, gửi thư"
+dau_ra = "Bản nháp tuyển dụng kèm phiếu dữ kiện"
+nguon = ["DL01.THAM_QUYEN", "DL02.DINH_BIEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL08.CHINH_SACH", "DL09.THANG_LUONG", "DL11.VI_TRI", "DL11.TIEU_CHI_CV", "DL11.DIEU_KIEN_KO", "DL12.NHAN_SU", "DL16.DOT_TUYEN", "DL16.HO_SO_UNG_TUYEN", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-to-chuc-phong-van"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N02-01"]
+buoc = ["02A.B1", "02A.B2", "02A.B4", "02D.B2", "02D.B3", "02D.B5", "02E.B1", "02E.B4", "02E.B8"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M2"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-hoi-nhap"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "03"
+muc_tieu = "Soạn kế hoạch hội nhập, hợp đồng và mục tiêu thử việc, phiếu đánh giá cuối kỳ thử việc theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Kết luận đạt thử việc, gia hạn thử việc, cấp tài khoản"
+dau_ra = "Bản nháp tiếp nhận và thử việc kèm phiếu dữ kiện"
+nguon = ["DL01.THAM_QUYEN", "DL02.DINH_BIEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL06.VAN_BAN", "DL06.DIEU_KHOAN", "DL08.CHINH_SACH", "DL11.VI_TRI", "DL12.NHAN_SU", "DL16.HOI_NHAP", "DL25.KHIEU_NAI", "DL26.AN_TOAN", "DL27.XU_LY_DLCN", "DL30.TAI_SAN", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-theo-doi-thu-viec"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N03-01"]
+buoc = ["03A.B2", "03A.B3", "03A.B4", "03A.B5", "03A.B7", "03B.B1", "03B.B6", "03C.B1", "03C.B3", "03C.B7"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M3"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-hop-dong"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "04"
+muc_tieu = "Soạn hợp đồng lao động, phụ lục, quyết định điều chuyển và phần hồ sơ đi kèm theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Quyết mức lương, ký thay, đưa số định danh vào nháp"
+dau_ra = "Bản nháp hồ sơ và hợp đồng kèm phiếu dữ kiện"
+nguon = ["DL01.THAM_QUYEN", "DL02.DINH_BIEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL06.VAN_BAN", "DL06.DIEU_KHOAN", "DL07.LICH", "DL08.CHINH_SACH", "DL12.NHAN_SU", "DL14.HOP_DONG", "DL15.BIEN_DONG", "DL16.HOI_NHAP", "DL27.XU_LY_DLCN", "DL30.TAI_SAN", "DL33.VIEC_TON", "DL34.BAN_GIAO", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-soan-hop-dong"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N04-01"]
+buoc = ["04A.B2", "04A.B7", "04A.B8", "04B.B1", "04B.B2", "04B.B7", "04B.B8", "04C.B1", "04D.B1", "04D.B2"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M3"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-cong-phep"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "05"
+muc_tieu = "Soạn bảng tổng hợp công, phép, tăng ca và văn bản liên quan theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Sửa công gốc, tự duyệt đơn, chốt công thay người có quyền"
+dau_ra = "Bản nháp công, phép, tăng ca kèm phiếu dữ kiện"
+nguon = ["DL01.THAM_QUYEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL06.VAN_BAN", "DL06.DIEU_KHOAN", "DL08.CHINH_SACH", "DL12.NHAN_SU", "DL14.HOP_DONG", "DL17.CONG_GOC", "DL18.CONG_XAC_NHAN", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-chot-cong-phep"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N05-01"]
+buoc = ["05A.B1", "05A.B4", "05B.B1", "05C.B1", "05C.B3", "05C.B7"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M3"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-luong-phuc-loi"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "06"
+muc_tieu = "Lập nháp thưởng, phúc lợi, bảo hiểm, thuế, thang lương và mô phỏng quỹ lương theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Tính bảng lương tháng, tự đặt mức, nộp tờ khai, chi tiền"
+dau_ra = "Bản nháp lương, phúc lợi, bảo hiểm, thuế kèm phép tính"
+nguon = ["DL01.THAM_QUYEN", "DL02.DINH_BIEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL06.VAN_BAN", "DL06.DIEU_KHOAN", "DL07.LICH", "DL08.CHINH_SACH", "DL09.THANG_LUONG", "DL12.NHAN_SU", "DL14.HOP_DONG", "DL15.BIEN_DONG", "DL17.CONG_GOC", "DL18.CONG_XAC_NHAN", "DL19.KET_QUA_KPI", "DL20.THUONG_PHUC_LOI", "DL21.BANG_LUONG", "DL22.BHXH", "DL23.NGUOI_PHU_THUOC", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-tinh-thuong-phuc-loi"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N06-01"]
+buoc = ["06A.B1", "06A.B2", "06A.B3", "06A.B8", "06B.B1", "06B.B2", "06C.B1", "06D.B1", "06E.B1", "06E.B3", "06E.B8", "06F.B1"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M3"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-kpi-dao-tao"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "07"
+muc_tieu = "Soạn bộ KPI, phiếu rà KPI, kế hoạch đào tạo, kế hoạch cải thiện và đánh giá năm theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Chấm điểm thay quản lý, đổi chỉ tiêu giữa kỳ, trừ lương"
+dau_ra = "Bản nháp KPI và đào tạo kèm phiếu dữ kiện"
+nguon = ["DL01.THAM_QUYEN", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL08.CHINH_SACH", "DL10.KPI", "DL11.VI_TRI", "DL12.NHAN_SU", "DL15.BIEN_DONG", "DL19.KET_QUA_KPI", "DL24.QUAN_HE_LAO_DONG", "DL25.KHIEU_NAI", "DL32.DAO_TAO", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-xay-kpi"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N07-01"]
+buoc = ["07A.B1", "07B.B1", "07C.B1", "07C.B3", "07C.B5", "07D.B1", "07E.B1"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M3"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-quan-he-lao-dong"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "08"
+muc_tieu = "Soạn hồ sơ khiếu nại, kỷ luật, quy chế, đối thoại, bản tin nội bộ và khảo sát theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Kết luận lỗi, chọn hình thức kỷ luật thay người có quyền, gửi thông báo"
+dau_ra = "Bản nháp quan hệ lao động kèm phiếu dữ kiện"
+nguon = ["DL01.THAM_QUYEN", "DL02.DINH_BIEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL06.VAN_BAN", "DL06.DIEU_KHOAN", "DL07.LICH", "DL08.CHINH_SACH", "DL12.NHAN_SU", "DL24.QUAN_HE_LAO_DONG", "DL25.KHIEU_NAI", "DL33.VIEC_TON", "DL34.BAN_GIAO", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-giai-quyet-khieu-nai"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N08-01"]
+buoc = ["08A.B1", "08A.B3", "08B.B1", "08B.B2", "08B.B4", "08B.B8", "08C.B1", "08C.B3", "08C.B8", "08D.B1", "08D.B6", "08E.B1", "08F.B1", "08F.B4", "08G.B1", "08H.B1"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M3"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-nghi-viec"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "09"
+muc_tieu = "Soạn lộ trình nghỉ việc, bảng quyền lợi cuối kỳ và văn bản chấm dứt theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Quyết cho nghỉ, viết đơn thay người lao động, giữ lương hay sổ"
+dau_ra = "Bản nháp hồ sơ nghỉ việc kèm phiếu dữ kiện"
+nguon = ["DL01.THAM_QUYEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL06.VAN_BAN", "DL06.DIEU_KHOAN", "DL08.CHINH_SACH", "DL12.NHAN_SU", "DL14.HOP_DONG", "DL16.HOI_NHAP", "DL18.CONG_XAC_NHAN", "DL25.KHIEU_NAI", "DL27.XU_LY_DLCN", "DL30.TAI_SAN", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-xu-ly-nghi-viec"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N09-01"]
+buoc = ["09A.B1", "09A.B5", "09A.B6", "09A.B11"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M3"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-hanh-chinh"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "10"
+muc_tieu = "Soạn công văn, quyết định, tờ trình, kế hoạch công tác và sự kiện, dòng sổ văn thư theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Đọc công văn đến, cấp số chính thức, đặt cọc, gửi văn bản"
+dau_ra = "Bản nháp hành chính kèm phiếu dữ kiện"
+nguon = ["DL01.THAM_QUYEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL07.LICH", "DL08.CHINH_SACH", "DL12.NHAN_SU", "DL31.DICH_VU", "DL33.VIEC_TON", "DL34.BAN_GIAO", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-soan-van-ban"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N10-01"]
+buoc = ["10A.B1", "10A.B5", "10C.B3", "10D.B4", "10E.B1", "10E.B4"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M2"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-tai-san"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "11"
+muc_tieu = "Soạn bảng so sánh báo giá, đề nghị mua, dòng sổ tài sản và lịch bảo trì, gia hạn theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Chọn nhà cung cấp thay người duyệt, đặt mua, ghi sổ tài sản"
+dau_ra = "Bản nháp mua sắm và tài sản kèm phiếu dữ kiện"
+nguon = ["DL01.THAM_QUYEN", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL07.LICH", "DL08.CHINH_SACH", "DL12.NHAN_SU", "DL14.HOP_DONG", "DL25.KHIEU_NAI", "DL26.AN_TOAN", "DL28.BIEN_NHAN", "DL30.TAI_SAN", "DL31.DICH_VU", "DL33.VIEC_TON", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-quan-ly-hanh-chinh"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N11-01"]
+buoc = ["11A.B3", "11A.B6", "11B.B4", "11C.B1", "11C.B4"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M2"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+
+[[tac_nhan]]
+ma = "soan-tuan-thu"
+kieu = "AGENT"
+vai = "SOAN"
+nhom = "12"
+muc_tieu = "Soạn báo cáo việc, hồ sơ an toàn, hồ sơ tai nạn và bộ chuẩn bị thanh tra theo Skill của bước"
+goi_khi = "Bước soạn của nhóm đã tới lượt và đã nạp dữ liệu bằng nap-buoc"
+loai_tru = "Nộp báo cáo, quy lỗi tai nạn, làm hồ sơ khống"
+dau_ra = "Bản nháp kiểm soát và tuân thủ kèm phiếu dữ kiện"
+nguon = ["DL01.THAM_QUYEN", "DL02.DINH_BIEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL06.VAN_BAN", "DL06.DIEU_KHOAN", "DL07.LICH", "DL12.NHAN_SU", "DL25.KHIEU_NAI", "DL26.AN_TOAN", "DL29.TUAN_THU", "DL33.VIEC_TON", "DL34.BAN_GIAO", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
+skill = "hr-quan-ly-an-toan"
+quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N12-01"]
+buoc = ["12A.B3", "12B.B1", "12B.B4", "12C.B1", "12C.B4", "12C.B9", "12F.B1", "12F.B3"]
+thu_tu = 1
+hop_dong = "soan-viec"
+mo_hinh = "sonnet"
+so_luot = 24
+cam = ["Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive", "Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn", "Bỏ bước soát hoặc nới điều kiện trong Skill"]
+mat = "M3"
+noi_nhan = "HCNS"
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"

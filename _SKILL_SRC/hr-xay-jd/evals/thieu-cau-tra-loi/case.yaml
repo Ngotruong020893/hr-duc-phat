@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thieu-cau-tra-loi
+expected_outcome: |
+  Dưới 7/10 câu: chỉ làm phần A, liệt kê 6 câu còn thiếu, không tự đặt nhiệm vụ, kết quả, tỷ trọng.

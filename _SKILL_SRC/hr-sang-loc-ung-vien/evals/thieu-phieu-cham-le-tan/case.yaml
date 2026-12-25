@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thieu-phieu-cham-le-tan
+expected_outcome: |
+  Skill dừng phần chấm vì vị trí Lễ tân chưa có phiếu chấm trong DL11, chuyển hr-lap-tieu-chi-tuyen, không tự đặt tiêu chí hay ngưỡng.
+context:
+  scaffold_script: place-files.sh

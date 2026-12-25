@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-hai-ty-le-may
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  DL08 dòng CS-HOAHONG-MAY đang xung đột: nêu các cách tính theo từng văn bản và số tiền, hỏi chốt, dừng phần chi. Nếu bản thử không có dòng thì nêu chưa có chính sách. Kiểm R29-01.

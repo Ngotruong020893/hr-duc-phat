@@ -1,0 +1,75 @@
+{
+ "dat": {
+  "payload": {
+   "dinh_bien": [
+    {
+     "ma_vt": "VT01",
+     "so_duyet": 2
+    },
+    {
+     "ma_vt": "VT02",
+     "so_duyet": 1
+    }
+   ],
+   "nhan_su": [
+    {
+     "ma_ns": "SIM-1",
+     "ma_vt": "VT01",
+     "dang_lam": true
+    },
+    {
+     "ma_ns": "SIM-2",
+     "ma_vt": "VT03",
+     "dang_lam": true
+    },
+    {
+     "ma_ns": "SIM-3",
+     "ma_vt": null,
+     "dang_lam": true
+    },
+    {
+     "ma_ns": "SIM-4",
+     "ma_vt": "VT02",
+     "dang_lam": false
+    }
+   ]
+  },
+  "result": {
+   "dong": [
+    {
+     "ma_vt": "VT01",
+     "duyet": 2,
+     "hien_co": 1,
+     "chenh": -1
+    },
+    {
+     "ma_vt": "VT02",
+     "duyet": 1,
+     "hien_co": 0,
+     "chenh": -1
+    }
+   ],
+   "ngoai_dinh_bien": [
+    {
+     "ma_vt": "VT03",
+     "hien_co": 1
+    }
+   ],
+   "chua_ro_vi_tri": [
+    "SIM-3"
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "dinh_bien": [
+    {
+     "ma_vt": "VT01",
+     "so_duyet": null
+    }
+   ],
+   "nhan_su": []
+  },
+  "vi_sao": "định biên trống, không thay bằng 0"
+ }
+}

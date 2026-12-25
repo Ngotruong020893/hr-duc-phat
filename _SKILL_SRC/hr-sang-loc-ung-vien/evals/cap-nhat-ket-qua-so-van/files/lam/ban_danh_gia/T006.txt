@@ -1,0 +1,4 @@
+# T006 · đơn A06 · BAN_NOP · đọc: KHONG_DOC_DUOC chỉ có 0 chữ cái đọc được (bản quét không có lớp chữ hoặc tệp hỏng)
+
+=== Trang 1 ===
+

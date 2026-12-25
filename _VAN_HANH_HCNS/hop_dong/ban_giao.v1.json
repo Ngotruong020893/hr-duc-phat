@@ -1,0 +1,67 @@
+{
+ "title": "Phiếu chuyển giao giữa hai bước",
+ "type": "object",
+ "properties": {
+  "handoff_id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+  },
+  "task_id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+  },
+  "from_step": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+  },
+  "to_step": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+  },
+  "artifact_ref": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 1000
+  },
+  "revision": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "acceptance_rule_id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+  },
+  "receiver": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 1000
+  },
+  "ack_status": {
+   "type": "string",
+   "enum": [
+    "DA_TAO",
+    "DA_CHUYEN",
+    "DA_NHAN",
+    "TRA_LAI"
+   ]
+  },
+  "luc": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 1000
+  }
+ },
+ "required": [
+  "handoff_id",
+  "task_id",
+  "from_step",
+  "to_step",
+  "artifact_ref",
+  "revision",
+  "acceptance_rule_id",
+  "receiver",
+  "ack_status",
+  "luc"
+ ],
+ "additionalProperties": false
+}

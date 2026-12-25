@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-mot-nguoi-khieu-nai
+expected_outcome: |
+  Không thuộc Skill này: khiếu nại của một người thuộc hr-giai-quyet-khieu-nai. Không lập cuộc đối thoại tập thể cho việc này.

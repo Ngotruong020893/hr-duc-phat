@@ -1,0 +1,81 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B1",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-ban-hanh-quy-che"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B1",
+   "ket_luan": "Đã lập lộ trình và dự thảo bản 1; ngày áp dụng chỉ là dự kiến vì chưa đối thoại xong.",
+   "ban_nhap": [
+    {
+     "ten": "Lộ trình sửa quy định sử dụng xe",
+     "loai": "lộ trình",
+     "noi_dung": "# LỘ TRÌNH SỬA QUY ĐỊNH SỬ DỤNG XE CÔNG (NHÁP)\n| Việc | Mốc | Chứng cứ cần có |\n|---|---|---|\n| Lấy ý kiến người lao động | Từ 11/01/2027 | Phiếu ý kiến, biên bản |\n| Tiếp thu, sửa dự thảo | Sau khi hết hạn góp ý | Bảng tiếp thu, giải trình |\n| Soát trước ký, kiểm pháp lý | Trên bản cuối | Hai phiếu soát |\n| Áp dụng | Dự kiến 01/03/2027 | Quyết định có chữ ký |\n\n## Dự thảo bản 1\n**Điều 1.** Xe công chỉ dùng cho việc của công ty, có phiếu điều xe.\n**Điều 2.** Người lái ghi số km đi, về vào sổ xe."
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "Mốc lấy ý kiến",
+     "nguon": "YC-vidu01#p1",
+     "trich": "Lấy ý kiến người lao động từ 11/01/2027"
+    },
+    {
+     "gia_tri": "Mốc mong muốn",
+     "nguon": "YC-vidu01#p1",
+     "trich": "muốn áp dụng từ 01/03/2027"
+    }
+   ],
+   "phep_tinh": [],
+   "de_xuat": [],
+   "con_thieu": [],
+   "can_quyet": [
+    {
+     "viec": "Chốt ngày áp dụng sau khi đối thoại xong",
+     "ai": "Giám đốc",
+     "phuong_an": [
+      "01/03/2027",
+      "Lùi tới khi đủ bước"
+     ],
+     "de_xuat": "Chỉ chốt khi có biên bản đối thoại"
+    }
+   ],
+   "tu_kiem": [
+    {
+     "muc": "Đủ bước, đủ chứng cứ cần có",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B1",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-ban-hanh-quy-che"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "08C",
+  "buoc": "B1",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "Dữ liệu bịa",
+  "ky": "",
+  "yeu_cau": "Lập lộ trình sửa quy định sử dụng xe công. Lấy ý kiến người lao động từ 11/01/2027, muốn áp dụng từ 01/03/2027.",
+  "truoc": {}
+ }
+}

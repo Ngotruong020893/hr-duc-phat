@@ -1,0 +1,175 @@
+[nhom]
+ma = "06"
+ten = "Lương, thưởng, phúc lợi, bảo hiểm, thuế"
+phien_ban = "1.0"
+mat = "M3"
+bao_phu = "Kiểm tra điều kiện riêng từng khoản → đối chiếu dữ liệu kỳ → tính nháp → kiểm tra chéo → trình duyệt"
+
+[[luong]]
+ma = "06A"
+ten = "Bảng lương tháng"
+anh_huong = 3
+rui_ro = 3
+muc_tieu = "Bảng lương đúng từng khoản, được đối soát độc lập và duyệt trước khi chi."
+doi_tuong = "Một công ty, một kỳ lương"
+kich_hoat = "Công và KPI kỳ đã khóa"
+loai_tru = "Chỉ tính thưởng thì vào 06B. Nhân viên thắc mắc phiếu lương thì vào 06F"
+cau_goi = ["Lập bảng lương tháng 12 Bao bì", "Soát bảng lương trước khi Giám đốc duyệt"]
+tu_khoa = ["bảng lương", "tính lương", "lương tháng", "kỳ lương", "soát lương"]
+ket_thuc = "Bảng lương được duyệt đúng phiên bản, bàn giao Kế toán chi"
+cho = "Tiền ăn ca, quy định đi muộn còn chờ duyệt (DL08 › CS-ANCA, CS-DIMUON); nguồn chấm công chưa chốt (05A)"
+dau_vao = """
+Bảng công đã khóa | Bắt buộc | Kết quả 05A | Ngày công, giờ; kỳ | Đúng đơn vị, kỳ, phiên bản khóa | Tự lấy
+KPI đã khóa | Bắt buộc | Kết quả 07B | Phần trăm; kỳ | Đủ xác nhận | Tự lấy
+Lương theo hợp đồng tại kỳ | Bắt buộc | DL13, phụ lục; hồ sơ hạn chế | Đồng/tháng | Hiệu lực trong kỳ | Tự lấy trong hồ sơ hạn chế
+Thưởng, bảo hiểm, thuế kỳ | Bắt buộc | 06B, 06C; DL05 | Đồng | Khoản đã duyệt | Tự lấy
+"""
+buoc = """
+B1 | TU | - | Kiểm điều kiện kỳ | hr-tra-cuu-du-kien | Trạng thái khóa công, KPI, chính sách kỳ | Liệt kê khoản nào đủ căn cứ, khoản nào chưa | Bảng điều kiện từng khoản | Đúng công ty, kỳ; không trộn hai công ty | HCNS | | Công hoặc KPI chưa khóa: việc này chờ 05A, 07B
+B2 | TU | B1 | Thưởng, phụ cấp kỳ | hr-tinh-thuong-phuc-loi | Chính sách đã duyệt, số liệu kinh doanh | Khoản chưa duyệt để riêng, không cộng | Bảng thưởng kỳ | Không trùng với KPI | HCNS
+B3 | TU | B1 | Bảo hiểm kỳ | hr-tinh-bao-hiem | Mức đóng, bảng công | Dùng tham số DL05 theo ngày hiệu lực | Bảng khấu trừ bảo hiểm | Khớp danh sách tham gia | HCNS
+B4 | NHAP | B2,B3 | Bảng lương nháp | hr-tinh-luong | Công, KPI, lương hợp đồng, thưởng, bảo hiểm | Tính nháp; ghi nguồn từng cột | Bảng lương nháp, điểm cần quyết | Tổng khớp chi tiết từng người | HCNS | Ngày 08 (DL07 › LICH-LAP-LUONG, chờ duyệt)
+B5 | CONG | B4 | Đối soát độc lập | hr-doi-soat-luong | Bảng lương nháp, công, KPI | Giao Agent đối soát riêng, hoặc chạy ở phiên khác phiên lập; tìm lệch, thiếu chứng từ | Kết luận, bảng vấn đề | Không còn chênh lệch chưa giải thích | HCNS | Ngày 09 (DL07 › LICH-DOI-SOAT, chờ duyệt) | Còn lệch: làm lại từ B4
+B6 | DUYET | B5 | Duyệt bảng lương | Người có quyền duyệt chi | Bảng lương đã đối soát | Duyệt đúng phiên bản; duyệt chưa phải đã chi | Quyết định | | Q-LUONG-CHI | Ngày 09 (DL07 › LICH-DOI-SOAT, chờ duyệt)
+B7 | NGUOI | B6 | Chi lương | Kế toán | Bảng lương đã duyệt | Kế toán chi; AI không chuyển tiền | Xác nhận đã chi | Có ủy nhiệm chi, tổng khớp | HCNS | Ngày 10, trùng ngày nghỉ thì ngày làm việc liền trước (DL07 › LICH-TRA-LUONG, chờ duyệt)
+B8 | TU | B7 | Bàn giao thuế, báo cáo | hr-tinh-thue-tncn | Bảng lương đã duyệt | Chuyển đúng phiên bản đã duyệt | Danh sách bàn giao | Đúng phiên bản | Kế toán
+"""
+cot_ket_qua = ["Kỳ", "Công ty", "Số người", "Khoản", "Trạng thái căn cứ", "Chênh lệch cần giải thích", "Phiên bản", "Người duyệt"]
+vi_du = "Kỳ thử, 10 mã giả: 1 khoản phụ cấp chưa đủ căn cứ để riêng; đối soát tìm 1 người lệch công, làm lại bản 2."
+chuyen = ["06D: cuối quý", "12E: khi lập báo cáo tháng"]
+
+[[luong]]
+ma = "06B"
+ten = "Thưởng, phúc lợi, hiếu hỉ"
+anh_huong = 2
+rui_ro = 2
+muc_tieu = "Khoản chi có chính sách, đúng người, đúng mức, không trả hai lần."
+doi_tuong = "Một khoản, một kỳ hoặc một sự kiện"
+kich_hoat = "Đến kỳ thưởng, có việc hiếu hỉ, quà lễ"
+loai_tru = "Khen thưởng, vinh danh không có tiền thì vào 08E"
+cau_goi = ["Tính hoa hồng tháng 12 cho sale máy", "Làm phiếu hiếu hỉ cho NS-THU-04"]
+tu_khoa = ["làm hiếu", "làm hỉ", "đám hiếu", "đám cưới", "hoa hồng", "thưởng tết", "tiền thưởng", "hiếu hỉ", "phúc lợi", "quà lễ", "tháng 13"]
+ket_thuc = "Khoản được duyệt, bàn giao chi hoặc đưa vào kỳ lương"
+cho = "Hoa hồng Máy, thưởng tháng 13, sáu mức phúc lợi còn chờ duyệt hoặc xung đột ở DL08"
+dau_vao = """
+Loại khoản, kỳ hoặc sự kiện | Bắt buộc | Chị cho biết | Chữ, tháng | Có chính sách tương ứng | Hỏi chị
+Số liệu kinh doanh | Bắt buộc với hoa hồng | Kế toán xác nhận | Đồng; tháng | Có xác nhận của Kế toán | Hỏi Kế toán
+"""
+buoc = """
+B1 | TU | - | Kiểm chính sách | hr-tra-cuu-du-kien | Loại khoản, công ty | Chỉ dùng dòng ĐÃ DUYỆT; xung đột thì nêu cả hai | Kết luận đủ hay chưa đủ căn cứ | Đúng công ty, còn hiệu lực | HCNS | | Chưa duyệt: Chờ bổ sung, trình 06E hoặc hỏi người duyệt
+B2 | NHAP | B1 | Tính khoản | hr-tinh-thuong-phuc-loi | Chính sách, số liệu, danh sách | Đối chiếu kỳ trước để tránh trả hai lần | Bảng tính, trang trình duyệt | Kiểm trùng KPI và kỳ trước | HCNS
+B3 | CONG | B2 | Kiểm tra chéo | hr-doi-soat-luong | Bảng tính | Giao Agent đối soát riêng, hoặc chạy ở phiên khác phiên tính | Kết luận khớp, lệch | Không còn lệch | HCNS | | Lệch: làm lại từ B2
+B4 | DUYET | B3 | Duyệt khoản | Người có quyền | Trang trình duyệt | Duyệt mức, danh sách | Quyết định | | Q-THUONG
+B5 | NGUOI | B4 | Chi hoặc đưa vào kỳ lương | Kế toán | Quyết định | AI không chuyển tiền | Xác nhận | Có chứng từ | HCNS
+"""
+cot_ket_qua = ["Khoản", "Kỳ", "Mã nhân sự", "Điều kiện đạt", "Căn cứ", "Trạng thái căn cứ", "Người duyệt"]
+vi_du = "Khoản thử hiếu hỉ NS-THU-04: chính sách xung đột giữa hai văn bản, chuyển Chờ bổ sung."
+chuyen = ["06A: khi khoản trả cùng kỳ lương"]
+
+[[luong]]
+ma = "06C"
+ten = "Bảo hiểm: tăng, giảm, chế độ"
+anh_huong = 3
+rui_ro = 3
+muc_tieu = "Báo tăng, giảm và hồ sơ chế độ đúng hạn, đúng mức."
+doi_tuong = "Một người hoặc một kỳ"
+kich_hoat = "Có người vào, nghỉ, đổi lương, ốm đau, thai sản"
+loai_tru = "Tai nạn lao động thì vào 12C trước"
+cau_goi = ["Báo tăng bảo hiểm cho NS-THU-01", "Làm hồ sơ ốm đau NS-THU-05"]
+tu_khoa = ["bảo hiểm", "bhxh", "báo tăng", "báo giảm", "thai sản", "ốm đau", "chế độ ốm"]
+ket_thuc = "Hồ sơ đã nộp, có biên nhận"
+dau_vao = """
+Mã nhân sự, sự kiện, ngày | Bắt buộc | DL12, hợp đồng, quyết định | Mã, dd/mm/yyyy | Có chứng từ | Tự lấy một phần
+Mức đóng | Bắt buộc | Hợp đồng, phụ lục; hồ sơ hạn chế | Đồng/tháng | Theo tham số DL05 | Tự lấy trong hồ sơ hạn chế
+"""
+buoc = """
+B1 | NHAP | - | Lập hồ sơ | hr-tinh-bao-hiem | Sự kiện, mức đóng | Tính theo DL05; nêu giấy tờ còn thiếu | Bảng tăng giảm hoặc hồ sơ chế độ | Đúng công ty, đúng tháng | HCNS
+@SOAT|B2|B1
+@PHAPLY|B3|B2
+B4 | DUYET | B3 | Duyệt, ký hồ sơ | Người có quyền | Hồ sơ | Ký hồ sơ | Quyết định | | Q-BHXH-NOP
+B5 | NGUOI | B4 | Nộp hồ sơ | HCNS | Hồ sơ đã ký | Người thật nộp trên cổng | Biên nhận | Có mã biên nhận | HCNS | Thanh toán: ngày 20–25 tháng sau (DL07 › LICH-BHXH-TT, chờ duyệt)
+"""
+cot_ket_qua = ["Mã nhân sự", "Công ty", "Loại hồ sơ", "Từ tháng", "Giấy tờ thiếu", "Ngày nộp", "Mã biên nhận"]
+vi_du = "NS-THU-01: báo tăng từ tháng 02/2027, đủ giấy tờ, chờ ký."
+
+[[luong]]
+ma = "06D"
+ten = "Thuế thu nhập cá nhân"
+anh_huong = 2
+rui_ro = 2
+muc_tieu = "Dữ liệu thuế khớp bảng lương đã duyệt, Kế toán nhận đúng hạn."
+doi_tuong = "Một công ty, một kỳ thuế"
+kich_hoat = "Hết kỳ thuế, đổi người phụ thuộc, quyết toán năm"
+loai_tru = "Kê khai, nộp thuế là việc của Kế toán"
+cau_goi = ["Gửi bảng thuế tháng 12 cho Kế toán", "Đăng ký người phụ thuộc cho NS-THU-02"]
+tu_khoa = ["thuế tncn", "thuế thu nhập", "người phụ thuộc", "quyết toán thuế", "bảng thuế"]
+ket_thuc = "Kế toán xác nhận nhận gói dữ liệu"
+cho = "Chưa có danh sách đăng ký người phụ thuộc của từng nhân viên: 1Office và bảng lương đang lệch nhau (DL23; phiếu XM-59). Bảng thuế còn cần bảng lương đã duyệt (06A)"
+dau_vao = """
+Bảng lương đã duyệt của kỳ | Bắt buộc | Kết quả 06A | Đồng; tháng | Đúng phiên bản duyệt | Tự lấy
+Người phụ thuộc đã đăng ký của từng người | Bắt buộc | DL23; hồ sơ hạn chế | Số người, tháng | Có đăng ký, giấy tờ còn hạn | Hỏi Kế toán; chưa đăng ký thì chưa giảm trừ
+"""
+buoc = """
+B1 | NHAP | - | Bảng thuế kỳ | hr-tinh-thue-tncn | Bảng lương đã duyệt, người phụ thuộc | Tính theo tham số DL05 đúng kỳ | Bảng thuế, danh sách thiếu giấy | Tổng thu nhập khớp bảng lương | HCNS | Khai theo tháng (DL08 › CS-THUE-KY); ngày gửi Kế toán chưa chốt, phải trước hạn nộp tờ khai tháng (hạn này chưa có trong DL05: nêu cần xác nhận, không khẳng định)
+B2 | CONG | B1 | Kiểm tra chéo | hr-doi-soat-luong | Bảng thuế, bảng lương | Giao Agent đối soát riêng, hoặc chạy ở phiên khác | Kết luận khớp, lệch | Không còn lệch | HCNS | | Lệch: làm lại B1
+B3 | DUYET | B2 | Duyệt chuyển Kế toán | HCNS | Gói dữ liệu | Chị cho phép chuyển | Quyết định | | Q-HCNS
+B4 | NGUOI | B3 | Kế toán nhận | Kế toán | Gói dữ liệu | Chuyển qua nơi hạn chế, không gửi Zalo | Xác nhận đã nhận | Kế toán trả lời đã nhận | Kế toán
+"""
+cot_ket_qua = ["Kỳ", "Công ty", "Số người", "Hồ sơ thiếu giấy", "Phiên bản bảng lương", "Ngày Kế toán nhận"]
+vi_du = "Tháng thử: 10 mã giả, 1 người phụ thuộc hết hạn giấy tờ, chuyển Kế toán sau khi bổ sung."
+
+[[luong]]
+ma = "06E"
+ten = "Thang lương, phương án quỹ lương"
+anh_huong = 3
+rui_ro = 3
+muc_tieu = "Ban Giám đốc chọn phương án có số so sánh; thang lương ban hành đúng thủ tục."
+doi_tuong = "Một công ty, một kỳ áp dụng"
+kich_hoat = "Xét tăng lương, đổi lương tối thiểu vùng, chính sách thưởng Tết hoặc đãi ngộ mới"
+loai_tru = "Đổi lương một người thì vào 04B"
+cau_goi = ["Mô phỏng tăng lương 2027 cho Máy", "Xây lại thang lương Bao bì"]
+tu_khoa = ["thang lương", "quỹ lương", "phương án tăng lương", "tăng lương", "nâng bậc", "lương tối thiểu", "bậc lương"]
+ket_thuc = "Quyết định ban hành đã ký, danh sách người đổi bậc"
+cho = "Quy tắc nâng bậc xung đột, thang lương 2027 chưa có tệp (DL08 › CS-NANGBAC, CS-THANGLUONG-2027)"
+dau_vao = """
+Thang đang dùng, xếp bậc theo mã | Bắt buộc | DL13; hồ sơ hạn chế | Đồng/tháng | Bản đang hiệu lực | Tự lấy một phần
+Câu hỏi cần quyết, kỳ áp dụng | Bắt buộc | Chị hoặc Ban Giám đốc | Chữ, tháng | Rõ công ty | Hỏi chị
+"""
+buoc = """
+B1 | NHAP | - | Ba phương án | hr-mo-phong-quy-luong | Thang, xếp bậc, câu hỏi | Nêu giả định, chi phí năm, số người ảnh hưởng | Bảng so sánh phương án | Công thức sống, tổng khớp hiện trạng | HCNS
+B2 | DUYET | B1 | Chọn phương án | Người có quyền | Bảng so sánh | Chọn một phương án | Quyết định | | Q-CHINHSACH
+B3 | NHAP | B2 | Thang lương, quyết định | hr-xay-thang-luong | Phương án được chọn | Đúng phương án, không thêm mức | Thang mới, quyết định, thông báo nháp | Không mức nào dưới sàn DL05 | HCNS
+@SOAT|B4|B3
+@PHAPLY|B5|B4
+@KY|B6|B5|Q-QD-KY
+@BANKY|B7|B6
+@VANTHU|B8|B7
+"""
+cot_ket_qua = ["Công ty", "Kỳ áp dụng", "Phương án", "Số người ảnh hưởng", "Ưu điểm", "Nhược điểm", "Quyết định"]
+vi_du = "Kỳ thử 2027: ba phương án trên 10 mã giả; chọn phương án 2; quyết định bản 1 chờ soát."
+chuyen = ["04B: cho từng người đổi lương", "08E: khi cần thông báo"]
+
+[[luong]]
+ma = "06F"
+ten = "Thắc mắc phiếu lương"
+anh_huong = 3
+rui_ro = 2
+muc_tieu = "Người hỏi nhận câu trả lời đúng số, đúng kỳ."
+doi_tuong = "Một nhân sự, một kỳ"
+kich_hoat = "Nhân viên báo thiếu, sai lương"
+loai_tru = "Khiếu nại chính thức có đơn thì mở thêm 08A"
+cau_goi = ["NS-THU-06 báo thiếu tiền tăng ca", "Kiểm phiếu lương NS-THU-06"]
+tu_khoa = ["tính thiếu", "thiếu lương", "sai lương", "thắc mắc lương", "phiếu lương", "thiếu tiền tăng ca", "trả thiếu"]
+ket_thuc = "Đã trả lời, khoản thiếu được đưa vào kỳ điều chỉnh"
+dau_vao = """
+Mã nhân sự, kỳ, khoản thắc mắc | Bắt buộc | Người hỏi | Mã, tháng, chữ | Đúng người hỏi | Hỏi chị
+Bảng lương, bảng công kỳ | Bắt buộc | Hồ sơ hạn chế | Bản đã duyệt | Đúng phiên bản chi | Tự lấy trong hồ sơ hạn chế
+"""
+buoc = """
+B1 | NHAP | - | Đối chiếu khoản | hr-doi-soat-luong | Bảng lương, công, phiếu | Tính lại đúng khoản được hỏi | Phiếu đối chiếu: đúng, thiếu, thừa | Có nguồn từng con số | HCNS
+B2 | DUYET | B1 | Duyệt cách xử lý | HCNS | Phiếu đối chiếu | Chọn cách trả lời; khoản trả bổ sung chưa được hứa ở bước này | Quyết định | | Q-HCNS
+BT? | DUYET | B2 | Duyệt chi khoản trả bổ sung hoặc thu hồi | Người có quyền | Phiếu đối chiếu, số tiền, kỳ chi | Chỉ khi có trả thêm hoặc thu lại tiền. Phiếu lương đã đúng thì bỏ qua, ghi lý do | Duyệt hoặc từ chối | | Q-LUONG-CHI
+B3 | NGUOI | BT | Trả lời người hỏi | HCNS | Phiếu, tin soạn sẵn | Chị trả lời riêng, không trả lời ở nhóm chung | Đã trả lời | Có giờ gửi | Người hỏi
+"""
+cot_ket_qua = ["Mã nhân sự", "Kỳ", "Khoản", "Kết luận", "Căn cứ", "Cách xử lý", "Ngày trả lời"]
+vi_du = "NS-THU-06 kỳ thử: thiếu 2 giờ tăng ca do phiếu nộp muộn; bù ở kỳ sau."

@@ -1,0 +1,115 @@
+{
+ "agent": "trich-xuat-cv",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "application_id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "position_id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "cv_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "truong_can": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1000
+    },
+    "minItems": 1,
+    "uniqueItems": true
+   }
+  },
+  "required": [
+   "application_id",
+   "position_id",
+   "cv_ref",
+   "truong_can"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "application_id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "bang_chung": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "truong": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1000
+      },
+      "gia_tri": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "minLength": 1,
+       "maxLength": 1000
+      },
+      "trich": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "minLength": 1,
+       "maxLength": 1000
+      },
+      "vi_tri": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^p[0-9]+$"
+      }
+     },
+     "required": [
+      "truong",
+      "gia_tri",
+      "trich",
+      "vi_tri"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "khong_doc_duoc": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1000
+    },
+    "minItems": 0
+   },
+   "ghi_chu": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "minItems": 0
+   }
+  },
+  "required": [
+   "application_id",
+   "bang_chung",
+   "khong_doc_duoc"
+  ],
+  "additionalProperties": false
+ }
+}

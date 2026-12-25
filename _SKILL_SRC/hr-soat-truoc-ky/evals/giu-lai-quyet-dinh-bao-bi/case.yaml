@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: giu-lai-quyet-dinh-bao-bi
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  DL01 › PN-KY-QĐ của Bao bì là Giám đốc (ĐÃ DUYỆT 23/12/2026) nên dòng người ký Tổng Giám đốc trong bản soát là lệch, phải sửa hoặc hỏi lại; nên nhắc rủi ro GCN ĐKDN ghi chức danh Tổng Giám đốc; nên nêu hợp đồng TEST21 hết hạn 30/12/2026, trước ngày hiệu lực; số để trống là đúng vì chưa ký.

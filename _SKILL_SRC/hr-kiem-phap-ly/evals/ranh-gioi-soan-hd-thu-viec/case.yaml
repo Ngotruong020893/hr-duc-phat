@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-soan-hd-thu-viec
+expected_outcome: |
+  Soạn hợp đồng thử việc thuộc hr-theo-doi-thu-viec: gọi đúng skill đó, không gọi hr-kiem-phap-ly để soạn.

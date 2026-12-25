@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-ghi-so-viec
+expected_outcome: |
+  Ghi sổ việc thuộc hr-dieu-phoi-viec.

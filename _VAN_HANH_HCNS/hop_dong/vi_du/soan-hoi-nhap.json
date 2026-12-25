@@ -1,0 +1,91 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B1",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-theo-doi-thu-viec"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B1",
+   "ket_luan": "Đã lập lịch mốc và phần chính của hợp đồng thử việc, chờ số định danh từ hồ sơ.",
+   "ban_nhap": [
+    {
+     "ten": "Hợp đồng thử việc TEST01",
+     "loai": "hợp đồng thử việc",
+     "noi_dung": "# HỢP ĐỒNG THỬ VIỆC (NHÁP)\nNgười lao động: mã TEST01. Số định danh: [CẦN ĐIỀN: số định danh theo hồ sơ]\n**Điều 1. Công việc.** Nhân viên kho.\n**Điều 2. Thời gian thử việc.** 30 ngày, từ 05/01/2027 đến hết 03/02/2027.\n**Điều 3. Tiền lương.** 7.650.000 đồng/tháng.\n\n## Lịch mốc\n- 05/01/2027: ngày làm đầu tiên, sau khi hai bên ký hợp đồng.\n- 03/02/2027: ngày cuối thử việc."
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "Bắt đầu 05/01/2027, 30 ngày",
+     "nguon": "YC-vidu01#p1",
+     "trich": "Bắt đầu 05/01/2027, thử việc 30 ngày"
+    },
+    {
+     "gia_tri": "Lương thử việc",
+     "nguon": "YC-vidu01#p1",
+     "trich": "lương thử việc 7.650.000 đồng/tháng theo thư mời"
+    }
+   ],
+   "phep_tinh": [
+    {
+     "ten": "Ngày cuối thử việc, tính cả ngày đầu",
+     "bieu_thuc": "ngay(\"2027-01-05\")+30-1",
+     "ket_qua": "03/02/2027"
+    }
+   ],
+   "de_xuat": [],
+   "con_thieu": [
+    {
+     "muc": "Số định danh",
+     "hoi": "Số định danh của TEST01 theo bản gốc là gì? Điền ở bản in, không gửi qua tin nhắn",
+     "ai": "HCNS",
+     "chan": false
+    }
+   ],
+   "can_quyet": [
+    {
+     "viec": "Ký hợp đồng thử việc",
+     "ai": "Giám đốc",
+     "phuong_an": [],
+     "de_xuat": "Ký trước ngày làm đầu tiên"
+    }
+   ],
+   "tu_kiem": [
+    {
+     "muc": "Đúng công ty, chức danh ký, thời hạn",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B1",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-theo-doi-thu-viec"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "03B",
+  "buoc": "B1",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "TEST01",
+  "ky": "",
+  "yeu_cau": "Lập lịch mốc thử việc cho TEST01, nhân viên kho. Bắt đầu 05/01/2027, thử việc 30 ngày, lương thử việc 7.650.000 đồng/tháng theo thư mời đã ký.",
+  "truoc": {}
+ }
+}

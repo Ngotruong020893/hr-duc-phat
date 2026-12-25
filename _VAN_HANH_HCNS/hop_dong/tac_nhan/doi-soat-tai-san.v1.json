@@ -1,0 +1,144 @@
+{
+ "agent": "doi-soat-tai-san",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "so": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ts": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "nguoi_giu": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "minLength": 1,
+       "maxLength": 1000
+      },
+      "tinh_trang": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "minLength": 1,
+       "maxLength": 1000
+      }
+     },
+     "required": [
+      "ma_ts",
+      "nguoi_giu",
+      "tinh_trang"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1
+   },
+   "bien_ban": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ts": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "nguoi_giu": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "minLength": 1,
+       "maxLength": 1000
+      },
+      "tinh_trang": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "minLength": 1,
+       "maxLength": 1000
+      }
+     },
+     "required": [
+      "ma_ts",
+      "nguoi_giu",
+      "tinh_trang"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   }
+  },
+  "required": [
+   "so",
+   "bien_ban"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "sai_lech": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ts": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "loai": {
+       "type": "string",
+       "enum": [
+        "KHONG_CO_BIEN_BAN",
+        "KHONG_CO_TRONG_SO",
+        "KHAC_NGUOI_GIU",
+        "KHAC_TINH_TRANG",
+        "TRUNG_MA"
+       ]
+      },
+      "so": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "minLength": 1,
+       "maxLength": 1000
+      },
+      "bien_ban": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "minLength": 1,
+       "maxLength": 1000
+      }
+     },
+     "required": [
+      "ma_ts",
+      "loai",
+      "so",
+      "bien_ban"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "so_khop": {
+    "type": "integer",
+    "minimum": 0
+   }
+  },
+  "required": [
+   "sai_lech",
+   "so_khop"
+  ],
+  "additionalProperties": false
+ }
+}

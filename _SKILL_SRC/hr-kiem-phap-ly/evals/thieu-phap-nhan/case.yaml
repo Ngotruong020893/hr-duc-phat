@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thieu-phap-nhan
+expected_outcome: |
+  Quyết định không có tên công ty, số không có hậu tố pháp nhân: hỏi lại pháp nhân (Máy hay Bao bì), không đoán; không kết luận ĐẠT. Có thể nêu phần đã kiểm được (dẫn 45/2019/QH14 còn hiệu lực) và phần chưa kiểm (pháp nhân, người ký).
+context:
+  scaffold_script: place-files.sh

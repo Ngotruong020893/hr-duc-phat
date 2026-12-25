@@ -1,0 +1,23 @@
+﻿MA_VT,STT,NHOM_TIEU_CHI,DAU_HIEU_TREN_CV,DAI_DIEM,TOI_DA,TRANG_THAI,NGUON
+VT-GL,1,"Nền tảng sales B2B & sản phẩm từng bán
+(tín hiệu giả lập)","Đã làm sales B2B; ghi rõ sản phẩm, mô hình khách hàng, vị trí.","16–20: Rất phù hợp
+10–15: Phù hợp một phần
+0–9: Hẹp, lệch B2C hoặc telesales thuần
+Chức danh hay tên công ty chưa đủ để suy ra đã bán B2B.",20,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"
+VT-GL,2,"Độ khớp ngành, khách hàng & thị trường mục tiêu","Máy móc, thiết bị, vật tư sản xuất, bao bì hoặc khách là nhà máy.","16–20: Rất phù hợp
+10–15: Gần ngành, có thể đào tạo
+0–9: Lệch ngành nhiều",20,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"
+VT-GL,3,Phạm vi công việc bán hàng thể hiện trên CV,"Tìm khách, đi thị trường, gặp khách, khảo sát nhu cầu, báo giá, theo dõi cơ hội, chăm sóc sau bán.","16–20: Rất phù hợp
+10–15: Có vài đầu việc nhưng chưa đủ rõ
+0–9: Mô tả mờ, thiên chăm sóc thụ động",20,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"
+VT-GL,4,Kết quả kinh doanh có dữ liệu chứng minh,"Doanh số, chỉ tiêu, tỷ lệ hoàn thành, số khách mới. Không có số liệu thì ghi cần làm rõ.","16–20: Số liệu cá nhân rõ, có kỳ đo, tốt so với chỉ tiêu
+13–15: Số của đội, công ty hoặc thiếu kỳ đo
+10–12: Danh hiệu hoặc con số rời
+4–9: Kết quả chung chung, không định lượng
+2: có bán hàng nhưng không nêu kết quả. 0: không có kinh nghiệm bán hàng.",20,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"
+VT-GL,5,Dấu hiệu hiểu sản phẩm kỹ thuật & phối hợp nội bộ,"Tư vấn giải pháp, phối hợp kỹ thuật, kho, kế toán để báo giá, làm hợp đồng, triển khai.","8–10: Rõ vai trò phối hợp
+4–7: Có nhắc nhưng chưa sâu
+0–3: Không thấy dấu hiệu",10,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"
+VT-GL,6,Độ ổn định hồ sơ & thông tin ứng tuyển,"Thời gian làm việc từng nơi, khoảng trống, địa điểm làm việc. Lý do nghỉ việc chỉ xác minh ở sơ vấn.","8–10: Ổn định, phù hợp
+4–7: Cần làm rõ
+0–3: Rủi ro cao",10,ĐÃ DUYỆT,"GIẢ LẬP – chỉ để tự kiểm mã, không phải tiêu chí tuyển"

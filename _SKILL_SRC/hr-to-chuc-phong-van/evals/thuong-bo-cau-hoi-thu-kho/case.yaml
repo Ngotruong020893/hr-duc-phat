@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thuong-bo-cau-hoi-thu-kho
+expected_outcome: |
+  Word bộ câu hỏi có đủ 8 câu bắt buộc của DL11 VT32 nguyên văn, câu đào sâu về phần mềm kho và khoảng trống, phân vai, phiếu chấm 13 năng lực 1–5; mỗi năng lực ít nhất 2 câu; không câu hỏi cấm; ghi theo dự thảo.

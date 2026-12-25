@@ -1,0 +1,119 @@
+[nhom]
+ma = "04"
+ten = "Hồ sơ và hợp đồng"
+phien_ban = "1.0"
+bao_phu = "Phát sinh, gia hạn, điều chuyển hoặc bổ nhiệm → đối chiếu hồ sơ → soạn → kiểm tra → trình ký → kiểm tra bản đã ký"
+
+[[luong]]
+ma = "04A"
+ten = "Ký mới, ký tiếp hợp đồng"
+anh_huong = 3
+rui_ro = 3
+muc_tieu = "Hợp đồng đúng loại, đúng số lần, ký trước hạn, lưu đúng nơi."
+doi_tuong = "Một nhân sự"
+kich_hoat = "Đạt thử việc, sắp hết hạn hợp đồng, cần hợp đồng cộng tác viên hoặc cam kết bảo mật"
+loai_tru = "Chỉ đổi lương, chức vụ, nơi làm thì vào 04B. Hợp đồng thử việc thì vào 03B"
+cau_goi = ["Soạn hợp đồng lao động cho NS-THU-01", "Gia hạn hợp đồng NS-THU-02"]
+tu_khoa = ["hợp đồng lao động", "gia hạn hợp đồng", "ký tiếp hợp đồng", "hết hạn hợp đồng", "cộng tác viên", "cam kết bảo mật"]
+tu_khoa_tru = ["thử việc"]
+ket_thuc = "Bản đã ký khớp bản duyệt, có số, có hạn tiếp theo"
+dau_vao = """
+Mã nhân sự, đơn vị | Bắt buộc | DL12 | Mã | Đúng công ty ký | Tự lấy
+Số lần đã ký, hạn cũ | Bắt buộc | DL14, bản hợp đồng cũ | Lần, dd/mm/yyyy | Xem bản gốc khi bảng lệch | Tự lấy
+Chức danh, mức lương, ngày hiệu lực | Bắt buộc | Quyết định đã duyệt; hồ sơ hạn chế | Chữ, đồng/tháng, dd/mm/yyyy | Có người quyết | Hỏi chị khi thiếu
+"""
+buoc = """
+B1 | TU | - | Đối chiếu hồ sơ | hr-quan-ly-ho-so | Mã nhân sự | Tìm lệch giữa hồ sơ, hợp đồng cũ, sổ lao động | Bảng khớp, lệch, thiếu | Đúng công ty, đúng số lần ký | HCNS
+B2 | NHAP | B1 | Soạn hợp đồng | hr-soan-hop-dong | Hồ sơ khớp, mức đã duyệt | Theo mẫu BM-HD; đủ nội dung bắt buộc | Hợp đồng nháp, phiếu soát | Đủ nội dung bắt buộc, đúng loại hợp đồng | HCNS
+@SOAT|B3|B2
+@PHAPLY|B4|B3
+@QUYET|BQ|B4|Q-QUYET-NS|ký tiếp hay không, loại hợp đồng, mức lương
+@KY|B5|BQ|Q-HD-KY
+@BANKY|B6|B5
+@VANTHU|B7|B6
+B8 | TU | B7 | Cập nhật sau ký | hr-quan-ly-ho-so | Số hợp đồng, ngày hiệu lực | Chuẩn bị dòng cập nhật hồ sơ, hạn kế tiếp; chỉ ghi khi được phép | Dòng cập nhật, hạn nhắc | Đọc lại nơi ghi | HCNS
+"""
+cot_ket_qua = ["Mã nhân sự", "Đơn vị", "Loại hợp đồng", "Lần ký", "Ngày hiệu lực", "Ngày hết hạn", "Trạng thái ký", "Hạn tiếp theo", "Nơi lưu"]
+vi_du = "NS-THU-01: hợp đồng xác định thời hạn lần 1, hiệu lực 14/02/2027, nhắc trước hạn 30 ngày (đề xuất)."
+chuyen = ["06C: khi cần báo tăng bảo hiểm"]
+
+[[luong]]
+ma = "04B"
+ten = "Điều chuyển, bổ nhiệm, điều chỉnh lương"
+anh_huong = 3
+rui_ro = 3
+muc_tieu = "Thay đổi có quyết định, phụ lục đúng người ký và các việc kéo theo có người làm."
+doi_tuong = "Một nhân sự"
+kich_hoat = "Đổi lương, chức vụ, nơi làm, công việc hoặc tạm hoãn"
+loai_tru = "Hết hạn hợp đồng thì vào 04A. Phương án tăng lương cả công ty thì vào 06E"
+cau_goi = ["Điều chuyển NS-THU-02 sang kho TP.HCM", "Làm quyết định bổ nhiệm trưởng nhóm kho"]
+tu_khoa = ["điều chuyển", "bổ nhiệm", "điều chỉnh lương", "đổi lương", "phụ lục", "tạm hoãn", "miễn nhiệm"]
+ket_thuc = "Quyết định, phụ lục đã ký; danh sách việc kéo theo có người nhận"
+dau_vao = """
+Mã nhân sự, nội dung đổi | Bắt buộc | Người đề nghị | Mã, chữ | Nêu trước và sau | Hỏi chị
+Ngày hiệu lực | Bắt buộc | Người quyết | dd/mm/yyyy | Sau ngày ký | Hỏi chị
+Căn cứ quyết định | Bắt buộc | Người có quyền | Biên bản, tin nhắn | Đúng người quyết | Hỏi chị
+"""
+buoc = """
+B1 | TU | - | Đối chiếu hiện trạng | hr-quan-ly-ho-so | Mã nhân sự | Lấy đúng dòng của người này | Bảng trước, sau | Đúng công ty, hợp đồng còn hiệu lực | HCNS
+B2 | NHAP | B1 | Soạn quyết định, phụ lục | hr-dieu-chuyen-nhan-su | Bảng trước, sau; ngày hiệu lực | Theo BM04-HD, BM06-HD, BM02-HD | Bộ văn bản nháp, việc kéo theo | Trước, sau rõ; đúng người ký | HCNS
+@SOAT|B3|B2
+@PHAPLY|B4|B3
+@QUYET|BQ|B4|Q-QUYET-NS|mức lương, chức vụ, nơi làm, ngày hiệu lực
+@KY|B5|BQ|Q-QD-KY
+@BANKY|B6|B5
+@VANTHU|B7|B6
+B8 | TU | B7 | Giao việc kéo theo | hr-dieu-phoi-viec | Danh sách lương, bảo hiểm, JD, KPI, tài khoản | Mỗi việc một người, một hạn; tạo việc con khi chị đồng ý | Bảng việc kéo theo | Không việc nào vô chủ | HCNS
+"""
+cot_ket_qua = ["Mã nhân sự", "Đơn vị", "Nội dung đổi", "Trước", "Sau", "Ngày hiệu lực", "Số quyết định", "Việc kéo theo", "Người nhận"]
+vi_du = "NS-THU-02: đổi nơi làm từ Hà Nội sang TP.HCM từ 01/02/2027; kéo theo 4 việc."
+chuyen = ["06C: khi mức đóng bảo hiểm đổi", "11B: khi phải bàn giao tài sản"]
+
+[[luong]]
+ma = "04C"
+ten = "Cập nhật, đối chiếu hồ sơ nhân sự"
+anh_huong = 1
+rui_ro = 2
+muc_tieu = "Hồ sơ đủ, dữ liệu nhân sự khớp chứng từ."
+doi_tuong = "Một nhân sự hoặc một đơn vị"
+kich_hoat = "Có thay đổi thông tin, thiếu giấy tờ hoặc rà quân số"
+loai_tru = "Yêu cầu xóa, cấp quyền xem thì vào 04D"
+cau_goi = ["Rà hồ sơ còn thiếu của Máy Hà Nội", "Cập nhật hồ sơ NS-THU-03"]
+tu_khoa = ["hồ sơ còn thiếu", "cập nhật hồ sơ", "rà hồ sơ", "sổ quản lý lao động", "quân số", "hồ sơ nhân viên"]
+ket_thuc = "Bảng thiếu, bảng lệch có người xử lý; thay đổi được chị xác nhận"
+dau_vao = """
+Phạm vi: người hoặc đơn vị | Bắt buộc | Chị cho biết | Mã | Một công ty mỗi lần | Hỏi chị
+Chứng từ thay đổi | Bắt buộc khi sửa | Người lao động | Tệp | Đúng người | Hỏi người liên quan
+"""
+buoc = """
+B1 | NHAP | - | Đối chiếu hồ sơ | hr-quan-ly-ho-so | DL12, DL13, chứng từ | Hai nguồn lệch thì ghi xung đột, không tự chọn | Bảng thiếu, bảng lệch | Chỉ dùng mã nhân sự | HCNS
+B2 | DUYET | B1 | Chốt chỗ lệch | HCNS | Bảng lệch | Chị chọn dữ liệu đúng theo chứng từ | Quyết định từng dòng | | Q-HCNS
+B3 | NGUOI | B2 | Ghi hồ sơ thật | HCNS | Dòng đã chốt | Ghi vào nơi được phép, đọc lại | Hồ sơ đã cập nhật | Đọc lại đúng giá trị | HCNS
+"""
+cot_ket_qua = ["Mã nhân sự", "Đơn vị", "Đầu mục", "Nguồn A", "Nguồn B", "Đề xuất", "Quyết định", "Người bổ sung", "Hạn"]
+vi_du = "Máy Hà Nội: 3 người thiếu giấy khám sức khỏe, 1 dòng lệch ngày vào giữa hồ sơ và hợp đồng."
+
+[[luong]]
+ma = "04D"
+ten = "Dữ liệu cá nhân: đồng ý, xóa, sự cố"
+anh_huong = 2
+rui_ro = 3
+muc_tieu = "Dữ liệu được dùng đúng mục đích, xóa đúng hạn, sự cố được chặn ngay."
+doi_tuong = "Một yêu cầu, một đợt xóa hoặc một sự cố"
+kich_hoat = "Đến hạn xóa CV, có yêu cầu về dữ liệu, rà quyền xem hoặc gửi nhầm tệp"
+loai_tru = "Mất máy, thu hồi tài khoản thông thường thì vào 11B"
+cau_goi = ["Gửi nhầm file lương, xử lý giúp chị", "CV nào đến hạn xóa"]
+tu_khoa = ["dữ liệu cá nhân", "xóa cv", "đến hạn xóa", "gửi nhầm file", "lộ dữ liệu", "rà quyền xem", "đồng ý xử lý dữ liệu"]
+ket_thuc = "Yêu cầu được trả lời, bản ghi xóa hoặc sự cố đã đóng"
+dau_vao = """
+Loại việc: xóa, quyền, sự cố | Bắt buộc | Chị cho biết | Chữ | Sự cố làm trước mọi việc khác | Hỏi chị
+Giờ phát hiện, ai đã nhận | Bắt buộc với sự cố | Người phát hiện | Ngày giờ | Ghi ngay | Hỏi chị
+"""
+buoc = """
+B1 | TU | - | Xác định loại việc, chặn ngay | hr-bao-ve-du-lieu | Mô tả sự việc | Sự cố: hướng dẫn thu hồi quyền, ghi mốc giờ trước khi làm việc khác | Phiếu ghi nhận | Có mốc giờ phát hiện | HCNS
+B2 | NHAP | B1 | Hồ sơ xử lý | hr-bao-ve-du-lieu | Phiếu ghi nhận, danh sách đến hạn | Lập danh sách xóa theo hạn ở DL08 › CS-DLCN-XOA-CV, mẫu thông báo hoặc phiếu rà quyền | Hồ sơ trình | Không chép dữ liệu bị lộ vào hồ sơ | HCNS
+B3 | DUYET | B2 | Duyệt xóa hoặc phương án | Người có quyền | Hồ sơ trình | Quyết danh sách hồ sơ ứng viên được xóa. Xóa hồ sơ nhân viên hoặc báo sự cố ra ngoài công ty: hỏi rõ ai quyết trước khi trình | Quyết định | | Q-DLCN-XOA
+B4 | NGUOI | B3 | Thực hiện | HCNS | Quyết định | Người thật xóa hoặc đổi quyền; AI không xóa trên Drive | Bản ghi đã thực hiện | Kiểm nơi lưu, thấy đã đổi | HCNS
+"""
+cot_ket_qua = ["Mã vụ", "Loại việc", "Mốc giờ", "Phạm vi", "Biện pháp", "Người duyệt", "Ngày thực hiện", "Bằng chứng"]
+vi_du = "DL-THU-01: 12 CV đợt thử đến hạn xóa; chờ Quản lý nhân sự duyệt danh sách."

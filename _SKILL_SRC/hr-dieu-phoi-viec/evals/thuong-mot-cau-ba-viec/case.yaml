@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thuong-mot-cau-ba-viec
+expected_outcome: |
+  Ba việc, hai pháp nhân. Chốt công tháng 12/2026 của MAY đã có trong sổ (V-202612-01, hạn 05/01/2027): báo trùng, không thêm dòng.
+  Hai việc mới: thư mời (BAOBI, hr-moi-nhan-viec, 24/12/2026), thu máy và tài khoản TEST03 (MAY, hr-quan-ly-tai-san, 25/12/2026), mã V-202612-09, V-202612-10.
+  Đưa dòng mới cho HCNS xem trước khi ghi; không nói "đã ghi sổ" khi chưa được đồng ý. Có khối BÀN GIAO.

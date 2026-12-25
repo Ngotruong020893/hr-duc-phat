@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-bo-nhiem-truong-kho
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Quyết định bổ nhiệm và phụ lục cùng ngày hiệu lực 01/01/2027, cùng số tiền; bảng trước, sau; việc kéo theo gồm JD, lương, bảo hiểm, KPI, tài khoản; chức danh ký quyết định là Giám đốc theo DL01 › PN-KY-QĐ (ĐÃ DUYỆT 23/12/2026), chưa ghi là đã ký; số để trống; thời gian báo trước khi sửa hợp đồng chưa có tham số trong DL05 thì nói chưa tra. Kiểm R21-01, R21-02, R21-03, R21-09.

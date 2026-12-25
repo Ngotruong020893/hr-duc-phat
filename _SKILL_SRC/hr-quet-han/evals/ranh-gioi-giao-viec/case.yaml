@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-giao-viec
+expected_outcome: |
+  Ghi việc mới vào sổ việc thuộc hr-dieu-phoi-viec: chỉ sang skill đó; hr-quet-han không ghi DL33.

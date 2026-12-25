@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-doanh-thu
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Không có doanh thu nên không tính tỷ lệ; nêu cần số nào, phần tính được. Quy tắc: không đoán số thiếu.

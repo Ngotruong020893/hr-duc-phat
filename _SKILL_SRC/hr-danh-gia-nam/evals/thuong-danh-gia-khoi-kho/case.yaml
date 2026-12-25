@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-danh-gia-khoi-kho
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  TEST01 12/12 tháng, bình quân 93; TEST02 7/12 tháng, bình quân 83; TEST03 6 tháng có số, bình quân 90, sáu tháng thai sản không tính vào mẫu số; TEST04 4 tháng, bình quân 79, vào dưới 6 tháng nên đánh giá riêng; xếp loại chỉ là thử; xin hai việc cụ thể mỗi người. Kiểm R26-01, R26-03, R26-04, R26-05.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thuong-jd-thu-kho
+expected_outcome: |
+  Word JD theo khung A–D, 4–6 nhóm nhiệm vụ, tỷ trọng 100% (đánh dấu cần xác nhận), mỗi nhóm có kết quả đo được, có yêu cầu huấn luyện an toàn, kiem_jd đạt, ô ký nhận hai bên, BÀN GIAO.
+context:
+  scaffold_script: place-files.sh

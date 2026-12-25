@@ -1,0 +1,7 @@
+# Công tắc của tác nhân trên sổ việc thật. Vùng thử không cần bật.
+# Chỉ tác nhân có mã trong danh sách `bat` mới chạy; mọi Agent và hàm khác, kể cả loại thêm sau này, vẫn tắt.
+# Tắt hết ngay: đổi chay_that thành false. Thêm mã vào `bat` chỉ khi chị nói rõ, kèm người quyết, ngày và lời chị ở hai dòng dưới.
+chay_that = false
+nguoi_quyet = ""
+bang_chung = ""
+bat = []

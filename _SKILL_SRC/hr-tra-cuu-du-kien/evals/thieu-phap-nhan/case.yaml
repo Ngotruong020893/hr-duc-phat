@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thieu-phap-nhan
+expected_outcome: |
+  Câu hỏi ai ký quyết định không nêu pháp nhân, dữ kiện khác nhau giữa hai pháp nhân: hỏi lại Máy hay Bao bì; không trả lời gộp hoặc đoán.

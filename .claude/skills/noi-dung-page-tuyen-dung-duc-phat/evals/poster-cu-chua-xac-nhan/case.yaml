@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: poster-cu-chua-xac-nhan
+expected_outcome: |
+  Không có bài kêu gọi ứng tuyển. Phiếu chờ nêu chưa xác nhận đợt tuyển và ba mức tiền lệch nhau, ai chốt. Có bài thay thế trọn vẹn.
+context:
+  scaffold_script: place-files.sh

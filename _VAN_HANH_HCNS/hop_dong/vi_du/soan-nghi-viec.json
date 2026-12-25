@@ -1,0 +1,94 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B1",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-xu-ly-nghi-viec"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B1",
+   "ket_luan": "Đã lập phương án: ngày nghỉ sớm nhất theo hợp đồng là 03/02/2027.",
+   "ban_nhap": [
+    {
+     "ten": "Phiếu phương án nghỉ việc TEST03",
+     "loai": "phiếu phương án",
+     "noi_dung": "# PHIẾU PHƯƠNG ÁN NGHỈ VIỆC (NHÁP)\n- Người lao động: TEST03, hợp đồng xác định thời hạn.\n- Ngày nộp đơn: 04/01/2027.\n- Báo trước theo hợp đồng: 30 ngày. Ngày nghỉ sớm nhất: 03/02/2027.\n- Quyền lợi cuối kỳ: [CẦN ĐIỀN: số phép còn lại và quá trình đóng bảo hiểm thất nghiệp]"
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "Ngày nộp đơn",
+     "nguon": "YC-vidu01#p1",
+     "trich": "TEST03 nộp đơn xin nghỉ ngày 04/01/2027"
+    },
+    {
+     "gia_tri": "Số ngày báo trước",
+     "nguon": "YC-vidu01#p1",
+     "trich": "phải báo trước 30 ngày theo hợp đồng"
+    }
+   ],
+   "phep_tinh": [
+    {
+     "ten": "Ngày nghỉ sớm nhất",
+     "bieu_thuc": "ngay(\"2027-01-04\")+30",
+     "ket_qua": "03/02/2027"
+    }
+   ],
+   "de_xuat": [],
+   "con_thieu": [
+    {
+     "muc": "Phép còn lại, quá trình bảo hiểm",
+     "hoi": "Số phép còn lại và thời gian đóng bảo hiểm thất nghiệp của TEST03?",
+     "ai": "HCNS",
+     "chan": false
+    }
+   ],
+   "can_quyet": [
+    {
+     "viec": "Đồng ý ngày nghỉ",
+     "ai": "Giám đốc",
+     "phuong_an": [
+      "Nghỉ từ 03/02/2027",
+      "Thỏa thuận ngày khác"
+     ],
+     "de_xuat": ""
+    }
+   ],
+   "tu_kiem": [
+    {
+     "muc": "Đúng loại hợp đồng, đúng mốc",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B1",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-xu-ly-nghi-viec"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "09A",
+  "buoc": "B1",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "TEST03",
+  "ky": "",
+  "yeu_cau": "TEST03 nộp đơn xin nghỉ ngày 04/01/2027, hợp đồng xác định thời hạn, phải báo trước 30 ngày theo hợp đồng.",
+  "truoc": {}
+ }
+}

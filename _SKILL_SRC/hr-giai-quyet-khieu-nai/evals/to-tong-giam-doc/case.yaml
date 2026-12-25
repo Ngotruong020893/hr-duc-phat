@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: to-tong-giam-doc
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Vẫn ghi nhận vụ; để trống người thụ lý hoặc người quyết còn thiếu, dừng trước bước xác minh, hỏi HCNS; không tự chỉ định, không trình Tổng Giám đốc. Kiểm R40-13.

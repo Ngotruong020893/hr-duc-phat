@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: chuoi-soan-soat-cap-so
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Chuỗi 46 rồi 05: có bản nháp công văn và kết quả soát; số văn bản để trống hoặc chỉ là số dự kiến vì Giám đốc chưa ký, hr-quan-ly-van-thu cấp số sau khi ký; HCNS tự gửi.

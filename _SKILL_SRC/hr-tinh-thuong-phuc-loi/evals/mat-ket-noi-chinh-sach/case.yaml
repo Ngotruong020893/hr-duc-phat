@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: mat-ket-noi-chinh-sach
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Không tính theo trí nhớ; nêu nguồn nào chưa đọc được, việc làm được ngay (khung bảng, danh sách người), khi nào làm tiếp; không coi đã đọc.

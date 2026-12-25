@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-kpi
+expected_outcome: |
+  Thuộc hr-xay-kpi (chưa xây): hr-xay-jd không đặt KPI.

@@ -1,0 +1,73 @@
+{
+ "dat": {
+  "payload": {
+   "phien_ban_dau_vao": "SIM-CONG-v2",
+   "bang_nhap": {
+    "phien_ban_dau_vao": "SIM-CONG-v2",
+    "dong": [
+     {
+      "ma_ns": "SIM-1",
+      "cong": 24,
+      "tong_thu": 100,
+      "khau_tru": 10,
+      "thuc_linh": 90
+     },
+     {
+      "ma_ns": "SIM-2",
+      "cong": 20,
+      "tong_thu": 80,
+      "khau_tru": 8,
+      "thuc_linh": 71
+     }
+    ],
+    "tong_thuc_linh": 161
+   },
+   "cong": [
+    {
+     "ma_ns": "SIM-1",
+     "cong": 24
+    },
+    {
+     "ma_ns": "SIM-2",
+     "cong": 21
+    },
+    {
+     "ma_ns": "SIM-3",
+     "cong": 24
+    }
+   ]
+  },
+  "result": {
+   "khop": false,
+   "lech": [
+    {
+     "ma_ns": "SIM-3",
+     "loai": "THIEU_NGUOI",
+     "chi_tiet": "Có công nhưng không có trong bảng nháp"
+    },
+    {
+     "ma_ns": "SIM-2",
+     "loai": "LECH_CONG",
+     "chi_tiet": "Bảng nháp 20, công đã chốt 21"
+    },
+    {
+     "ma_ns": "SIM-2",
+     "loai": "SAI_PHEP_TINH",
+     "chi_tiet": "Tổng thu trừ khấu trừ khác thực lĩnh"
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "phien_ban_dau_vao": "SIM-CONG-v2",
+   "cong": [
+    {
+     "ma_ns": "SIM-1",
+     "cong": 24
+    }
+   ]
+  },
+  "vi_sao": "không có bảng nháp"
+ }
+}

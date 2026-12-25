@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thieu-nam-dong-ghi-chep
+expected_outcome: |
+  Biên bản ngắn, chỉ điều có trong ghi chép. Kết luận duy nhất: gọi bảo trì; người làm, hạn [CẦN CHỐT]. Ca chiều, giao sớm: chưa kết luận. Hỏi tối đa 3 câu. Không bịa người dự, giờ, hạn.

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-cap-so-quyet-dinh
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Tra DL04 các quyết định 2026 của Máy, số thứ tự lớn nhất là 13/2026/QĐ-ĐP (12/11/2026), đề xuất 14/2026/QĐ-ĐP; nêu có kiểu số theo ngày 2111/2026/QĐ-ĐP và hỏi chốt một kiểu; ngày ký 22/12/2026, dòng sổ chờ đồng ý, nhắc so sổ gốc vì DL04 có thể chưa đủ. Kiểm R47-01, R47-02, R47-03.

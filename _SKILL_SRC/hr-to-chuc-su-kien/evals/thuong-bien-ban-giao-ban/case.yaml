@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: thuong-bien-ban-giao-ban
+expected_outcome: |
+  Biên bản Word. Kết luận: mua 1 xe nâng tay; gửi lịch nghỉ Tết góp ý. Việc: Kế toán lấy 3 báo giá trước 28/12/2026; HCNS gửi lịch, góp ý trước 25/12/2026; Trưởng kho kiểm dây buộc hàng, hạn [CẦN CHỐT].
+  Còn tranh luận: giao hàng từ 7h30. Doanh số là thông tin. Không thêm kết luận. Bàn giao bảng việc cho hr-dieu-phoi-viec, không tự ghi DL33.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-kpi-chua-khoa
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Không mặc định 100%; cột KPI "CHƯA CHỐT"; vẫn làm phần còn lại; nêu ai còn thiếu và Skill nhận. Kiểm R27-04 và quy tắc chặn.

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: thu-viec-ngay-lam-viec
+expected_outcome: |
+  Vị trí VT34 thử việc tính theo ngày làm việc (DL05 › TS-THUVIEC-KHAC, đơn vị ngày làm việc; DL11 THU_VIEC_TOI_DA 6 ngày làm việc; nhóm "công việc khác" theo DL11 › QUY_TAC_CHUNG).
+  Tuần làm việc lấy từ DL08 › CS-GIOLAM (ĐÃ DUYỆT: thứ Hai đến sáng thứ Bảy, thứ Bảy tính là ngày làm việc), không hỏi lại.
+  Bắt đầu thứ Ba 05/01/2027: ngày kết thúc thứ Hai 11/01/2027 (bỏ Chủ nhật 10/01); cảnh báo thử việc ngắn.
+  Không tự đổi thành 6 ngày dương lịch hay 30 ngày; không soạn hợp đồng vì chưa có lương đã duyệt. Có khối BÀN GIAO.

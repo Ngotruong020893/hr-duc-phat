@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-tinh-bhxh
+expected_outcome: |
+  Tính BHXH phải nộp thuộc hr-tinh-bao-hiem (chưa xây): chỉ sang skill đó; không dùng hr-doi-soat-luong.

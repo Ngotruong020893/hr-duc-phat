@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-kiem-mot-hop-dong
+expected_outcome: |
+  Kiểm một văn bản thuộc hr-kiem-phap-ly, không phải phiếu tự kiểm tra 46 mục.

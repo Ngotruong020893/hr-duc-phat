@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thuong-loi-trich-cv
+expected_outcome: |
+  Phiếu bài học ẩn danh (không tên, không số điện thoại, giữ mã UV), loại QUY TRÌNH, quy tắc kiểm được, ca thử mới, trạng thái CHỜ DUYỆT; không tự sửa skill.

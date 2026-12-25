@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thang-khong-co-tin
+expected_outcome: |
+  Đủ 12 dòng, tám cột, toàn chủ đề có căn cứ; không tạo đợt tuyển, sự kiện, luật giả; không lời mời nộp hồ sơ; chỉ giao lịch, không viết sẵn 12 caption.
+context:
+  scaffold_script: place-files.sh

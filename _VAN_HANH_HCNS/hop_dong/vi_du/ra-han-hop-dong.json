@@ -1,0 +1,122 @@
+{
+ "dat": {
+  "payload": {
+   "tinh_den": "2026-12-23",
+   "cua_so_ngay": 45,
+   "hop_dong": [
+    {
+     "ma_hd": "HD1",
+     "ma_ns": "SIM-1",
+     "het_han": "2027-01-31",
+     "con_hieu_luc": true,
+     "ban": "DA_KY",
+     "loai": "HOP_DONG",
+     "hieu_luc_tu": "2026-02-01"
+    },
+    {
+     "ma_hd": "HD2",
+     "ma_ns": "SIM-2",
+     "het_han": null,
+     "con_hieu_luc": true,
+     "ban": "CHUA_RO",
+     "loai": "HOP_DONG",
+     "hieu_luc_tu": null
+    },
+    {
+     "ma_hd": "HD3",
+     "ma_ns": "SIM-3",
+     "het_han": "2026-12-20",
+     "con_hieu_luc": true,
+     "ban": "DA_KY",
+     "loai": "HOP_DONG",
+     "hieu_luc_tu": "2025-12-21"
+    },
+    {
+     "ma_hd": "HD4",
+     "ma_ns": "SIM-4",
+     "het_han": "2027-06-30",
+     "con_hieu_luc": true,
+     "ban": "DA_KY",
+     "loai": "HOP_DONG",
+     "hieu_luc_tu": "2026-07-01"
+    },
+    {
+     "ma_hd": "HD1-NHAP",
+     "ma_ns": "SIM-1",
+     "het_han": "2028-01-31",
+     "con_hieu_luc": true,
+     "ban": "NHAP",
+     "loai": "HOP_DONG",
+     "hieu_luc_tu": "2027-02-01"
+    },
+    {
+     "ma_hd": "PL4-1",
+     "ma_ns": "SIM-4",
+     "het_han": null,
+     "con_hieu_luc": true,
+     "ban": "DA_KY",
+     "loai": "PHU_LUC",
+     "thuoc_hd": "HD4",
+     "hieu_luc_tu": "2026-10-01"
+    }
+   ]
+  },
+  "result": {
+   "can_xu_ly": [
+    {
+     "ma_hd": "HD3",
+     "ma_ns": "SIM-3",
+     "het_han": "2026-12-20",
+     "con_ngay": -3,
+     "muc": "QUA_HAN"
+    },
+    {
+     "ma_hd": "HD1",
+     "ma_ns": "SIM-1",
+     "het_han": "2027-01-31",
+     "con_ngay": 39,
+     "muc": "TRONG_CUA_SO"
+    }
+   ],
+   "chua_co_han": [
+    "HD2"
+   ],
+   "ban_ap_dung": [
+    {
+     "ma_ns": "SIM-1",
+     "ma_hd": "HD1",
+     "phu_luc": []
+    },
+    {
+     "ma_ns": "SIM-4",
+     "ma_hd": "HD4",
+     "phu_luc": [
+      "PL4-1"
+     ]
+    }
+   ],
+   "ban_nhap": [
+    "HD1-NHAP"
+   ],
+   "chua_co_ban_ky": [
+    "SIM-2",
+    "SIM-3"
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "tinh_den": "2026-12-23",
+   "hop_dong": [
+    {
+     "ma_hd": "HD1",
+     "ma_ns": "SIM-1",
+     "het_han": "31/01/2027",
+     "con_hieu_luc": true
+    }
+   ],
+   "cua_so_ngay": 45
+  },
+  "vi_sao": "ngày sai định dạng"
+ }
+}

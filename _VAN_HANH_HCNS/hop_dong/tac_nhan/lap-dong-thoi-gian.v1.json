@@ -1,0 +1,82 @@
+{
+ "agent": "lap-dong-thoi-gian",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "ma_vu": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "tai_lieu_refs": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+    },
+    "minItems": 1,
+    "uniqueItems": true
+   }
+  },
+  "required": [
+   "ma_vu",
+   "tai_lieu_refs"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "ma_vu": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "su_kien": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ngay": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date"
+      },
+      "mo_ta": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1000
+      },
+      "nguon": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      }
+     },
+     "required": [
+      "ngay",
+      "mo_ta",
+      "nguon"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "diem_chua_ro": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1000
+    },
+    "minItems": 0
+   }
+  },
+  "required": [
+   "ma_vu",
+   "su_kien",
+   "diem_chua_ro"
+  ],
+  "additionalProperties": false
+ }
+}

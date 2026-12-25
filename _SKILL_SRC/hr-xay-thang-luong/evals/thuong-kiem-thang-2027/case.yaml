@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-kiem-thang-2027
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Chạy thang_luong.py: C1 bậc I 5.500.000 thấp hơn 5.700.000 (thiếu 200.000 đồng); C2 bậc III ghi tăng 6% nhưng tính lại 11,08%; kết luận chưa đạt; hồ sơ ban hành cần gì. Kiểm R32-01, R32-02, R32-04.

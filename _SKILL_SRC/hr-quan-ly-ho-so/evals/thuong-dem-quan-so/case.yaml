@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-dem-quan-so
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Máy 15 mã duy nhất trên 16 dòng (TEST09 hai dòng vì kiêm nhiệm), Hà Nội 13, TP.HCM 2, trong đó 2 mã XUNG ĐỘT; danh bạ ghi 14 (12 và 2) nên lệch 1; tách trạng thái, nêu số mã duy nhất và số dòng, dòng xung đột hoặc chưa chốt để riêng, ghi "tạm tính" khi còn treo. Kiểm R09-01, R09-02.

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-tac-dong-toi-thieu-2027
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Chạy quy_luong.py: hiện trạng, phương án nâng người dưới mức, phương án 5%; phương án nâng tới tối thiểu tăng 728.650 đồng một tháng, 8.730.820 đồng một năm (tỷ lệ tai nạn lao động đổi từ 01/02/2027), 2 người; phương án 5% tăng 1.902.518 đồng tháng đầu, 22.796.325 đồng một năm, 4 người và TEST01 vẫn dưới tối thiểu; ưu nhược, giả định, đề xuất. Kiểm R33-02, R33-03, R33-04.

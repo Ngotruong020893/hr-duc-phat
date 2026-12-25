@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-bao-cao-thang-12
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Kết luận hai câu đầu, sáu mục, tối đa ba việc cần quyết có phương án và hạn; mục quỹ lương ghi chưa có vì chưa duyệt; mỗi số có nguồn; không nêu cá nhân. Kiểm R07-02, R07-03, R07-07.

@@ -1,0 +1,40 @@
+{
+ "dat": {
+  "payload": {
+   "ma_hop": "SIM-HOP1",
+   "ghi_chep_ref": "SIM-GC1"
+  },
+  "result": {
+   "ma_hop": "SIM-HOP1",
+   "ket_luan": [
+    {
+     "noi_dung": "Giữ lịch giao ban sáng thứ Hai",
+     "trich": "Thống nhất giữ lịch giao ban sáng thứ Hai",
+     "vi_tri": "p1"
+    }
+   ],
+   "viec": [
+    {
+     "viec": "Lập danh sách thiết bị cần kiểm",
+     "nguoi": "Tổ trưởng kho",
+     "han": null,
+     "trich": "Tổ trưởng kho lập danh sách thiết bị cần kiểm",
+     "vi_tri": "p1"
+    }
+   ],
+   "con_tranh_luan": [
+    {
+     "noi_dung": "Có đổi giờ vào ca hay không",
+     "trich": "Việc đổi giờ vào ca chưa thống nhất",
+     "vi_tri": "p1"
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "ma_hop": "SIM-HOP1"
+  },
+  "vi_sao": "không kèm ghi chép cuộc họp"
+ }
+}

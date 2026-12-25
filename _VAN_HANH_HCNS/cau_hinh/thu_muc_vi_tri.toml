@@ -1,0 +1,59 @@
+# Tên thư mục CV là vị trí ứng tuyển. Nguồn duy nhất của phép đổi tên thư mục sang mã vị trí DL11 khi nạp hồ sơ vào chuỗi Agent CV.
+# mau: biểu thức chính quy, so không phân biệt hoa thường, khớp dòng đầu tiên từ trên xuống.
+#   vi_tri: một mã thì gán luôn; nhiều mã thì Agent nhận diện chọn trong các mã đó, còn mơ hồ thì hỏi.
+#   cho: vị trí đã rõ nhưng chưa chấm được. Hồ sơ dừng riêng, không chấm nhờ bộ tiêu chí của vị trí khác.
+# Thư mục không khớp dòng nào: Agent nhận diện đọc tên thư mục và CV.
+nguoi_quyet = "Quản lý nhân sự"
+bang_chung = "24/12/2026, xác nhận nội bộ"
+
+[[thu_muc]]
+mau = '(\bTN|TRƯỞNG NHÓM) (KẾ TOÁN|KT\b)'
+cho = "Trưởng nhóm kế toán chưa có bộ tiêu chí trong DL11"
+[[thu_muc]]
+mau = '(\bTN|TRƯỞNG NHÓM) HCNS'
+vi_tri = ["VT06"]
+[[thu_muc]]
+mau = '\bHCNS\b'
+cho = "Nhân viên Hành chính nhân sự chưa có bộ tiêu chí riêng trong DL11"
+[[thu_muc]]
+mau = 'SALE( MÁY)? ?- ?HCM'
+vi_tri = ["VT09"]
+[[thu_muc]]
+mau = 'SALE ?- ?MÁY HN|SALE MÁY ?- ?HN'
+vi_tri = ["VT08"]
+[[thu_muc]]
+mau = 'SALE ?- ?BB'
+vi_tri = ["VT13", "VT14", "VT15"]
+[[thu_muc]]
+mau = 'HÀNH CHÍNH ?- ?SALE ADMIN'
+vi_tri = ["VT26"]
+[[thu_muc]]
+mau = 'KỸ THUẬT HN'
+vi_tri = ["VT16"]
+[[thu_muc]]
+mau = 'KỸ THUẬT HCM'
+vi_tri = ["VT17"]
+[[thu_muc]]
+mau = 'THU MUA (TT|TIẾNG TRUNG) BB'
+vi_tri = ["VT19"]
+[[thu_muc]]
+mau = 'THU MUA BB'
+vi_tri = ["VT19", "VT20"]
+[[thu_muc]]
+mau = 'KẾ TOÁN MÁY'
+vi_tri = ["VT21"]
+[[thu_muc]]
+mau = 'KẾ TOÁN (NỘI BỘ )?BB'
+vi_tri = ["VT22"]
+[[thu_muc]]
+mau = 'KẾ TOÁN HN'
+vi_tri = ["VT21", "VT22"]
+[[thu_muc]]
+mau = 'TUYỂN DỤNG$'
+vi_tri = ["VT27"]
+[[thu_muc]]
+mau = 'CONTENT? MKT'
+vi_tri = ["VT30"]
+[[thu_muc]]
+mau = 'MEDIA'
+vi_tri = ["VT31"]

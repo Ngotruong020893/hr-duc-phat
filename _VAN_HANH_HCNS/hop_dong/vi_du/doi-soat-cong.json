@@ -1,0 +1,81 @@
+{
+ "dat": {
+  "payload": {
+   "ky": "2026-12",
+   "goc": [
+    {
+     "ma_ns": "SIM-1",
+     "ngay": "2026-12-01",
+     "cong": 1
+    },
+    {
+     "ma_ns": "SIM-1",
+     "ngay": "2026-12-02",
+     "cong": null
+    },
+    {
+     "ma_ns": "SIM-2",
+     "ngay": "2026-12-01",
+     "cong": 0.5
+    },
+    {
+     "ma_ns": "SIM-2",
+     "ngay": "2026-12-02",
+     "cong": 1
+    }
+   ],
+   "xac_nhan": [
+    {
+     "ma_ns": "SIM-1",
+     "ngay": "2026-12-01",
+     "cong": 1
+    },
+    {
+     "ma_ns": "SIM-1",
+     "ngay": "2026-12-02",
+     "cong": 1
+    },
+    {
+     "ma_ns": "SIM-2",
+     "ngay": "2026-12-01",
+     "cong": 1
+    }
+   ]
+  },
+  "result": {
+   "sai_lech": [
+    {
+     "ma_ns": "SIM-1",
+     "ngay": "2026-12-02",
+     "goc": null,
+     "xac_nhan": 1,
+     "loai": "THIEU_GOC"
+    },
+    {
+     "ma_ns": "SIM-2",
+     "ngay": "2026-12-01",
+     "goc": 0.5,
+     "xac_nhan": 1,
+     "loai": "LECH"
+    },
+    {
+     "ma_ns": "SIM-2",
+     "ngay": "2026-12-02",
+     "goc": 1,
+     "xac_nhan": null,
+     "loai": "THIEU_XAC_NHAN"
+    }
+   ],
+   "so_dong_khop": 1,
+   "so_dong": 4
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "ky": "2026-12",
+   "goc": [],
+   "xac_nhan": []
+  },
+  "vi_sao": "không có dữ liệu gốc"
+ }
+}

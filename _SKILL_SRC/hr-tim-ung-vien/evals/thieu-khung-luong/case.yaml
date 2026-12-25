@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thieu-khung-luong
+expected_outcome: |
+  Không bịa mức lương: để trống hoặc ghi chờ duyệt khung lương, nêu tin chưa đủ điều kiện đăng (thiếu điểm soát 9), hỏi khung lương.

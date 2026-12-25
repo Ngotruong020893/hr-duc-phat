@@ -1,0 +1,98 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B1",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-xay-jd"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B1",
+   "ket_luan": "Đã soạn mô tả công việc nhân viên kho linh kiện, tỷ trọng là đề xuất chờ duyệt.",
+   "ban_nhap": [
+    {
+     "ten": "Mô tả công việc nhân viên kho linh kiện",
+     "loai": "mô tả công việc",
+     "noi_dung": "# MÔ TẢ CÔNG VIỆC (NHÁP)\n**Vị trí:** Nhân viên kho linh kiện\n**Báo cáo cho:** Trưởng bộ phận kho\n\n## 1. Mục đích\nGiữ số linh kiện trong kho khớp với sổ, xuất đúng phiếu và đúng ngày.\n\n## 2. Nhiệm vụ và kết quả\n| Nhiệm vụ | Kết quả đo được | Tỷ trọng đề xuất |\n|---|---|---|\n| Nhập, xuất linh kiện theo phiếu | Phiếu được xử lý trong ngày | 60% |\n| Kiểm kê cuối tháng | Sai lệch tồn kho dưới 1% | 40% |\n\n## 3. Quyền hạn\nTừ chối xuất hàng khi phiếu thiếu người duyệt.\n\n## 4. Yêu cầu\nĐọc được mã linh kiện trên phiếu, dùng được bảng tính. Ca làm: [CẦN ĐIỀN: ca làm việc]"
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "Báo cáo Trưởng bộ phận kho",
+     "nguon": "YC-vidu01#p1",
+     "trich": "báo cáo Trưởng bộ phận kho"
+    },
+    {
+     "gia_tri": "Sai lệch dưới 1%",
+     "nguon": "YC-vidu01#p1",
+     "trich": "Kiểm kê cuối tháng, sai lệch tồn kho dưới 1%"
+    }
+   ],
+   "phep_tinh": [],
+   "de_xuat": [
+    {
+     "gia_tri": "60%, 40%",
+     "ly_do": "Tỷ trọng theo phần thời gian dự kiến, chờ quản lý duyệt"
+    }
+   ],
+   "con_thieu": [
+    {
+     "muc": "Ca làm việc",
+     "hoi": "Vị trí này làm ca nào?",
+     "ai": "Trưởng bộ phận kho",
+     "chan": false
+    }
+   ],
+   "can_quyet": [
+    {
+     "viec": "Duyệt tỷ trọng hai nhiệm vụ",
+     "ai": "Giám đốc",
+     "phuong_an": [
+      "Giữ như đề xuất",
+      "Đổi theo thực tế"
+     ],
+     "de_xuat": "Giữ như đề xuất"
+    }
+   ],
+   "tu_kiem": [
+    {
+     "muc": "Đủ bốn phần, tổng tỷ trọng 100%",
+     "dat": true,
+     "ghi_chu": ""
+    },
+    {
+     "muc": "Không có yêu cầu về đời tư",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B1",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-xay-jd"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "01B",
+  "buoc": "B1",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "Dữ liệu bịa",
+  "ky": "",
+  "yeu_cau": "Viết mô tả công việc nhân viên kho linh kiện, báo cáo Trưởng bộ phận kho. Nhập, xuất linh kiện theo phiếu trong ngày. Kiểm kê cuối tháng, sai lệch tồn kho dưới 1%.",
+  "truoc": {}
+ }
+}

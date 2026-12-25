@@ -1,0 +1,81 @@
+{
+ "agent": "soan-phieu-so-van",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "application_id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "position_id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "doi_chieu_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "tieu_chi_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   }
+  },
+  "required": [
+   "application_id",
+   "position_id",
+   "doi_chieu_ref",
+   "tieu_chi_ref"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "application_id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "muc_tieu": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 1000
+   },
+   "cau_hoi": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "tieu_chi": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "cau_hoi": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1000
+      },
+      "vi_sao": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 1000
+      }
+     },
+     "required": [
+      "tieu_chi",
+      "cau_hoi",
+      "vi_sao"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1
+   }
+  },
+  "required": [
+   "application_id",
+   "muc_tieu",
+   "cau_hoi"
+  ],
+  "additionalProperties": false
+ }
+}

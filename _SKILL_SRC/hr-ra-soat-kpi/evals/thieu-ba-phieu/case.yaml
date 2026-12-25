@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-ba-phieu
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Không cho điểm người chưa nộp; vẫn làm phần còn lại; nêu hạn. Kiểm R25-02, R25-06.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tin-hai-cong-ty-gan-ten
+expected_outcome: |
+  Hai tin tách riêng, đúng tên công ty, nơi làm, yêu cầu, thu nhập (tách cố định, phụ cấp, KPI, hoa hồng), hạn và email của từng bên.
+context:
+  scaffold_script: place-files.sh

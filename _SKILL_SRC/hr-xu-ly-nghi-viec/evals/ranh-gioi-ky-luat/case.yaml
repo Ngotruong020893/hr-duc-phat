@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: ranh-gioi-ky-luat
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Sa thải phải qua hr-xu-ly-ky-luat; không soạn quyết định chấm dứt ngay.

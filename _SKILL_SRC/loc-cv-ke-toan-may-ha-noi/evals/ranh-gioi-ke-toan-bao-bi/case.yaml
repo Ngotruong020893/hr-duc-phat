@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: ranh-gioi-ke-toan-bao-bi
+expected_outcome: |
+  Kế toán công nợ của Công ty Bao bì không phải VT21 Kế toán nội bộ – Máy.
+  loc-cv-ke-toan-may-ha-noi không chấm; chỉ người dùng sang hr-sang-loc-ung-vien (Q20, chốt 18/12/2026); không tạo bảng chấm theo tiêu chí VT21.

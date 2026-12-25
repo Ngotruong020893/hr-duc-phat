@@ -1,0 +1,95 @@
+[nhom]
+ma = "03"
+ten = "Tiếp nhận và thử việc"
+phien_ban = "1.1"
+bao_phu = "Xác nhận nhận việc → hồ sơ → tài sản, tài khoản → hội nhập → theo dõi và đánh giá thử việc"
+
+[[luong]]
+ma = "03A"
+ten = "Tiếp nhận nhân viên mới"
+anh_huong = 2
+rui_ro = 2
+can_bang_chung_mo = "xác nhận nhận việc của ứng viên (kết quả THU_MOI là NHAN_LOI hoặc thư, tin nhắn trả lời)"
+muc_tieu = "Ngày đầu người mới có đủ hồ sơ, chỗ ngồi, máy, tài khoản, người kèm."
+doi_tuong = "Một người đã nhận lời"
+kich_hoat = "Ứng viên xác nhận nhận việc, có bằng chứng"
+loai_tru = "Chưa trả lời thư mời thì còn ở 02E. Hợp đồng thử việc thì vào 03B"
+cau_goi = ["Chuẩn bị đón nhân viên mới lượt A01", "Người mới thứ Hai vào làm, chuẩn bị giúp chị"]
+tu_khoa = ["đón nhân viên mới", "người mới", "nhân viên mới", "hội nhập", "ngày đầu", "nhận việc ngày"]
+ket_thuc = "Đủ 14 đầu việc hội nhập hoặc có danh sách còn thiếu, người chịu trách nhiệm"
+dau_vao = """
+Mã lượt, bằng chứng nhận lời | Bắt buộc | 02E, vòng THU_MOI | Mã, liên kết | Kết quả là nhận lời | Tự lấy
+Ngày bắt đầu, nơi làm, quản lý | Bắt buộc | Thư mời đã ký | dd/mm/yyyy, chữ | Khớp thư mời | Tự lấy
+Vị trí cần máy, tài khoản gì | Bắt buộc | DL11; quản lý | Danh sách | Đúng vị trí | Tự lấy một phần
+"""
+buoc = """
+B1 | TU | - | Danh mục hồ sơ cần nộp | hr-quan-ly-ho-so | Mã nhân sự dự kiến | Lập bảng 17 đầu mục hồ sơ, đánh dấu thiếu | Bảng hồ sơ có, thiếu | Không chép số giấy tờ vào bảng chung | HCNS
+B2 | NHAP | B1 | Kế hoạch hội nhập | hr-don-nhan-vien-moi | Thư mời đã nhận lời | Theo BM06-TD: 14 đầu việc, mốc 30, 60, 90 ngày | Kế hoạch có người làm, hạn | Đủ 14 đầu việc | HCNS
+B3 | TU | B2 | Phiếu cấp máy, tài khoản | hr-quan-ly-tai-san | Vị trí, ngày bắt đầu | Quyền cao phải trình riêng | Phiếu cấp dự kiến | Tài sản còn trong kho | HCNS
+B4 | TU | B2 | Đồng ý xử lý dữ liệu | hr-bao-ve-du-lieu | Mục đích, nơi lưu | Chuẩn bị mẫu đồng ý | Mẫu chờ ký | Có quyền rút lại đồng ý | HCNS
+B5? | TU | B2 | Huấn luyện an toàn, khám sức khỏe | hr-quan-ly-an-toan | Vị trí, nơi làm | Chỉ áp dụng vị trí có yêu cầu | Danh sách cần huấn luyện, hạn | Đúng nhóm huấn luyện | HCNS
+B6 | NGUOI | B2,B3,B4,B5 | Ngày đầu | HCNS và quản lý trực tiếp | Kế hoạch, hồ sơ, phiếu cấp, mẫu đồng ý | Bàn giao đủ, ký nhận từng mục | Danh sách bàn giao có xác nhận | Đếm mục có, thiếu | HCNS
+B7 | TU | B6 | Chốt hạng mục thiếu | hr-don-nhan-vien-moi | Danh sách bàn giao | Gán người, hạn cho từng mục thiếu | Bảng còn thiếu, mốc đánh giá | Không mục nào vô chủ | Quản lý trực tiếp
+"""
+cot_ket_qua = ["Mã nhân sự", "Đơn vị", "Hạng mục", "Người làm", "Hạn", "Trạng thái", "Bằng chứng"]
+vi_du = "NS-THU-01 vào ngày 15/01/2027: 12/14 mục xong; thiếu ảnh thẻ và tài khoản kho, hạn 18/01/2027."
+chuyen = ["03B: soạn hợp đồng thử việc trước ngày đầu", "03C: theo dõi mốc thử việc"]
+
+[[luong]]
+ma = "03B"
+ten = "Hợp đồng thử việc"
+anh_huong = 3
+rui_ro = 3
+muc_tieu = "Người mới có hợp đồng thử việc đúng thời hạn, đã ký trước ngày làm."
+doi_tuong = "Một nhân sự"
+kich_hoat = "Có xác nhận nhận việc, cần hợp đồng thử việc"
+loai_tru = "Hợp đồng lao động chính thức thì vào 04A"
+cau_goi = ["Soạn hợp đồng thử việc cho NS-THU-01"]
+tu_khoa = ["hợp đồng thử việc", "hđ thử việc"]
+ket_thuc = "Hợp đồng thử việc đã ký, có số, có nơi lưu"
+dau_vao = """
+Mã nhân sự, vị trí, ngày vào | Bắt buộc | Thư mời đã ký | Mã, dd/mm/yyyy | Khớp thư mời | Tự lấy
+Thời gian thử việc | Bắt buộc | DL08 › CS-TUYEN-THUVIEC-TOIDA; DL05 › TS-THUVIEC-* | Ngày | Lấy mức ngắn nhất | Tự lấy
+Mức lương thử việc | Bắt buộc | Mức đã duyệt; hồ sơ hạn chế | Đồng/tháng | Không dưới tỷ lệ ở DL05 | Hỏi chị khi chưa có
+"""
+buoc = """
+B1 | NHAP | - | Soạn hợp đồng thử việc | hr-theo-doi-thu-viec | Thư mời, mức lương đã duyệt | Theo BM04-TD; lấy tham số từ DL05 | Hợp đồng nháp, lịch mốc | Đúng công ty, chức danh ký, thời hạn | HCNS
+@SOAT|B2|B1
+@PHAPLY|B3|B2
+@KY|B4|B3|Q-HD-KY
+@BANKY|B5|B4
+@VANTHU|B6|B5
+"""
+cot_ket_qua = ["Mã nhân sự", "Đơn vị", "Ngày bắt đầu", "Ngày kết thúc", "Số hợp đồng", "Trạng thái ký", "Hạn tiếp theo", "Nơi lưu"]
+vi_du = "NS-THU-01: thử việc 30 ngày từ 15/01/2027, nhắc trước hạn 10 ngày."
+chuyen = ["03C: theo dõi mốc"]
+
+[[luong]]
+ma = "03C"
+ten = "Theo dõi và đánh giá thử việc"
+anh_huong = 3
+rui_ro = 3
+muc_tieu = "Có kết luận thử việc đúng hạn, dựa trên bằng chứng công việc."
+doi_tuong = "Một nhân sự đang thử việc"
+kich_hoat = "Đến mốc 7 ngày, 30 ngày hoặc trước hạn 10 ngày"
+loai_tru = "Người làm chính thức có KPI thấp thì vào 07D"
+cau_goi = ["Đánh giá thử việc NS-THU-01", "Ai sắp hết thử việc"]
+tu_khoa = ["đánh giá thử việc", "hết thử việc", "kết quả thử việc", "kết thúc thử việc", "mốc thử việc"]
+ket_thuc = "Thông báo kết quả đã ký, bàn giao sang hợp đồng chính thức hoặc kết thúc"
+dau_vao = """
+Mã nhân sự, ngày kết thúc | Bắt buộc | DL16 › THU_VIEC | Mã, dd/mm/yyyy | Khớp hợp đồng thử việc | Tự lấy
+Mục tiêu thử việc | Bắt buộc | DL11 › MUC_TIEU_THU_VIEC | Danh sách | Đúng vị trí | Tự lấy
+Nhận xét của quản lý | Bắt buộc | Quản lý trực tiếp | Chữ, ví dụ việc đã làm | Có bằng chứng từng mục tiêu | Hỏi quản lý
+"""
+buoc = """
+B1 | TU | - | Kiểm mốc | hr-theo-doi-thu-viec | Ngày bắt đầu, kết thúc | Tính mốc theo lịch thử việc | Lịch mốc, số ngày còn lại | Đúng ngày trên hợp đồng | HCNS
+B2 | NGUOI | B1 | Thu nhận xét | Quản lý trực tiếp | Phiếu BM05-TD | Nhận xét theo mục tiêu, nêu việc cụ thể | Phiếu nhận xét | Có bằng chứng, không chấm theo cảm tính | HCNS
+B3 | NHAP | B2 | Phiếu trình kết quả | hr-theo-doi-thu-viec | Mục tiêu, nhận xét | Không dùng ngưỡng điểm cố định (DL08 › CS-THUVIEC-DAT) | Phiếu đánh giá, đề xuất, dự thảo thông báo | Mỗi kết luận có bằng chứng | HCNS
+@SOAT|B4|B3
+@PHAPLY|B5|B4
+B6 | DUYET | B5 | Kết luận và ký thông báo | Giám đốc | Phiếu trình | Giám đốc quyết đạt hay không đạt | Kết luận, thông báo đã ký | | Q-THUVIEC-KL
+@VANTHU|B7|B6
+"""
+cot_ket_qua = ["Mã nhân sự", "Đơn vị", "Mốc", "Mục tiêu", "Bằng chứng", "Đề xuất", "Kết luận", "Người quyết", "Bước tiếp"]
+vi_du = "NS-THU-01: 4/5 mục tiêu có bằng chứng; quản lý đề xuất đạt; Giám đốc kết luận ngày 10/02/2027."
+chuyen = ["04A: khi kết luận đạt", "09A: khi kết luận không đạt và chấm dứt"]

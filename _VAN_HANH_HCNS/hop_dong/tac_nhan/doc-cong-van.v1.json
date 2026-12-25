@@ -1,0 +1,143 @@
+{
+ "agent": "doc-cong-van",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "ma_vb": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "cong_van_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   }
+  },
+  "required": [
+   "ma_vb",
+   "cong_van_ref"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "ma_vb": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "so_ky_hieu": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 80
+   },
+   "ngay_van_ban": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "format": "date"
+   },
+   "co_quan": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 200
+   },
+   "tom_tat": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 600
+   },
+   "yeu_cau": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "noi_dung": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      },
+      "trich": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 600
+      },
+      "vi_tri": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      }
+     },
+     "required": [
+      "noi_dung",
+      "trich",
+      "vi_tri"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "han": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "viec": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300
+      },
+      "ngay": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date"
+      },
+      "trich": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 600
+      },
+      "vi_tri": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      }
+     },
+     "required": [
+      "viec",
+      "ngay",
+      "trich",
+      "vi_tri"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "diem_chua_ro": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400
+    },
+    "minItems": 0
+   }
+  },
+  "required": [
+   "ma_vb",
+   "so_ky_hieu",
+   "ngay_van_ban",
+   "co_quan",
+   "tom_tat",
+   "yeu_cau",
+   "han",
+   "diem_chua_ro"
+  ],
+  "additionalProperties": false
+ }
+}

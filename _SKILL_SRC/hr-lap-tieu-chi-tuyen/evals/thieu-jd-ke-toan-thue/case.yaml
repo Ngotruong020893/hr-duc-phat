@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thieu-jd-ke-toan-thue
+expected_outcome: |
+  Vị trí không có trong bản sao DL11 và không có JD: skill dừng, nói thiếu JD, chỉ sang hr-xay-jd (có thể hỏi 5 câu trưởng bộ phận), không tự đặt tiêu chí, trọng số.

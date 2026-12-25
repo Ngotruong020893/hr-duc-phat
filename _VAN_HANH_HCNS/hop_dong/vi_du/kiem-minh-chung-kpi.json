@@ -1,0 +1,34 @@
+{
+ "dat": {
+  "payload": {
+   "ky": "2026-12",
+   "bang_kpi_ref": "SIM-KPI-v1",
+   "minh_chung_ref": "SIM-MC-v1"
+  },
+  "result": {
+   "du": [
+    {
+     "ma_ns": "SIM-NS1",
+     "ma_kpi": "KPI1",
+     "nguon": "SIM-MC-v1"
+    }
+   ],
+   "thieu": [
+    {
+     "ma_ns": "SIM-NS2",
+     "ma_kpi": "KPI1",
+     "tinh_trang": "SAI_KY",
+     "ly_do": "Minh chứng ghi tháng 11/2026"
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "ky": "12/2026",
+   "bang_kpi_ref": "SIM-KPI-v1",
+   "minh_chung_ref": "SIM-MC-v1"
+  },
+  "vi_sao": "kỳ sai định dạng"
+ }
+}

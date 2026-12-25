@@ -1,0 +1,64 @@
+{
+ "dat": {
+  "payload": {
+   "bo_loc_so_tong": "MAY-HN|2026-12",
+   "bo_loc_danh_sach": "MAY-HN|2026-12",
+   "chi_tieu": [
+    {
+     "ma": "CT1",
+     "so_tong": 3,
+     "ma_nguon": [
+      "V1",
+      "V2",
+      "V2"
+     ]
+    },
+    {
+     "ma": "CT2",
+     "so_tong": 2,
+     "ma_nguon": [
+      "V3",
+      "V4"
+     ]
+    },
+    {
+     "ma": "CT3",
+     "so_tong": null,
+     "ma_nguon": [
+      "V5"
+     ]
+    }
+   ]
+  },
+  "result": {
+   "chenh": [
+    {
+     "ma": "CT1",
+     "so_tong": 3,
+     "dem_lai": 2,
+     "chenh": 1,
+     "ma_trung": [
+      "V2"
+     ],
+     "ghi_chu": ""
+    },
+    {
+     "ma": "CT3",
+     "so_tong": null,
+     "dem_lai": 1,
+     "chenh": null,
+     "ma_trung": [],
+     "ghi_chu": "Báo cáo chưa có số"
+    }
+   ],
+   "so_khop": 1
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "bo_loc_so_tong": "MAY-HN|2026-12",
+   "chi_tieu": []
+  },
+  "vi_sao": "thiếu bộ lọc của danh sách"
+ }
+}

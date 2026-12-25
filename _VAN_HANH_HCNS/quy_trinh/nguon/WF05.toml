@@ -1,0 +1,89 @@
+[nhom]
+ma = "05"
+ten = "Chấm công, nghỉ phép, tăng ca"
+phien_ban = "1.0"
+bao_phu = "Lịch và dữ liệu công → đối chiếu yêu cầu đã duyệt → xử lý sai lệch → trình chốt"
+
+[[luong]]
+ma = "05A"
+ten = "Chốt công tháng"
+anh_huong = 3
+rui_ro = 2
+muc_tieu = "Một bảng công đã khóa cho từng đơn vị, đủ căn cứ để tính lương."
+doi_tuong = "Một đơn vị, một kỳ công"
+kich_hoat = "Đến kỳ chốt công"
+loai_tru = "Một đơn phép hay phiếu tăng ca lẻ thì vào 05B"
+cau_goi = ["Chốt công tháng 12 Máy Hà Nội", "Rà bảng công tháng này"]
+tu_khoa = ["chốt công", "bảng công", "chấm công", "lệch công", "công tháng"]
+ket_thuc = "Bảng công khóa phiên bản, bàn giao sang 06A"
+cho = "Nguồn chấm công mới chưa chốt sau khi bỏ 1Office (DL08 › CS-CHAMCONG)"
+dau_vao = """
+Dữ liệu chấm công kỳ | Bắt buộc | DL17 hoặc tệp máy chấm công | Giờ vào, ra; tháng | Đủ ngày, đủ người, đúng đơn vị | Hỏi chị tệp
+Đơn phép, phiếu tăng ca đã duyệt | Bắt buộc | Hồ sơ công | Phiếu; giờ, ngày | Có người duyệt | Tự lấy khi có tệp
+Chế độ giờ làm | Bắt buộc | DL08 › CS-GIOLAM | Giờ | Dòng đã duyệt | Tự lấy
+"""
+buoc = """
+B1 | TU | - | Kiểm đủ dữ liệu | hr-chot-cong-phep | Tệp công, danh sách nhân sự kỳ | Đếm người, ngày; tìm người thiếu | Danh sách thiếu | Số người khớp quân số kỳ | HCNS
+B2 | TU | B1 | Đối chiếu phép, tăng ca | hr-chot-cong-phep | Phiếu đã duyệt | Phiếu chưa duyệt không được tính | Danh sách sai lệch | Mỗi giờ tăng ca có phiếu | HCNS
+B3 | NGUOI | B2 | Xác nhận sai lệch | Quản lý trực tiếp | Danh sách sai lệch | Từng dòng: đúng, sai, bổ sung phiếu | Xác nhận từng dòng | Không còn dòng bỏ trống | HCNS
+B4 | NHAP | B3 | Bảng công kỳ | hr-chot-cong-phep | Dữ liệu đã xác nhận | 11 ký hiệu; tách đơn vị | Bảng công, danh sách ngoại lệ | Tổng công từng người khớp chi tiết | HCNS
+B5 | DUYET | B4 | Chốt công | HCNS | Bảng công | Khóa đúng phiên bản được bàn giao sang lương | Bảng công đã khóa | | Q-CONG-CHOT | Ngày 07 hằng tháng (DL07 › LICH-CHOT-CONG, chờ duyệt)
+"""
+cot_ket_qua = ["Mã nhân sự", "Đơn vị", "Kỳ", "Công chuẩn", "Công thực", "Phép", "Tăng ca (giờ)", "Ngoại lệ", "Phiên bản"]
+vi_du = "Máy Hà Nội kỳ 12/2026 (số giả): 10 người, 2 ngoại lệ thiếu phiếu tăng ca, khóa bản 2."
+chuyen = ["06A: khi bảng công đã khóa"]
+
+[[luong]]
+ma = "05B"
+ten = "Đơn phép, phiếu tăng ca"
+anh_huong = 2
+rui_ro = 1
+muc_tieu = "Đơn được trả lời đúng quy định và vào đúng bảng công."
+doi_tuong = "Một đơn của một nhân sự"
+kich_hoat = "Có đơn xin nghỉ, phiếu làm thêm giờ"
+loai_tru = "Đơn xin thôi việc thì vào 09A"
+cau_goi = ["NS-THU-03 xin nghỉ phép hai ngày", "Duyệt tăng ca kho tối thứ Sáu"]
+tu_khoa = ["xin nghỉ phép", "đơn phép", "tăng ca", "làm thêm giờ", "phép còn lại", "nghỉ ốm", "nghỉ không lương"]
+ket_thuc = "Đơn được duyệt hoặc từ chối, người gửi biết kết quả"
+dau_vao = """
+Mã nhân sự, ngày hoặc giờ | Bắt buộc | Đơn, phiếu | Mã, dd/mm/yyyy, giờ | Ngày hợp lệ | Hỏi người gửi
+Số phép đã nghỉ, giờ đã làm thêm | Bắt buộc | DL18 › PHEP_NAM; bảng công kỳ | Ngày, giờ | Đúng năm, đúng tháng | Tự lấy; sổ trống thì hỏi, không tự tính
+"""
+buoc = """
+B1 | NHAP | - | Kiểm điều kiện | hr-chot-cong-phep | Đơn, số phép, giờ làm thêm | Phép theo DL08 › CS-PHEP và DL05 › TS-PHEP-*; nêu còn lại, vượt trần nếu có. Tiền phép cuối năm: chưa chốt cách tính thì để trống | Phiếu trình một dòng | Đúng loại nghỉ, đúng trần ở DL05 | Quản lý trực tiếp
+B2 | DUYET | B1 | Duyệt đơn | Quản lý trực tiếp | Phiếu trình | Quyết từng đơn | Duyệt hoặc từ chối | | Q-CONG-DON
+BT? | DUYET | B2 | Duyệt làm thêm giờ | Người có quyền | Phiếu trình, trần giờ | Chỉ với phiếu tăng ca. Đơn nghỉ phép thì bỏ qua, ghi lý do “đơn nghỉ phép” | Duyệt hoặc từ chối | | Q-LAMTHEM
+B3 | NGUOI | BT | Báo người gửi | HCNS | Quyết định | Chị gửi tin; AI soạn sẵn | Tin đã gửi | Có giờ gửi | Người gửi đơn
+"""
+cot_ket_qua = ["Mã nhân sự", "Loại đơn", "Từ ngày", "Đến ngày", "Còn lại", "Người duyệt", "Kết quả"]
+vi_du = "NS-THU-03: nghỉ phép 2 ngày, còn 5 ngày sau khi trừ; quản lý đồng ý."
+
+[[luong]]
+ma = "05C"
+ten = "Lịch nghỉ lễ, Tết"
+anh_huong = 2
+rui_ro = 1
+muc_tieu = "Lịch nghỉ được duyệt và mọi người biết trước."
+doi_tuong = "Một dịp lễ, một công ty"
+kich_hoat = "Sắp tới lễ, Tết hoặc cần lịch cả năm"
+loai_tru = "Tổ chức tiệc, tất niên thì vào 10E"
+cau_goi = ["Lập phương án nghỉ Tết 2027", "Thông báo lịch nghỉ lễ"]
+tu_khoa = ["nghỉ tết", "nghỉ lễ", "lịch nghỉ", "hoán đổi ngày làm"]
+ket_thuc = "Thông báo đã ký và phát"
+dau_vao = """
+Dịp lễ, năm | Bắt buộc | Chị cho biết | Chữ, năm | Ngày lễ theo DL05 | Tự lấy
+Nhu cầu trực kho, giao hàng | Tùy chọn | Quản lý | Danh sách | Đúng ngày | Hỏi quản lý
+"""
+buoc = """
+B1 | NHAP | - | Phương án nghỉ | hr-chot-cong-phep | Ngày lễ, lịch làm việc | Nêu 2–3 phương án, ngày công ảnh hưởng | Phương án kèm số ngày | Ngày lễ khớp DL05 | HCNS
+B2 | DUYET | B1 | Chọn phương án | Người có quyền | Phương án | Chọn một phương án | Quyết định | | Q-NGHI-LE
+B3 | NHAP | B2 | Soạn thông báo | hr-soan-van-ban | Phương án được chọn | Theo mẫu công ty | Thông báo nháp | Đúng ngày, đúng công ty | HCNS
+@SOAT|B4|B3
+@PHAPLY|B5|B4
+@KY|B6|B5|Q-QD-KY
+@VANTHU|B7|B6
+B8 | NGUOI | B7 | Phát thông báo | HCNS | Thông báo đã ký | Chị phát trên kênh nội bộ | Đã phát | Có giờ phát, kênh phát | Toàn đơn vị
+"""
+cot_ket_qua = ["Dịp", "Đơn vị", "Từ ngày", "Đến ngày", "Số ngày", "Hoán đổi", "Người trực", "Số thông báo"]
+vi_du = "Dịp lễ giả lập: nghỉ 3 ngày, 2 người trực kho, thông báo phát trước 10 ngày."
+chuyen = ["08E: khi cần tin ngắn cho nhân viên"]

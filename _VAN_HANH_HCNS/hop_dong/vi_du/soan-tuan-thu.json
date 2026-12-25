@@ -1,0 +1,91 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B1",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-quan-ly-an-toan"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B1",
+   "ket_luan": "Hai người chưa có thẻ an toàn, dự trù 700.000 đồng.",
+   "ban_nhap": [
+    {
+     "ten": "Bảng thiếu và kế hoạch huấn luyện",
+     "loai": "bảng, kế hoạch",
+     "noi_dung": "# HUẤN LUYỆN AN TOÀN CÒN THIẾU (NHÁP)\n| Mã nhân sự | Thiếu | Nguồn |\n|---|---|---|\n| TEST01 | Thẻ an toàn | Lời giao việc |\n| TEST02 | Thẻ an toàn | Lời giao việc |\n\nDự trù: 700.000 đồng cho 2 người. Ngày học: [CẦN ĐIỀN: ngày đơn vị huấn luyện nhận lớp]"
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "Người thiếu thẻ",
+     "nguon": "YC-vidu01#p1",
+     "trich": "TEST01, TEST02 chưa có thẻ"
+    },
+    {
+     "gia_tri": "Đơn giá",
+     "nguon": "YC-vidu01#p1",
+     "trich": "Đơn giá huấn luyện 350.000 đồng một người"
+    }
+   ],
+   "phep_tinh": [
+    {
+     "ten": "Dự trù",
+     "bieu_thuc": "350000*2",
+     "ket_qua": "700.000"
+    }
+   ],
+   "de_xuat": [],
+   "con_thieu": [
+    {
+     "muc": "Ngày học",
+     "hoi": "Đơn vị huấn luyện nhận lớp ngày nào?",
+     "ai": "HCNS",
+     "chan": false
+    }
+   ],
+   "can_quyet": [
+    {
+     "viec": "Duyệt chi huấn luyện",
+     "ai": "Giám đốc",
+     "phuong_an": [],
+     "de_xuat": ""
+    }
+   ],
+   "tu_kiem": [
+    {
+     "muc": "Mỗi dòng có nguồn",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B1",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-quan-ly-an-toan"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "12B",
+  "buoc": "B1",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "Dữ liệu bịa",
+  "ky": "",
+  "yeu_cau": "Lập bảng người chưa huấn luyện an toàn: TEST01, TEST02 chưa có thẻ. Đơn giá huấn luyện 350.000 đồng một người theo báo giá.",
+  "truoc": {}
+ }
+}

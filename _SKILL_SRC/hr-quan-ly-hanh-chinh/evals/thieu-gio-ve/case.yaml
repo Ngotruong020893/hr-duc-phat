@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-gio-ve
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Chưa tính, hỏi giờ về; không lấy giờ mặc định. Kiểm R49-02.

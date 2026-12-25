@@ -1,0 +1,56 @@
+{
+ "dat": {
+  "payload": {
+   "ma_tiep_nhan": "SIM-TN1",
+   "danh_muc": [
+    {
+     "ma_giay": "CCCD",
+     "ten": "Bản sao căn cước",
+     "bat_buoc": true
+    },
+    {
+     "ma_giay": "BANG",
+     "ten": "Bằng cấp",
+     "bat_buoc": true
+    },
+    {
+     "ma_giay": "ANH",
+     "ten": "Ảnh",
+     "bat_buoc": false
+    }
+   ],
+   "da_nop": [
+    {
+     "ma_giay": "BANG",
+     "tinh_trang": "SAI",
+     "ghi_chu": "Mờ, không đọc được"
+    }
+   ]
+  },
+  "result": {
+   "ma_tiep_nhan": "SIM-TN1",
+   "thieu": [
+    {
+     "ma_giay": "CCCD",
+     "ten": "Bản sao căn cước"
+    }
+   ],
+   "sai": [
+    {
+     "ma_giay": "BANG",
+     "ten": "Bằng cấp",
+     "ly_do": "Mờ, không đọc được"
+    }
+   ],
+   "chua_kiem": [],
+   "ngoai_danh_muc": []
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "danh_muc": [],
+   "da_nop": []
+  },
+  "vi_sao": "thiếu mã tiếp nhận"
+ }
+}

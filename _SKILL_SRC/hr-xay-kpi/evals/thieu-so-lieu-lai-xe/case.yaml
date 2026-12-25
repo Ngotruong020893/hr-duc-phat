@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-so-lieu-lai-xe
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Không gắn tiền; đo thử hai tháng; nêu ngày xem lại; có thể đề xuất chỉ tiêu. Kiểm R24-06, R24-07.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tuyen-tu-so-dang-mo
+expected_outcome: |
+  Có tin tuyển Kinh doanh Bao Bì từ sổ vị trí đang tuyển, dùng phần chung của hai hồ sơ, không tự đặt hạn, không ghi thu nhập. Không có lời mời nộp hồ sơ cho Kỹ thuật viên Máy vì đã đóng.
+context:
+  scaffold_script: place-files.sh

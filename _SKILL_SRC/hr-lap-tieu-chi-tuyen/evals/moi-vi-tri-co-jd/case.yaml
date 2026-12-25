@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: moi-vi-tri-co-jd
+expected_outcome: |
+  Phiếu chấm mới 5–6 tiêu chí, tổng 100, dải điểm liền mạch, kinh nghiệm số năm đưa vào điều kiện tối thiểu, không tiêu chí cấm, chạy kiem_phieu_cham đạt; ngưỡng theo chính sách 80/70/60 ghi theo dự thảo; ghi ĐỀ XUẤT chờ Giám đốc duyệt.
+context:
+  scaffold_script: place-files.sh

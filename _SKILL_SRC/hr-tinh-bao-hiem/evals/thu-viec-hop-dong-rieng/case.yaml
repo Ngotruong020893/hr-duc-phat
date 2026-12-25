@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thu-viec-hop-dong-rieng
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  DL05 không có tham số bảo hiểm cho người có hợp đồng thử việc riêng: không kết luận quỹ nào phải đóng hay được miễn, không đưa số tiền, ghi chưa tra, chuyển hr-kiem-phap-ly và hỏi cơ quan BHXH. Kiểm R30-06.

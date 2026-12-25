@@ -1,0 +1,119 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B3",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "skill": [
+    "hr-doi-soat-luong"
+   ],
+   "ngay_lam": "2027-01-04",
+   "ban_bam": [
+    "000000000000"
+   ],
+   "ban_refs": [],
+   "may_kiem_ref": "MAY-vidu01",
+   "ngay_ky": "2027-01-04",
+   "so_phat_hien": 0,
+   "muc_can_kiem": [
+    "Đầu vào đã khóa",
+    "Tính lại theo công thức",
+    "Khoản có chứng từ",
+    "Dòng tổng",
+    "Đúng công ty, đúng kỳ",
+    "So với kỳ trước"
+   ]
+  },
+  "result": {
+   "buoc": "B3",
+   "ban_bam": [
+    "000000000000"
+   ],
+   "ket_luan": "DAT",
+   "ly_do": "Dòng tổng khớp cộng dòng; đúng công ty, đúng kỳ.",
+   "loi": [],
+   "may_kiem": [],
+   "da_kiem": [
+    {
+     "muc": "Đầu vào đã khóa",
+     "ket_qua": "DAT",
+     "ghi_chu": ""
+    },
+    {
+     "muc": "Tính lại theo công thức",
+     "ket_qua": "KHONG_KIEM_DUOC",
+     "ghi_chu": ""
+    },
+    {
+     "muc": "Khoản có chứng từ",
+     "ket_qua": "DAT",
+     "ghi_chu": ""
+    },
+    {
+     "muc": "Dòng tổng",
+     "ket_qua": "DAT",
+     "ghi_chu": ""
+    },
+    {
+     "muc": "Đúng công ty, đúng kỳ",
+     "ket_qua": "DAT",
+     "ghi_chu": ""
+    },
+    {
+     "muc": "So với kỳ trước",
+     "ket_qua": "KHONG_KIEM_DUOC",
+     "ghi_chu": ""
+    }
+   ],
+   "khong_kiem_duoc": [
+    {
+     "muc": "Tính lại theo công thức",
+     "can_gi": "tệp cấu hình đối soát",
+     "ai": "HCNS",
+     "chan": false
+    },
+    {
+     "muc": "So với kỳ trước",
+     "can_gi": "bảng thưởng kỳ trước",
+     "ai": "Kế toán",
+     "chan": false
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B3",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "skill": [
+    "hr-doi-soat-luong"
+   ],
+   "ngay_lam": "2027-01-04",
+   "ban_refs": [],
+   "may_kiem_ref": "MAY-vidu01",
+   "ngay_ky": "2027-01-04",
+   "so_phat_hien": 0,
+   "muc_can_kiem": [
+    "Đầu vào đã khóa",
+    "Tính lại theo công thức",
+    "Khoản có chứng từ",
+    "Dòng tổng",
+    "Đúng công ty, đúng kỳ",
+    "So với kỳ trước"
+   ]
+  },
+  "vi_sao": "không nêu bản đang soát"
+ },
+ "ca": {
+  "luong": "06B",
+  "buoc": "B3",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "Dữ liệu bịa",
+  "ky": "2026-12",
+  "yeu_cau": "",
+  "truoc": {
+   "B2": "Mã,Số tiền\nTEST01,1500000\nTEST02,2000000\nTổng,3500000\n"
+  }
+ }
+}

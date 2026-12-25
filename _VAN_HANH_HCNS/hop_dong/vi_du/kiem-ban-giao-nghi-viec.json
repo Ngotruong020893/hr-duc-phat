@@ -1,0 +1,80 @@
+{
+ "dat": {
+  "payload": {
+   "ma_ns": "SIM-NV1",
+   "ho_so_da_duyet": true,
+   "hang_muc": [
+    {
+     "ma": "TS1",
+     "ten": "Máy tính",
+     "nguoi_phu_trach": "HCNS"
+    },
+    {
+     "ma": "TS2",
+     "ten": "Thẻ ra vào",
+     "nguoi_phu_trach": "HCNS"
+    },
+    {
+     "ma": "CV1",
+     "ten": "Bàn giao khách hàng",
+     "nguoi_phu_trach": "Quản lý trực tiếp"
+    }
+   ],
+   "bien_nhan": [
+    {
+     "ma": "TS1",
+     "bang_chung": "BB-01"
+    },
+    {
+     "ma": "TS2",
+     "bang_chung": ""
+    },
+    {
+     "ma": "LA",
+     "bang_chung": "BB-09"
+    }
+   ]
+  },
+  "result": {
+   "ma_ns": "SIM-NV1",
+   "chua_xac_nhan": [
+    {
+     "nguoi_phu_trach": "HCNS",
+     "hang_muc": [
+      {
+       "ma": "TS2",
+       "ten": "Thẻ ra vào",
+       "ly_do": "Biên nhận không ghi bằng chứng"
+      }
+     ]
+    },
+    {
+     "nguoi_phu_trach": "Quản lý trực tiếp",
+     "hang_muc": [
+      {
+       "ma": "CV1",
+       "ten": "Bàn giao khách hàng",
+       "ly_do": "Chưa có biên nhận"
+      }
+     ]
+    }
+   ],
+   "da_co_bien_nhan": [
+    "TS1"
+   ],
+   "bien_nhan_ngoai_danh_muc": [
+    "LA"
+   ],
+   "pham_vi": "Chỉ kết luận trên hồ sơ đã nhận, không xác nhận thực tế đã thu hồi hay khóa tài khoản"
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "ma_ns": "SIM-NV1",
+   "ho_so_da_duyet": true,
+   "hang_muc": [],
+   "bien_nhan": []
+  },
+  "vi_sao": "chưa có danh mục bàn giao"
+ }
+}

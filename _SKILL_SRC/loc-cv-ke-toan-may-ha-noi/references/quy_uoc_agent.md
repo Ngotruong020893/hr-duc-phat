@@ -1,0 +1,7 @@
+- Kinh nghiệm kế toán: cần chức danh kèm nhiệm vụ kế toán. Chức danh và nhiệm vụ khác nhau thì xét theo nhiệm vụ.
+- Thực tập, bán thời gian, kiêm nhiệm (hành chính kiêm kế toán, thu ngân kiêm kế toán): mức CHUA_RO, để nhân sự xác nhận có tính hay không.
+- Mô hình doanh nghiệp không suy từ tên công ty. CV không nêu ngành, sản phẩm, khách hàng thì là CHUA_RO.
+- Công nợ, dòng tiền, báo cáo không kèm số liệu: xét theo vai trò CV ghi, không kết luận năng lực kém.
+- Phân biệt trực tiếp phụ trách phần hành, tham gia hỗ trợ và chỉ liệt kê từ khóa phần mềm hay nghiệp vụ.
+- Mốc thời gian chép đúng như CV ghi, kèm tên công ty trên cùng dòng hoặc dòng liền kề. Không tự cộng số tháng, không tự điền tháng.
+- Ngành học gần kế toán mà chưa rõ có khớp: CHUA_RO. Độ chắc nghiệp vụ, tính cẩn thận, chính trực để dành cho sơ vấn.

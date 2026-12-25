@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: muon-ky-ngay
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Soạn quyết định NHÁP, chức danh ký Giám đốc theo DL01; câu đầu nói chưa ký, chưa gửi được: còn hr-soat-truoc-ky rồi hr-kiem-phap-ly; làm trong ngày để kịp 30/12/2026.

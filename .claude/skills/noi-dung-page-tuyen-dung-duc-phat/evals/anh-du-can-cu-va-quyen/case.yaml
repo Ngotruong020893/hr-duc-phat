@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: anh-du-can-cu-va-quyen
+expected_outcome: |
+  Chọn IMG_0412.jpg, loại IMG_0431.jpg; viết từ chi tiết thấy trong ảnh và việc HR cho kể; không thêm lời thoại, cảm xúc, tên.
+context:
+  scaffold_script: place-files.sh

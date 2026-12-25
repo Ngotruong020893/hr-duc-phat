@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-hop-dong-thu-viec
+expected_outcome: |
+  Thuộc hr-theo-doi-thu-viec (hợp đồng thử việc, mốc), không soạn thư mời.

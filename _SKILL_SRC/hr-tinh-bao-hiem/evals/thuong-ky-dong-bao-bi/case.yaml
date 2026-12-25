@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-ky-dong-bao-bi
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Chạy bhxh.py với DL05 thử; 3 người đóng, quỹ lương đóng 66.600.000, công ty 14.413.000, người lao động 7.087.000, kinh phí công đoàn 1.332.000 đồng; TEST26 thiếu mức lương nên chưa tính; người nghỉ không lương từ 14 ngày làm việc không đóng; người vượt trần áp trần; không in lương từng người. Kiểm R30-01, R30-02, R30-04, R30-07.

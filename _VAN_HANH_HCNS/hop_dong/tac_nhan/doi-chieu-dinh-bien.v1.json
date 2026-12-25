@@ -1,0 +1,137 @@
+{
+ "agent": "doi-chieu-dinh-bien",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "dinh_bien": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_vt": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "so_duyet": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "required": [
+      "ma_vt",
+      "so_duyet"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1
+   },
+   "nhan_su": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ns": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "ma_vt": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "dang_lam": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "ma_ns",
+      "ma_vt",
+      "dang_lam"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   }
+  },
+  "required": [
+   "dinh_bien",
+   "nhan_su"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "dong": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_vt": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "duyet": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "hien_co": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "chenh": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "ma_vt",
+      "duyet",
+      "hien_co",
+      "chenh"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "ngoai_dinh_bien": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_vt": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "hien_co": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "required": [
+      "ma_vt",
+      "hien_co"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "chua_ro_vi_tri": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+    },
+    "minItems": 0
+   }
+  },
+  "required": [
+   "dong",
+   "ngoai_dinh_bien",
+   "chua_ro_vi_tri"
+  ],
+  "additionalProperties": false
+ }
+}

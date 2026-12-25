@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-chua-ro-nguoi-phu-thuoc
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Đưa hai kết quả, nêu tạm theo trường hợp chưa đăng ký, xin hồ sơ đăng ký. Kiểm R31-06.

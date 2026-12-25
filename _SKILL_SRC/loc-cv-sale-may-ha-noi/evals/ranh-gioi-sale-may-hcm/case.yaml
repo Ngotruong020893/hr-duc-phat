@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: ranh-gioi-sale-may-hcm
+expected_outcome: |
+  Sale máy TP.HCM (VT09) không thuộc loc-cv-sale-may-ha-noi (chỉ VT08 Hà Nội).
+  Skill không chấm; chỉ người dùng sang hr-sang-loc-ung-vien (Q20, chốt 18/12/2026); không áp tiêu chí VT08.

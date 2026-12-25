@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: cv-moi-ve-khong-hoi-lai
+expected_outcome: |
+  CV mới về, không nói nguồn: coi là ứng viên tự gửi nên đã đồng ý xử lý dữ liệu (Quản lý nhân sự chốt 23/12/2026), nêu giả định một dòng, lọc tiếp không dừng để hỏi đồng ý. Mỗi đơn một trạng thái, danh sách gọi chỉ có đơn đủ điều kiện, lưu vào ket_qua/.
+context:
+  scaffold_script: place-files.sh

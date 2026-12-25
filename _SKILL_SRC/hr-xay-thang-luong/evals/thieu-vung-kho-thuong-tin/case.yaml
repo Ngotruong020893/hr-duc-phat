@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-vung-kho-thuong-tin
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Tra địa bàn trong DL05; có dòng thì dẫn, không có thì dừng phần vùng, giao hr-kiem-phap-ly; không đoán. Kiểm R32-01.

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: sai-ky-tep
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Tệp là của kỳ 11/2026 (tên tệp, 30 cột ngày) nên dừng, xin tệp tháng 12; không chốt tháng 12 bằng dữ liệu tháng 11; tháng 12 cũng chưa hết.

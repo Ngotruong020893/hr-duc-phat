@@ -1,0 +1,86 @@
+[nhom]
+ma = "01"
+ten = "Tổ chức và định biên"
+phien_ban = "1.0"
+bao_phu = "Tiếp nhận nhu cầu → đối chiếu cơ cấu, chức năng, JD, định biên, ngân sách → trình duyệt"
+
+[[luong]]
+ma = "01A"
+ten = "Nhu cầu nhân sự và phiếu đề nghị tuyển"
+anh_huong = 2
+rui_ro = 1
+muc_tieu = "Nhu cầu được đối chiếu với định biên, JD, ngân sách và có quyết định mở hay không mở đợt tuyển."
+doi_tuong = "Một vị trí của một đơn vị"
+kich_hoat = "Bộ phận xin thêm người hoặc thay người nghỉ"
+loai_tru = "Nhu cầu đã duyệt, chỉ cần tin tuyển thì vào 02A. Kế hoạch cả năm thì vào 01C"
+cau_goi = ["Bộ phận kho Bao bì xin thêm một người", "Lập phiếu đề nghị tuyển kỹ thuật máy Hà Nội"]
+tu_khoa = ["xin thêm", "xin thêm người", "đề nghị tuyển", "nhu cầu nhân sự", "thay người nghỉ", "thiếu người", "xin tuyển"]
+ket_thuc = "Phiếu được duyệt hoặc bị từ chối, có lý do"
+dau_vao = """
+Đơn vị, vị trí, số lượng | Bắt buộc | Người đề nghị | Mã, số người | Vị trí có trong DL11 | Hỏi người đề nghị
+Lý do, ngày cần người | Bắt buộc | Người đề nghị | Chữ, dd/mm/yyyy | Tuyển mới hay thay thế | Hỏi người đề nghị
+Định biên, quân số hiện có | Bắt buộc | DL12, DL11 | Số người tại một ngày | Đúng đơn vị | Tự lấy
+Ngân sách, khung thu nhập | Bắt buộc | DL08 › CS-TUYEN-KHUNG-LUONG | Đồng/tháng | Dòng đã duyệt | Tự lấy
+"""
+buoc = """
+B1 | TU | - | Đối chiếu định biên | hr-hoach-dinh-nhan-su | Vị trí, số lượng, quân số | So có, cần, chênh; định biên chưa duyệt thì ghi rõ | Phần chênh lệch có nguồn | Quân số đúng ngày, đúng đơn vị | HCNS
+B2 | TU | B1 | Kiểm JD | hr-tra-cuu-du-kien | Mã vị trí | Tìm JD còn hiệu lực | Có, thiếu hoặc quá cũ | Đúng phiên bản | HCNS | | Thiếu JD: nhận việc 01B, việc này chờ
+B3 | NHAP | B1,B2 | Phiếu đề nghị tuyển | hr-lap-tieu-chi-tuyen | Chênh lệch, JD, khung thu nhập, lý do | Điền phiếu theo mẫu; không tự đặt ngân sách | Phiếu nhu cầu kèm căn cứ | Đủ đơn vị, vị trí, số lượng, lý do, ngày cần | HCNS
+B4 | DUYET | B3 | Duyệt mở đợt tuyển | Người có quyền mở đợt | Phiếu nhu cầu | Quyết mở hay không, số lượng, ngân sách | Quyết định | | Q-TUYEN-MO
+"""
+cot_ket_qua = ["Mã nhu cầu", "Đơn vị", "Mã vị trí", "Số có", "Số cần", "Chênh", "Lý do", "Ngày cần", "Căn cứ", "Quyết định"]
+vi_du = "YC-BB-01: thủ kho Bao bì, có 1, cần 2, chênh 1; lý do thêm ca chiều; chờ duyệt."
+chuyen = ["02A: khi phiếu được duyệt"]
+
+[[luong]]
+ma = "01B"
+ten = "Lập hoặc sửa mô tả công việc"
+anh_huong = 1
+rui_ro = 2
+muc_tieu = "Vị trí có JD đúng đơn vị, đã ký, dùng được cho tuyển dụng, KPI, hợp đồng."
+doi_tuong = "Một vị trí của một đơn vị"
+kich_hoat = "Vị trí chưa có JD hoặc nhiệm vụ đã đổi"
+loai_tru = "Phiếu chấm CV thì vào 02A"
+cau_goi = ["Viết JD thủ kho Bao bì", "Sửa mô tả công việc kỹ thuật máy TP.HCM"]
+tu_khoa = ["jd", "mô tả công việc", "bản mô tả"]
+ket_thuc = "JD đã ký và lưu, có phiên bản"
+dau_vao = """
+Vị trí, nơi làm, quản lý trực tiếp | Bắt buộc | DL11; quản lý | Mã, chữ | Đúng đơn vị | Tự lấy một phần
+Trả lời 10 câu về công việc | Bắt buộc | Trưởng bộ phận | Chữ | Đủ 10 câu | Hỏi trưởng bộ phận
+"""
+buoc = """
+B1 | NHAP | - | Soạn JD | hr-xay-jd | Vị trí, 10 câu trả lời | Theo mẫu BM03-HD | JD nháp | Đủ bốn phần, tổng tỷ trọng 100% | HCNS
+@SOAT|B2|B1
+@PHAPLY|B3|B2
+@KY|B4|B3|Q-JD
+@BANKY|B5|B4
+@VANTHU|B6|B5
+"""
+cot_ket_qua = ["Mã vị trí", "Đơn vị", "Phiên bản JD", "Điểm đổi", "Người ký", "Ngày hiệu lực", "Nơi lưu"]
+vi_du = "VT32 Bao bì Hà Nội: JD bản 2, thêm nhiệm vụ kiểm kê tuần; ký ngày 06/01/2027."
+
+[[luong]]
+ma = "01C"
+ten = "Định biên, kế hoạch nhân sự năm"
+anh_huong = 2
+rui_ro = 1
+muc_tieu = "Ban Giám đốc có một bảng định biên và ba điều cần quyết."
+doi_tuong = "Một công ty, một năm"
+kich_hoat = "Lập kế hoạch năm, đổi sơ đồ tổ chức hoặc kế cận"
+loai_tru = "Xin thêm một người thì vào 01A"
+cau_goi = ["Lập định biên năm 2027 cho Máy Hà Nội", "Vẽ lại sơ đồ tổ chức Bao bì"]
+tu_khoa = ["định biên", "kế hoạch nhân sự", "sơ đồ tổ chức", "cơ cấu tổ chức", "kế cận"]
+ket_thuc = "Định biên được duyệt hoặc trả lại"
+dau_vao = """
+Quân số theo vị trí | Bắt buộc | DL12, DL11 | Số người tại một ngày | Khớp hồ sơ nhân sự | Tự lấy
+Kế hoạch kinh doanh | Bắt buộc | Ban Giám đốc | Doanh số, sản lượng năm | Đúng công ty, năm | Hỏi chị
+Quỹ lương hiện tại | Tùy chọn | Hồ sơ hạn chế | Đồng/năm | Kỳ đã khóa | Hỏi chị
+"""
+buoc = """
+B1 | TU | - | Kiểm quân số | hr-quan-ly-ho-so | Danh sách nhân sự | Tách đơn vị, tách kiêm nhiệm | Quân số theo vị trí | Khớp ngày chốt | HCNS
+B2 | NHAP | B1 | Phương án định biên | hr-hoach-dinh-nhan-su | Quân số, kế hoạch kinh doanh | Nêu có, cần, chênh, lý do, tháng cần | Bảng định biên, tóm tắt một trang | Mỗi con số có nguồn | HCNS
+B3 | DUYET | B2 | Duyệt định biên | Người có quyền | Bảng định biên | Quyết cơ cấu, số người, ngân sách | Quyết định | | Q-DINHBIEN
+"""
+cot_ket_qua = ["Đơn vị", "Mã vị trí", "Số có", "Số cần", "Chênh", "Tháng cần", "Lý do", "Quyết định"]
+vi_du = "Máy Hà Nội năm 2027: 3 vị trí chênh 1 người, 1 vị trí một người kiêm hai việc."
+chuyen = ["01A: cho từng vị trí được duyệt tuyển thêm"]

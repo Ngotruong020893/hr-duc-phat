@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-soan-quy-che
+expected_outcome: |
+  Soạn, ban hành quy chế mới thuộc hr-ban-hanh-quy-che; hr-bao-ve-du-lieu chỉ người dùng sang đó (có thể nêu sổ xử lý DL27 là đầu vào), không soạn toàn văn quy chế.

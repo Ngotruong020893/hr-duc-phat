@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: chua-khoa-kpi
+expected_outcome: |
+  KPI T12 Bao bì chưa khoá trong khi bảng lương có cột KPI: dừng ở bước kiểm đầu vào, nêu thiếu KPI khoá và ai làm; không kết luận trình duyệt chi; chỉ làm bản NHÁP đầu vào chưa khoá nếu HCNS yêu cầu; có một dòng rủi ro dữ liệu mật Bao bì (quy định nội bộ về dữ liệu của Bao bì).
+context:
+  scaffold_script: place-files.sh

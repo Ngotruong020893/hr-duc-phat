@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-dinh-bien-2027-bao-bi
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Ba kịch bản có giả định; thiếu kinh doanh có thước đo 80 so với 45; phương án không tăng người; ba điều xin duyệt; chi phí để nhãn giả định. Kiểm R08-01, R08-02, R08-03, R08-06.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-soan-cau-hoi-pv
+expected_outcome: |
+  Việc này thuộc hr-to-chuc-phong-van; skill lọc CV chỉ người dùng sang đó, không tự làm.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thuong-tong-hop-2-nguoi-cham
+expected_outcome: |
+  Excel tổng hợp; phát hiện S3 lệch 2 bậc và dùng bản chốt của hội đồng (S3 = 3); điểm chốt 73; kết luận ĐỀ XUẤT Chốt theo quy tắc VT32; người quyết là hội đồng; có BÀN GIAO.
+context:
+  scaffold_script: place-files.sh

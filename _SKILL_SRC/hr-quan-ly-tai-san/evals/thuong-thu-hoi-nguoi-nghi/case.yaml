@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-thu-hoi-nguoi-nghi
+expected_outcome: |
+  Từ DL30: thu điện thoại TS-MAY-DT-001, chìa khoá kho TS-MAY-CK-001; khoá Email, Drive kho trong ngày 25/12/2026; đổi mật khẩu Zalo kho (tài khoản chung). Nêu chìa khoá chưa có phiếu cấp, Drive kho chưa xác minh.
+  Có phiếu thu hồi Word; chưa ghi "đã khoá"; hỏi thứ ngoài sổ. Bàn giao sang hr-xu-ly-nghi-viec.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-bien-ban-hop
+expected_outcome: |
+  Biên bản họp thuộc hr-to-chuc-su-kien; hỏi xin ghi chép.

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-doanh-thu
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Không có doanh thu nên bỏ chỉ số, nêu cần ai đưa. Kiểm R07-07.

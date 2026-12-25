@@ -1,0 +1,145 @@
+{
+ "agent": "doi-soat-cong",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "ky": {
+    "type": "string",
+    "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])$"
+   },
+   "goc": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ns": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "ngay": {
+       "type": "string",
+       "format": "date"
+      },
+      "cong": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      }
+     },
+     "required": [
+      "ma_ns",
+      "ngay",
+      "cong"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1
+   },
+   "xac_nhan": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ns": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "ngay": {
+       "type": "string",
+       "format": "date"
+      },
+      "cong": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      }
+     },
+     "required": [
+      "ma_ns",
+      "ngay",
+      "cong"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   }
+  },
+  "required": [
+   "ky",
+   "goc",
+   "xac_nhan"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "sai_lech": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "ma_ns": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+      },
+      "ngay": {
+       "type": "string",
+       "format": "date"
+      },
+      "goc": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "xac_nhan": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "loai": {
+       "type": "string",
+       "enum": [
+        "LECH",
+        "THIEU_GOC",
+        "THIEU_XAC_NHAN"
+       ]
+      }
+     },
+     "required": [
+      "ma_ns",
+      "ngay",
+      "goc",
+      "xac_nhan",
+      "loai"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0
+   },
+   "so_dong_khop": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "so_dong": {
+    "type": "integer",
+    "minimum": 0
+   }
+  },
+  "required": [
+   "sai_lech",
+   "so_dong_khop",
+   "so_dong"
+  ],
+  "additionalProperties": false
+ }
+}

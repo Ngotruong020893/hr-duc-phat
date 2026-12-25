@@ -1,0 +1,98 @@
+# Tác vụ tự động của hệ HCNS. Mọi tác vụ mặc định TẮT ở sổ thật; bật, tắt bằng lệnh `hcns tu-dong bat|tat`, có người quyết và bằng chứng.
+# Tác vụ chỉ dùng mã trong máy và sổ việc. Không gọi Agent, không gửi tin, không duyệt thay, không ghi Drive.
+
+[chung]
+mui_gio = "Asia/Ho_Chi_Minh"
+bat = false
+so_lan_thu = 2          # chỉ thử lại lỗi tạm thời: quá thời gian chờ, sổ đang bị khóa, đọc ghi tệp lỗi
+cho_giua_lan_giay = 3
+timeout_giay = 120
+nhip_phut = 30          # nhịp của lịch Windows nếu chị bật; mỗi nhịp chỉ chạy tác vụ đã tới giờ và chưa chạy trong kỳ
+pham_vi = "Cả ba đơn vị, chỉ việc trong sổ HCNS"
+quyen = "Đọc sổ việc; ghi báo cáo trong vùng HCNS; không duyệt, không gửi, không ghi Drive"
+nguoi_xu_ly = "HCNS"
+cach_dung = "hcns tu-dong tat --tac-vu <mã>, hoặc ghi TAM_DUNG vào tình trạng DL38"
+
+[[tac_vu]]
+ma = "MO_NGAY"
+ten = "Mở ngày"
+kieu = "LICH"
+gio = "07:45"
+thu = [1, 2, 3, 4, 5, 6]
+khi = "7 giờ 45, thứ Hai đến thứ Bảy"
+nguon = "Sổ việc, tình trạng DL38, DL33, DL35 ghi gần nhất"
+khoa = "Ngày"
+chay_bu = "Máy mở muộn thì chạy một lần ngay trong ngày; ngày đã qua không chạy bù"
+dau_ra = "bao_cao/ngay/<ngày>_mo_ngay.md"
+
+[[tac_vu]]
+ma = "SAP_HAN"
+ten = "Theo dõi hạn"
+kieu = "LICH"
+gio = "08:00"
+thu = [1, 2, 3, 4, 5, 6]
+khi = "8 giờ, thứ Hai đến thứ Bảy; chạy lại khi hạn hoặc trạng thái việc thay đổi"
+nguon = "Hạn có căn cứ trong sổ việc"
+khoa = "Ngày và danh sách hạn, trạng thái"
+chay_bu = "Chạy một lần theo tình trạng hiện tại"
+dau_ra = "bao_cao/han/<ngày>_theo_doi_han.md"
+
+[[tac_vu]]
+ma = "HO_SO_MOI"
+ten = "Có hồ sơ mới"
+kieu = "SU_KIEN"
+gio = "00:00"
+thu = [1, 2, 3, 4, 5, 6, 7]
+khi = "Thư mục CV của đợt đang theo dõi có tệp mới hoặc bản mới"
+nguon = "Thư mục CV đã khai bằng tu-dong theo-doi"
+khoa = "Đợt và mã băm các tệp cần xử lý"
+chay_bu = "Mốc đọc lưu theo từng đợt, lần sau đọc tiếp từ mốc"
+dau_ra = "Một việc 02B còn mở cho mỗi đợt"
+
+[[tac_vu]]
+ma = "BO_SUNG_DUYET"
+ten = "Có bổ sung hoặc bằng chứng duyệt"
+kieu = "SU_KIEN"
+gio = "00:00"
+thu = [1, 2, 3, 4, 5, 6, 7]
+khi = "Có phiếu mới trong tu_dong/hop_nhan"
+nguon = "Phiếu JSON ghi mã việc, người, nội dung, số bản, lần cập nhật"
+khoa = "Mã băm nội dung phiếu"
+chay_bu = "Phiếu nằm trong hộp tới khi được xử lý đúng một lần"
+dau_ra = "Việc mở đúng bước đang chờ; ở sổ thật, quyết định duyệt chỉ được chuyển để người điều phối xác nhận"
+
+[[tac_vu]]
+ma = "CHOT_NGAY"
+ten = "Chốt ngày"
+kieu = "LICH"
+gio = "17:15"
+thu = [1, 2, 3, 4, 5, 6]
+khi = "17 giờ 15, thứ Hai đến thứ Bảy"
+nguon = "Sổ việc"
+khoa = "Ngày"
+chay_bu = "Chỉ chốt ngày hiện tại; ngày bị bỏ lỡ được nêu tên trong kết quả lần chạy sau"
+dau_ra = "bao_cao/ngay/<ngày>_chot_ngay.md"
+
+[[tac_vu]]
+ma = "BAO_CAO_TUAN"
+ten = "Báo cáo tuần"
+kieu = "LICH"
+gio = "17:30"
+thu = [6]
+khi = "17 giờ 30, thứ Bảy"
+nguon = "Sổ việc"
+khoa = "Tuần"
+chay_bu = "Bỏ lỡ thì chạy một lần cho tuần vừa qua vào nhịp kế tiếp"
+dau_ra = "bao_cao/tuan"
+
+[[tac_vu]]
+ma = "BAO_CAO_THANG"
+ten = "Báo cáo tháng"
+kieu = "LICH"
+gio = "08:15"
+ngay_trong_thang = 1
+khi = "8 giờ 15, ngày đầu tháng, cho tháng trước"
+nguon = "Sổ việc"
+khoa = "Tháng"
+chay_bu = "Bỏ lỡ thì chạy một lần cho tháng trước vào nhịp kế tiếp"
+dau_ra = "bao_cao/thang"

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-thu-tai-khoan
+expected_outcome: |
+  Thu tài khoản, máy theo sự kiện nghỉ việc thuộc hr-quan-ly-tai-san (R12); hr-bao-ve-du-lieu chỉ người dùng sang đó, không tự lập phiếu thu hồi.

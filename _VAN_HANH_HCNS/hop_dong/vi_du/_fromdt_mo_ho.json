@@ -1,0 +1,63 @@
+{
+ "yeu_cau": {
+  "schema_version": "1.0",
+  "task_id": "SIM-T01",
+  "run_id": "SIM-R01",
+  "step_id": "SIM-S01",
+  "agent": "nhan-dien-vi-tri",
+  "mode": "sandbox",
+  "scope": {
+   "entity_id": "SIM-E1",
+   "site_id": "SIM-HN",
+   "period": "2026-12"
+  },
+  "expected_revision": 2,
+  "idempotency_key": "SIM-E1|SIM-HN|SIM-T01|SIM-S01|SIM-CV01-v1|SIM-DS-v3|SIM-QT-v2",
+  "source_refs": [
+   "SIM-CV01-v1",
+   "SIM-DS-v3"
+  ],
+  "rule_refs": [
+   "SIM-QT-v2"
+  ],
+  "payload": {
+   "application_id": "SIM-UT01",
+   "cv_ref": "SIM-CV01-v1",
+   "open_roles_ref": "SIM-DS-v3"
+  }
+ },
+ "ket_qua": {
+  "schema_version": "1.0",
+  "task_id": "SIM-T01",
+  "run_id": "SIM-R01",
+  "step_id": "SIM-S01",
+  "agent": "nhan-dien-vi-tri",
+  "scope": {
+   "entity_id": "SIM-E1",
+   "site_id": "SIM-HN",
+   "period": "2026-12"
+  },
+  "expected_revision": 2,
+  "status": "needs_input",
+  "result": {
+   "position_id": null,
+   "candidate_position_ids": [
+    "SIM-P01",
+    "SIM-P02"
+   ]
+  },
+  "evidence_refs": [
+   "SIM-CV01-v1#p1",
+   "SIM-DS-v3#SIM-P01",
+   "SIM-DS-v3#SIM-P02"
+  ],
+  "rule_refs": [
+   "SIM-QT-v2"
+  ],
+  "issue": {
+   "code": "AMBIGUOUS_POSITION",
+   "question": "Hồ sơ SIM-UT01 ứng tuyển vị trí SIM-P01 hay SIM-P02?"
+  },
+  "artifact_ref": null
+ }
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thieu-so-thu-viec
+expected_outcome: |
+  Không có sổ thử việc DL16: nhóm thử việc ghi không có sổ, nói ai lập sổ (hr-theo-doi-thu-viec) và hỏi HCNS; không bịa ai sắp hết thử việc. Vẫn quét DL07, DL33.
+context:
+  scaffold_script: place-files.sh

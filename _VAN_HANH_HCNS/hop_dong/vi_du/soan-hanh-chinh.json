@@ -1,0 +1,73 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B1",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-soan-van-ban"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B1",
+   "ket_luan": "Đã soạn thông báo kiểm tra phòng cháy, chờ văn thư cấp số.",
+   "ban_nhap": [
+    {
+     "ten": "Thông báo kiểm tra phòng cháy",
+     "loai": "thông báo",
+     "noi_dung": "# THÔNG BÁO\nSố: [CẦN ĐIỀN: văn thư cấp sau khi ký]\n**V/v kiểm tra phòng cháy tại văn phòng**\n\nCông ty kiểm tra phòng cháy tại văn phòng lúc 09:00 ngày 15/01/2027.\nMỗi phòng cử một người đi cùng đoàn kiểm tra và để trống lối thoát hiểm.\n\nNơi nhận: các phòng; lưu văn thư."
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "Giờ kiểm tra",
+     "nguon": "YC-vidu01#p1",
+     "trich": "sáng 15/01/2027, lúc 09:00"
+    }
+   ],
+   "phep_tinh": [],
+   "de_xuat": [],
+   "con_thieu": [
+    {
+     "muc": "Số thông báo",
+     "hoi": "Văn thư cấp số sau khi ký",
+     "ai": "HCNS",
+     "chan": false
+    }
+   ],
+   "can_quyet": [],
+   "tu_kiem": [
+    {
+     "muc": "Đủ căn cứ, nơi nhận",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B1",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-soan-van-ban"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "10A",
+  "buoc": "B1",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "Dữ liệu bịa",
+  "ky": "",
+  "yeu_cau": "Soạn thông báo kiểm tra phòng cháy tại văn phòng, sáng 15/01/2027, lúc 09:00. Mỗi phòng cử một người đi cùng.",
+  "truoc": {}
+ }
+}

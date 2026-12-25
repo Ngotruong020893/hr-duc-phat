@@ -1,0 +1,37 @@
+{
+ "dat": {
+  "payload": {
+   "ma_vb": "SIM-CVD1",
+   "cong_van_ref": "SIM-CV1"
+  },
+  "result": {
+   "ma_vb": "SIM-CVD1",
+   "so_ky_hieu": "15/CV-THU",
+   "ngay_van_ban": "2026-12-20",
+   "co_quan": "Cơ quan Thử Nghiệm",
+   "tom_tat": "Yêu cầu bổ sung danh sách lao động.",
+   "yeu_cau": [
+    {
+     "noi_dung": "Bổ sung danh sách lao động",
+     "trich": "đề nghị đơn vị bổ sung danh sách lao động",
+     "vi_tri": "p1"
+    }
+   ],
+   "han": [
+    {
+     "viec": "Bổ sung danh sách",
+     "ngay": "2027-01-05",
+     "trich": "gửi về cơ quan trước ngày 05/01/2027",
+     "vi_tri": "p1"
+    }
+   ],
+   "diem_chua_ro": []
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "ma_vb": "SIM-CVD1"
+  },
+  "vi_sao": "không kèm bản công văn"
+ }
+}

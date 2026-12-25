@@ -1,0 +1,97 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B2",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [
+    "NHAP-B1-v1-vidu01"
+   ],
+   "skill": [
+    "hr-tinh-thuong-phuc-loi"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B2",
+   "ket_luan": "Tổng thưởng tháng 12/2026 của hai người là 3.500.000 đồng, chờ duyệt.",
+   "ban_nhap": [
+    {
+     "ten": "Bảng thưởng tháng 12/2026",
+     "loai": "bảng tính",
+     "noi_dung": "# BẢNG THƯỞNG THÁNG 12/2026 (NHÁP)\n| Mã nhân sự | Số tiền (đồng) |\n|---|---|\n| TEST01 | 1.500.000 |\n| TEST02 | 2.000.000 |\n| Tổng | 3.500.000 |\n\nThuế tạm khấu trừ: [CẦN ĐIỀN: kết quả tính thuế]"
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "Mức thưởng TEST01",
+     "nguon": "YC-vidu01#p1",
+     "trich": "TEST01 được 1.500.000 đồng"
+    },
+    {
+     "gia_tri": "Mức thưởng TEST02",
+     "nguon": "YC-vidu01#p1",
+     "trich": "TEST02 được 2.000.000 đồng"
+    }
+   ],
+   "phep_tinh": [
+    {
+     "ten": "Tổng thưởng",
+     "bieu_thuc": "1500000+2000000",
+     "ket_qua": "3.500.000"
+    }
+   ],
+   "de_xuat": [],
+   "con_thieu": [
+    {
+     "muc": "Thuế tạm khấu trừ",
+     "hoi": "Kế toán đã tính thuế hai khoản này chưa?",
+     "ai": "Kế toán",
+     "chan": false
+    }
+   ],
+   "can_quyet": [
+    {
+     "viec": "Duyệt chi thưởng",
+     "ai": "Giám đốc",
+     "phuong_an": [],
+     "de_xuat": ""
+    }
+   ],
+   "tu_kiem": [
+    {
+     "muc": "Không trùng KPI và kỳ trước",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B2",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [
+    "NHAP-B1-v1-vidu01"
+   ],
+   "skill": [
+    "hr-tinh-thuong-phuc-loi"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "06B",
+  "buoc": "B2",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "Dữ liệu bịa",
+  "ky": "2026-12",
+  "yeu_cau": "Tính thưởng tháng 12/2026 theo quyết định đã ký: TEST01 được 1.500.000 đồng, TEST02 được 2.000.000 đồng.",
+  "truoc": {
+   "B1": ""
+  }
+ }
+}

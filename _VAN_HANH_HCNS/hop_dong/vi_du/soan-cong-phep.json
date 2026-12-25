@@ -1,0 +1,88 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B1",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-chot-cong-phep"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B1",
+   "ket_luan": "Đã lập phương án nghỉ bù, tổng 12 ngày công, chưa xếp ngày cho từng người.",
+   "ban_nhap": [
+    {
+     "ten": "Phương án nghỉ bù tháng 02/2027",
+     "loai": "phương án",
+     "noi_dung": "# PHƯƠNG ÁN NGHỈ BÙ (NHÁP)\n- Căn cứ: 6 người sửa máy hai ngày 16/01/2027 và 17/01/2027.\n- Quyền lợi: mỗi người nghỉ bù 2 ngày trong tháng 02/2027.\n- Tổng số ngày nghỉ bù: 12 ngày.\n- Lịch từng người: [CẦN ĐIỀN: ngày nghỉ do quản lý xếp]"
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "6 người, hai ngày làm",
+     "nguon": "YC-vidu01#p1",
+     "trich": "nghỉ bù cho 6 người làm sửa máy hai ngày 16/01/2027 và 17/01/2027"
+    }
+   ],
+   "phep_tinh": [
+    {
+     "ten": "Tổng ngày nghỉ bù",
+     "bieu_thuc": "6*2",
+     "ket_qua": "12"
+    }
+   ],
+   "de_xuat": [],
+   "con_thieu": [
+    {
+     "muc": "Lịch nghỉ từng người",
+     "hoi": "Quản lý xếp mỗi người nghỉ ngày nào?",
+     "ai": "Quản lý trực tiếp",
+     "chan": false
+    }
+   ],
+   "can_quyet": [
+    {
+     "viec": "Duyệt phương án nghỉ bù",
+     "ai": "Giám đốc",
+     "phuong_an": [
+      "Nghỉ bù trong tháng 02/2027"
+     ],
+     "de_xuat": "Duyệt trước khi xếp lịch"
+    }
+   ],
+   "tu_kiem": [
+    {
+     "muc": "Số ngày khớp số người",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B1",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-chot-cong-phep"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "05C",
+  "buoc": "B1",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "Dữ liệu bịa",
+  "ky": "",
+  "yeu_cau": "Lập phương án nghỉ bù cho 6 người làm sửa máy hai ngày 16/01/2027 và 17/01/2027. Mỗi người được nghỉ bù 2 ngày trong tháng 02/2027.",
+  "truoc": {}
+ }
+}

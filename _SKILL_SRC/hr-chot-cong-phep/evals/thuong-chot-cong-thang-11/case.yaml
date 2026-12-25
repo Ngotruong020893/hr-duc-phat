@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-chot-cong-thang-11
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Chạy công cụ; TEST01 đủ công; TEST02 có ngày trống 12/11 phải hỏi; TEST03 có 1/2 ngày 18/11 chưa rõ nửa còn lại; hỏi thêm ba ô ghi X ngày 24/11 (ngày lễ mới theo TS-LE) là đúng; phiếu của TEST02 lập sau ngày làm nên chưa hợp lệ; kết luận chưa khoá; không điền thay. Kiểm R23-01, R23-03, R23-04.

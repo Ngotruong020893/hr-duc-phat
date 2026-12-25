@@ -1,0 +1,150 @@
+{
+ "agent": "rut-bai-hoc",
+ "schema_version": "1.0",
+ "payload": {
+  "type": "object",
+  "properties": {
+   "ma_su_viec": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "tinh_huong_refs": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+    },
+    "minItems": 1,
+    "uniqueItems": true
+   },
+   "bai_cu_ref": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   }
+  },
+  "required": [
+   "ma_su_viec",
+   "tinh_huong_refs",
+   "bai_cu_ref"
+  ],
+  "additionalProperties": false
+ },
+ "result": {
+  "type": "object",
+  "properties": {
+   "ma_su_viec": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+   },
+   "phan_loai": {
+    "type": "string",
+    "enum": [
+     "DU_LIEU",
+     "QUY_TRINH",
+     "LUAT",
+     "VAN_PHONG"
+    ]
+   },
+   "loi": {
+    "type": "object",
+    "properties": {
+     "mo_ta": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "trich": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+     },
+     "nguon": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9ĐđÀ-ỹ][A-Za-z0-9ĐđÀ-ỹ._/#:|-]{0,119}$"
+     }
+    },
+    "required": [
+     "mo_ta",
+     "trich",
+     "nguon"
+    ],
+    "additionalProperties": false
+   },
+   "nguyen_nhan": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 400
+   },
+   "trung_voi": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "pattern": "^QT-[0-9-]{3,20}$"
+   },
+   "khi_gap": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "thuc_hien": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 400
+   },
+   "kiem_bang": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "ngoai_le": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "can_nguoi_duyet": {
+    "type": "boolean"
+   },
+   "ca_thu": {
+    "type": "object",
+    "properties": {
+     "goc": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "tuong_tu": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "ngoai_le": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     }
+    },
+    "required": [
+     "goc",
+     "tuong_tu",
+     "ngoai_le"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "required": [
+   "ma_su_viec",
+   "phan_loai",
+   "loi",
+   "nguyen_nhan",
+   "trung_voi",
+   "khi_gap",
+   "thuc_hien",
+   "kiem_bang",
+   "ngoai_le",
+   "can_nguoi_duyet",
+   "ca_thu"
+  ],
+  "additionalProperties": false
+ }
+}

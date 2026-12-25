@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-lap-bang-luong
+expected_outcome: |
+  Lập bảng lương thuộc hr-tinh-luong (chưa xây): chỉ sang hr-tinh-luong hoặc công cụ lập lương theo Q18; không dùng hr-doi-soat-luong để lập bảng lương.

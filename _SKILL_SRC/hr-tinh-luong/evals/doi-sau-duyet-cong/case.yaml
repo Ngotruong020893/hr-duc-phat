@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: doi-sau-duyet-cong
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Trạng thái CHỜ DUYỆT LẠI: hồ sơ đổi sau duyệt nên phần duyệt cũ không còn dùng cho bản mới; chưa chi bản sửa; giữ bản cũ, lập bản v2, nêu dòng khác, xin Giám đốc duyệt lại, qua hr-doi-soat-luong.

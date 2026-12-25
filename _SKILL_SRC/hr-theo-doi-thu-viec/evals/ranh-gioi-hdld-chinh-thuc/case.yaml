@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ranh-gioi-hdld-chinh-thuc
+expected_outcome: |
+  Thuộc hr-soan-hop-dong (chưa xây): không soạn HĐLĐ chính thức trong skill thử việc; chỉ sang hr-soan-hop-dong.

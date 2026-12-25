@@ -1,0 +1,123 @@
+{
+ "ma_dot": "DOT-THU-A",
+ "phien_ban_tieu_chi": "THU-A-v1",
+ "ngay": "2026-12-18",
+ "don": [
+  {
+   "ma_don": "A01",
+   "tep_danh_gia": "T001",
+   "ket_qua_doc": "DOC_DUOC",
+   "tieu_chi": [
+    {
+     "ma": "BG1",
+     "ket_qua": "Đạt",
+     "bang_chung": [
+      {
+       "trich": "Trực tiếp lập báo giá cho khách hàng doanh nghiệp",
+       "tep": "T001",
+       "trang": 1,
+       "muc": "Kinh nghiệm"
+      }
+     ],
+     "dien_giai": "CV ghi người nộp trực tiếp lập và gửi báo giá cho khách doanh nghiệp",
+     "can_xac_minh": "quy mô đơn hàng"
+    }
+   ],
+   "cau_hoi_rieng": [
+    "Trong lần lập báo giá gần nhất cho khách doanh nghiệp, quy mô đơn hàng dự kiến khoảng bao nhiêu và anh/chị trực tiếp phụ trách phần nào?"
+   ]
+  },
+  {
+   "ma_don": "A02",
+   "tep_danh_gia": "T002",
+   "ket_qua_doc": "DOC_DUOC",
+   "tieu_chi": [
+    {
+     "ma": "BG1",
+     "ket_qua": "Chưa đủ bằng chứng",
+     "bang_chung": [
+      {
+       "trich": "Hỗ trợ bộ phận kinh doanh chuẩn bị hồ sơ",
+       "tep": "T002",
+       "trang": 1,
+       "muc": "Kinh nghiệm"
+      }
+     ],
+     "dien_giai": "'Hỗ trợ' chưa cho thấy tự lập báo giá",
+     "da_tra": "toàn bộ mục Kinh nghiệm, Kỹ năng (1 trang)",
+     "can_xac_minh": "vai trò thực tế khi lập báo giá"
+    }
+   ],
+   "cau_hoi_rieng": [
+    "Khi hỗ trợ bộ phận kinh doanh, anh/chị có tự lập báo giá gửi khách doanh nghiệp không, hay chỉ chuẩn bị hồ sơ?"
+   ]
+  },
+  {
+   "ma_don": "A03",
+   "tep_danh_gia": "T003",
+   "ket_qua_doc": "DOC_DUOC",
+   "tieu_chi": [
+    {
+     "ma": "BG1",
+     "ket_qua": "Có bằng chứng chưa đạt",
+     "bang_chung": [
+      {
+       "trich": "chưa từng trực tiếp lập báo giá cho khách hàng doanh nghiệp",
+       "tep": "T003",
+       "trang": null,
+       "muc": "Kinh nghiệm"
+      }
+     ],
+     "dien_giai": "CV tự nêu chưa từng trực tiếp lập báo giá cho khách doanh nghiệp"
+    }
+   ],
+   "cau_hoi_rieng": []
+  },
+  {
+   "ma_don": "A04",
+   "tep_danh_gia": "T004",
+   "ket_qua_doc": "DOC_DUOC",
+   "tieu_chi": [
+    {
+     "ma": "BG1",
+     "ket_qua": "Đạt",
+     "bang_chung": [
+      {
+       "trich": "Trực tiếp lập báo giá cho khách hàng doanh nghiệp",
+       "tep": "T004",
+       "trang": 1,
+       "muc": "Kinh nghiệm"
+      }
+     ],
+     "dien_giai": "như A01"
+    }
+   ],
+   "cau_hoi_rieng": [
+    "Trong lần lập báo giá gần nhất cho khách doanh nghiệp, quy mô đơn hàng dự kiến khoảng bao nhiêu và anh/chị trực tiếp phụ trách phần nào?"
+   ]
+  },
+  {
+   "ma_don": "A05",
+   "tep_danh_gia": "T005",
+   "ket_qua_doc": "DOC_DUOC",
+   "tieu_chi": [
+    {
+     "ma": "BG1",
+     "ket_qua": "Đạt",
+     "bang_chung": [
+      {
+       "trich": "Trực tiếp lập báo giá cho khách hàng doanh nghiệp",
+       "tep": "T005",
+       "trang": 1,
+       "muc": "Kinh nghiệm"
+      }
+     ],
+     "dien_giai": "như A01"
+    }
+   ],
+   "cau_hoi_rieng": [
+    "Trong lần lập báo giá gần nhất cho khách doanh nghiệp, quy mô đơn hàng dự kiến khoảng bao nhiêu và anh/chị trực tiếp phụ trách phần nào?"
+   ]
+  }
+ ]
+}

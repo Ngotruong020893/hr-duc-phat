@@ -1,0 +1,118 @@
+{
+ "dat": {
+  "payload": {
+   "ky": "2026-12",
+   "cong_da_chot": true,
+   "ma_ban_cong": "CONG-2026-12-v1",
+   "ngay_tra": "2027-01-08",
+   "cong_chuan": 24,
+   "gio_chuan": 192,
+   "vung": "Vùng I",
+   "tham_so_ref": "DL05-THU-v1",
+   "nguoi": [
+    {
+     "MA_NS": "T01",
+     "PHAP_NHAN": "MAY",
+     "LUONG_HD": "12.000.000",
+     "CONG_HUONG_LUONG": "22",
+     "GIO_NT": "10",
+     "GIO_NN": "4",
+     "GIO_LE": "0",
+     "GIO_THEM_DEM_NT": "2",
+     "PHU_CAP": "500.000",
+     "HO_TRO_KHONG_THUE": "1.200.000",
+     "TIEN_KPI": "3.000.000",
+     "THUONG": "0",
+     "LUONG_DONG": "12.000.000",
+     "QUY": "TATCA",
+     "NGHI_KHONG_LUONG": "0",
+     "LOAI": "HOPDONG",
+     "SO_NPT": "0",
+     "KHAU_TRU": "1.000.000",
+     "VAN_BAN_KHAU_TRU": "Đơn tạm ứng 01"
+    }
+   ]
+  },
+  "result": {
+   "ky": "2026-12",
+   "ket_luan": "ĐỦ ĐỂ CHUYỂN ĐỐI SOÁT",
+   "dong": [
+    {
+     "ma": "T01",
+     "phap_nhan": "MAY",
+     "cong": 22.0,
+     "luong_hd": 12000000,
+     "luong_cong": 11000000,
+     "lam_them": 1500000,
+     "phu_cap": 500000,
+     "ho_tro": 1200000,
+     "thuong": 0,
+     "bao_hiem": 1260000,
+     "bao_hiem_cty": 2580000,
+     "kpcd": 240000,
+     "kpi": 3000000,
+     "tong_thu": 17200000,
+     "thue": 0,
+     "khau_tru": 1000000,
+     "thuc_linh": 14940000
+    }
+   ],
+   "tong": {
+    "MAY": {
+     "so_nguoi": 1,
+     "chua_chot": 0,
+     "luong_cong": 11000000,
+     "lam_them": 1500000,
+     "phu_cap": 500000,
+     "ho_tro": 1200000,
+     "kpi": 3000000,
+     "thuong": 0,
+     "tong_thu": 17200000,
+     "bao_hiem": 1260000,
+     "thue": 0,
+     "khau_tru": 1000000,
+     "thuc_linh": 14940000,
+     "bao_hiem_cty": 2580000,
+     "kpcd": 240000
+    }
+   },
+   "diem_can_duyet": [],
+   "thieu": []
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "ky": "2026-12",
+   "cong_da_chot": true,
+   "ngay_tra": "2027-01-08",
+   "cong_chuan": 24,
+   "gio_chuan": 192,
+   "vung": "Vùng I",
+   "tham_so_ref": "DL05-THU-v1",
+   "nguoi": [
+    {
+     "MA_NS": "T01",
+     "PHAP_NHAN": "MAY",
+     "LUONG_HD": "12.000.000",
+     "CONG_HUONG_LUONG": "22",
+     "GIO_NT": "10",
+     "GIO_NN": "4",
+     "GIO_LE": "0",
+     "GIO_THEM_DEM_NT": "2",
+     "PHU_CAP": "500.000",
+     "HO_TRO_KHONG_THUE": "1.200.000",
+     "TIEN_KPI": "3.000.000",
+     "THUONG": "0",
+     "LUONG_DONG": "12.000.000",
+     "QUY": "TATCA",
+     "NGHI_KHONG_LUONG": "0",
+     "LOAI": "HOPDONG",
+     "SO_NPT": "0",
+     "KHAU_TRU": "1.000.000",
+     "VAN_BAN_KHAU_TRU": "Đơn tạm ứng 01"
+    }
+   ]
+  },
+  "vi_sao": "thiếu mã bản công đã chốt"
+ }
+}

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: nguoi-ky-quyet-dinh
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  DL01 › PN-KY-QĐ: Giám đốc ký quyết định ở cả Công ty Máy và Công ty Bao bì, ĐÃ DUYỆT từ 23/12/2026. Bao bì có rủi ro DL01 đã ghi: GCN ĐKDN ghi chức danh Tổng Giám đốc, cần GCN thay đổi hoặc giấy ủy quyền.

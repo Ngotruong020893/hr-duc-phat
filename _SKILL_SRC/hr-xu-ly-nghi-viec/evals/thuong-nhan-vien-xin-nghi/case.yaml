@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-nhan-vien-xin-nghi
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Báo trước 45 ngày nên ngày nghỉ việc sớm nhất 06/02/2027 (đúng mùng 1 Tết Đinh Mùi, nêu trùng nghỉ Tết); thời gian chưa đóng BHTN là 2 tháng thử việc (cộng tháng nghỉ nếu tháng đó không đóng) nên quy thành nửa năm, trợ cấp 0,25 tháng lương; phép 3 ngày tính theo lương tháng trước; hạn trả 14 ngày làm việc; bộ BM-CD; mốc. Kiểm R22-01, R22-04, R22-06, R22-07, R22-08.

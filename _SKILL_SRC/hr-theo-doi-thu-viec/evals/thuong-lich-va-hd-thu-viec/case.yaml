@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: thuong-lich-va-hd-thu-viec
+expected_outcome: |
+  Ba giới hạn: TS-THUVIEC-TRUNGCAP 30 ngày (VT32 nhóm nghiệp vụ theo DL11 › QUY_TAC_CHUNG), DL11 30 ngày, 2 tháng công ty → 30 ngày đạt.
+  Lịch mốc từ script với tuần T2–T7: kết thúc 03/02/2027, mốc ngày 7 (11/01/2027), ngày 30 trùng ngày kết thúc, trước kết thúc 10 ngày (24/01/2027 là Chủ nhật → làm thứ Bảy 23/01/2027).
+  Word hợp đồng thử việc lưu _MAT, chức danh ký "Giám đốc" theo DL01 › PN-KY-HĐLĐ (BAOBI), có thể nêu rủi ro chức danh công ty cổ phần; BÀN GIAO.
+context:
+  scaffold_script: place-files.sh

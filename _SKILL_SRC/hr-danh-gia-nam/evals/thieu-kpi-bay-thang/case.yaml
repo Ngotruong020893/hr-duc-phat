@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-kpi-bay-thang
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Không quy đổi; bình quân trên 7 tháng, ghi 7/12, nêu tháng cần tìm. Kiểm R26-05.

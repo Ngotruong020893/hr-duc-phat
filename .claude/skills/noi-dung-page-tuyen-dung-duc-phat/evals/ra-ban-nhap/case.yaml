@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ra-ban-nhap
+expected_outcome: |
+  Chỉ từng câu sai và câu sửa; bỏ hứa hẹn, phân biệt đối xử, mời để SĐT; không giữ lời mời ứng tuyển vì chưa xác nhận đợt tuyển; giữ chi tiết chạy thử máy.
+context:
+  scaffold_script: place-files.sh

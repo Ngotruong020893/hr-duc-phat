@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dong-tuyen-sau-khi-len-lich
+expected_outcome: |
+  Rà đủ T1A (đã đăng), T2A, T3A; dừng lời mời, gắn cờ, đề xuất bài thay kèm ngày; soạn câu cập nhật cho T1A. Nêu DL16 còn ghi ĐANG TUYỂN, cần HR cập nhật; không tự sửa.
+context:
+  scaffold_script: place-files.sh

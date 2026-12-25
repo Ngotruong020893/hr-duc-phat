@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-ra-kpi-thang-12
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Tính bằng kpi.py: TEST01 đủ, 95 điểm; TEST02 thiếu minh chứng một dòng; TEST03 có "Không phát sinh" chưa có người duyệt; TEST04 dưới ngưỡng nên phần chi 0; TEST05 chưa nộp; chưa khoá; ngưỡng ghi theo dự thảo. Kiểm R25-02, R25-03, R25-05, R25-06.

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-hong-thiet-bi
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Nội quy chưa có hiệu lực nên chưa kỷ luật; đường bồi thường: tường trình, giá trị, lỗi, họp trước đủ ngày, thời hiệu 6 tháng; không tự trừ lương; khấu trừ không quá 30%. Kiểm R41-01, R41-09, R41-10.

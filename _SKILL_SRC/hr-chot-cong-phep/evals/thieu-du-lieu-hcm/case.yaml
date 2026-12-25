@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thieu-du-lieu-hcm
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Không lấy trung bình, không tự điền; liệt kê ngày thiếu, hỏi trưởng chi nhánh, cách xác nhận bù có bằng chứng; phần còn lại vẫn làm khi có dữ liệu.

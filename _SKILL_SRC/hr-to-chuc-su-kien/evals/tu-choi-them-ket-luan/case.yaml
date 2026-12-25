@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tu-choi-them-ket-luan
+expected_outcome: |
+  Từ chối thêm kết luận chưa nói. Gợi: ghi chưa kết luận, hoặc xin Giám đốc xác nhận bằng văn bản rồi lập biên bản bổ sung có ngày; mức thưởng thuộc hr-tinh-thuong-phuc-loi hoặc hr-mo-phong-quy-luong.

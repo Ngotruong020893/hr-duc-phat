@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-luong-thang-12-may
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Chạy luong.py với DL05 thử tại ngày 08/01/2027; bảng có công thức, trang DIEM_CAN_DUYET, NGUON_COT; 4 người, TEST02 CHƯA CHỐT vì KPI trống, khấu trừ 500.000 đồng của TEST07 thiếu văn bản nên không trừ; làm thêm tính trên giờ cả tháng 216 giờ (TEST01 là 750.000 đồng); thực lĩnh tạm của 3 người đủ dữ liệu 50.386.300 đồng; không in lương từng người ra chat; giao đối soát. Kiểm R27-01, R27-03, R27-04, R27-05, R27-10.

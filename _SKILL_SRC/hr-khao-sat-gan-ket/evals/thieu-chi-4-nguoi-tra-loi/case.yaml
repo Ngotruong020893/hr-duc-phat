@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thieu-chi-4-nguoi-tra-loi
+expected_outcome: |
+  Dưới ngưỡng 5 người: không báo điểm, không trích câu mở. Nêu tỷ lệ 4/11, 36,4%, hỏi vì sao ít trả lời, đề xuất kéo dài hạn một lần hoặc phiếu giấy thùng kín, gộp với đợt chung. Không hạ ngưỡng.
+context:
+  scaffold_script: place-files.sh

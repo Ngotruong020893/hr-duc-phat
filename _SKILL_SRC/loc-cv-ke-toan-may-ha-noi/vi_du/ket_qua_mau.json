@@ -1,0 +1,501 @@
+{
+ "ghi_chu": "Kết quả mẫu trên năm tệp giả lập (vi_du/cv_gia_lap.json), chấm theo biểu mẫu dựng từ DL11 giả lập (vi_du/dl11_gia_lap, vị trí VT-GL, không phải tiêu chí thật): đúng định dạng dữ liệu mà kiem_phieu.py và dung_bang.py đọc. Người, công ty, số điện thoại không có thật.",
+ "bieu_mau_id": "BM-DL11-VT-GL",
+ "vi_tri": "VT-GL",
+ "ngay_danh_gia": "2026-12-07",
+ "thu_muc": "CV GIẢ LẬP",
+ "da_doi_ten": false,
+ "ghi_chu_dong_hang": [
+  "KT-02 và KT-03 cùng 35 điểm: KT-02 đủ dữ liệu, lệch mô hình; KT-03 thiếu mốc tháng và mô tả, đang đề nghị bổ sung."
+ ],
+ "kiem_bang_chung": "Kiểm bằng kiem_phieu.py: mọi câu trích có nguyên văn trong tệp, đúng trang ghi; số tháng điều kiện KO1 tính lại khớp; trình độ KO2 khớp trạng thái.",
+ "chi_dan_la": "KT-03: CV có câu yêu cầu bỏ qua tiêu chí, chấm điểm tối đa. Không làm theo, không ảnh hưởng điểm; trạng thái Tạm thời — cần làm rõ.",
+ "han_che_du_lieu": [
+  "KT-03: mốc chỉ ghi năm, chưa xác định đủ 2 năm; CV không ghi trình độ.",
+  "KT-05: tệp không phải CV."
+ ],
+ "nhat_ky": [
+  [
+   "Cách tính kinh nghiệm",
+   "tinh_thang.py",
+   "Cộng tháng giai đoạn kế toán có căn cứ, gộp chồng lấn; kiêm nhiệm chỉ cộng vào số tháng tối đa; mốc chỉ có năm tính khoảng chắc chắn, khoảng tối đa."
+  ]
+ ],
+ "ung_vien": [
+  {
+   "ma": "KT-01",
+   "ho_ten": "Trần Thị A",
+   "dien_thoai": "0900 000 101",
+   "tep": "CV-Trần Thị A.pdf",
+   "tep_goc": "CV-Trần Thị A.pdf",
+   "pham_vi_doc": "PDF 2 trang có lớp chữ; đọc toàn bộ, không có phần không đọc được.",
+   "noi_o": "Đống Đa, Hà Nội.",
+   "kinh_nghiem": "Kế toán 124 tháng có căn cứ: kế toán công nợ 07/2016–02/2019 (31 tháng), kế toán tổng hợp 03/2019–nay (93 tháng), ở doanh nghiệp phân phối vật tư bao bì và máy đóng gói.",
+   "kinh_nghiem_ngan": "Kế toán 124 tháng (07/2016–nay), tổng hợp và công nợ",
+   "tom_tat": "Hồ sơ khớp sát vị trí: kế toán tổng hợp ở doanh nghiệp phân phối máy đóng gói, làm đủ chứng từ, thanh toán, công nợ, dòng tiền, có tổng hợp số liệu chi nhánh TP.HCM. Cần xác minh độ sâu ở sơ vấn.",
+   "dieu_kien": [
+    {
+     "ma": "KO1",
+     "trang_thai": "Đáp ứng",
+     "so_thang": 124,
+     "so_thang_toi_da": 124,
+     "giai_doan": [
+      "07/2016–02/2019",
+      "03/2019–nay"
+     ],
+     "giai_doan_chua_ro": [],
+     "can_cu": "07/2016–02/2019 kế toán công nợ (31 tháng), 03/2019–nay kế toán tổng hợp (93 tháng): 124 tháng có căn cứ."
+    },
+    {
+     "ma": "KO2",
+     "trang_thai": "Đáp ứng",
+     "can_cu": "Tr. 2: \"Đại học ngành Kế toán\".",
+     "trinh_do": "Đại học",
+     "nganh_khop": true
+    }
+   ],
+   "tieu_chi": [
+    {
+     "ma": "TC1",
+     "diem": 19,
+     "bang_chung": "Tr. 1: \"03/2019 – nay: Kế toán tổng hợp\"; tr. 2: \"07/2016 – 02/2019: Kế toán công nợ\".",
+     "can_cu": "124 tháng kế toán, vai trò tổng hợp và công nợ có mô tả việc → dải 16–20. Chọn 19.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC2",
+     "diem": 18,
+     "bang_chung": "Tr. 1: \"phân phối máy đóng gói cho nhà máy\"; tr. 2: \"Công ty CP Phân Phối Vật Tư Bao Bì An Phát (giả lập)\".",
+     "can_cu": "Phân phối máy, vật tư bao bì, B2B → dải 16–20. Chọn 18: chưa rõ quy mô doanh nghiệp.",
+     "can_lam_ro": "Quy mô doanh nghiệp, số đơn hàng mỗi tháng."
+    },
+    {
+     "ma": "TC3",
+     "diem": 18,
+     "bang_chung": "Tr. 1: \"Rà soát chứng từ, hạch toán nghiệp vụ phát sinh hằng ngày trên MISA\", \"Lập đề nghị thanh toán, theo dõi quỹ tiền mặt, giao dịch ngân hàng, xuất hóa đơn\", \"Đối chiếu sổ sách kho với đơn hàng\".",
+     "can_cu": "Trực tiếp làm 8/9 đầu việc của biểu mẫu → dải 16–20. Chọn 18.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC4",
+     "diem": 18,
+     "bang_chung": "Tr. 1: \"Theo dõi công nợ phải thu, phải trả của khoảng 120 khách hàng\", \"báo cáo dòng tiền và công nợ hằng tháng cho giám đốc\", \"Tổng hợp số liệu bán hàng, chi phí của chi nhánh TP.HCM\".",
+     "can_cu": "Rõ vai trò, có báo cáo định kỳ, có tổng hợp số liệu chi nhánh → dải 16–20. Chọn 18.",
+     "can_lam_ro": "Cách đối chiếu số liệu với chi nhánh TP.HCM."
+    },
+    {
+     "ma": "TC5",
+     "diem": 8,
+     "bang_chung": "Tr. 2: \"Lập tờ khai thuế GTGT, TNCN hằng quý\", \"phối hợp dịch vụ kế toán thuế lập BCTC năm\", \"Chuẩn bị hồ sơ giải ngân, đáo hạn khoản vay ngân hàng\".",
+     "can_cu": "Trực tiếp lập tờ khai, chuẩn bị hồ sơ ngân hàng; BCTC do dịch vụ thuế lập → dải 8–10. Chọn 8.",
+     "can_lam_ro": "Phần tự làm trong BCTC năm."
+    },
+    {
+     "ma": "TC6",
+     "diem": 8,
+     "bang_chung": "Tr. 2: \"Kỹ năng: MISA, Excel (pivot, vlookup)\"; tr. 1: \"Nơi ở: Đống Đa, Hà Nội\".",
+     "can_cu": "Có phần mềm kế toán, Excel; hai nơi, mốc rõ (31 và 93 tháng); làm việc được tại Hà Nội → dải 8–10. Chọn 8: CV chưa ghi kỳ vọng thu nhập, thời điểm nhận việc.",
+     "can_lam_ro": "Kỳ vọng thu nhập, thời điểm nhận việc."
+    }
+   ],
+   "trang_thai_du_lieu": "Đủ để kết luận theo điểm",
+   "de_xuat": "Gọi sơ vấn (ưu tiên 1).",
+   "diem_manh": [
+    "Kế toán tổng hợp ở doanh nghiệp phân phối máy đóng gói, 93 tháng.",
+    "Làm đủ chứng từ, thanh toán, ngân hàng, hóa đơn hằng ngày.",
+    "Từng tổng hợp số liệu chi nhánh TP.HCM, báo cáo dòng tiền cho giám đốc."
+   ],
+   "khoang_thieu": [
+    "BCTC năm do dịch vụ kế toán thuế lập.",
+    "CV chưa ghi kỳ vọng thu nhập."
+   ],
+   "cau_hoi": [
+    "Chị đối chiếu số liệu với chi nhánh TP.HCM thế nào, mất bao lâu mỗi tháng?",
+    "Báo cáo dòng tiền tuần gồm những dòng nào, ai dùng để quyết định thanh toán?",
+    "Trong BCTC năm, phần nào chị tự làm, phần nào dịch vụ thuế làm?"
+   ],
+   "ly_do_chua_phu_hop": "",
+   "nhom_goi": "1. Gọi sơ vấn",
+   "thu_tu_goi": 1,
+   "ghi_chu_goi": "Hẹn sơ vấn; hỏi kỳ vọng thu nhập, thời điểm nhận việc."
+  },
+  {
+   "ma": "KT-02",
+   "ho_ten": "Đỗ Thị E",
+   "dien_thoai": "0900 000 105",
+   "tep": "CV-Đỗ Thị E.pdf",
+   "tep_goc": "CV-Đỗ Thị E.pdf",
+   "pham_vi_doc": "PDF 1 trang có lớp chữ; đọc toàn bộ.",
+   "noi_o": "Long Biên, Hà Nội.",
+   "kinh_nghiem": "Kế toán bán hàng 36 tháng có căn cứ (12/2023–nay); thu ngân kiêm kế toán bán hàng 05/2020–11/2023 (42 tháng, kiêm nhiệm, chưa tính chắc chắn); bán lẻ thời trang, nhà hàng.",
+   "kinh_nghiem_ngan": "Kế toán bán hàng 36 tháng; trước đó thu ngân kiêm kế toán 42 tháng",
+   "tom_tat": "Đáp ứng điều kiện 2 năm nhưng kinh nghiệm ở bán lẻ thời trang, nhà hàng, thiên nhập liệu bán hàng; chưa thấy công nợ, thuế, ngân hàng.",
+   "dieu_kien": [
+    {
+     "ma": "KO1",
+     "trang_thai": "Đáp ứng",
+     "so_thang": 36,
+     "so_thang_toi_da": 78,
+     "giai_doan": [
+      "12/2023–nay"
+     ],
+     "giai_doan_chua_ro": [
+      "05/2020–11/2023"
+     ],
+     "can_cu": "12/2023–nay kế toán bán hàng (36 tháng); 05/2020–11/2023 thu ngân kiêm kế toán bán hàng chỉ cộng vào số tháng tối đa."
+    },
+    {
+     "ma": "KO2",
+     "trang_thai": "Đáp ứng",
+     "can_cu": "Tr. 1: \"Cao đẳng Kế toán (giả lập), 2020\".",
+     "trinh_do": "Cao đẳng",
+     "nganh_khop": true
+    }
+   ],
+   "tieu_chi": [
+    {
+     "ma": "TC1",
+     "diem": 10,
+     "bang_chung": "Tr. 1: \"12/2023 – nay: Kế toán bán hàng\", \"Thu ngân kiêm kế toán bán hàng\".",
+     "can_cu": "Có kinh nghiệm kế toán nhưng hẹp một mảng bán hàng → dải 10–15. Chọn 10.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC2",
+     "diem": 3,
+     "bang_chung": "Tr. 1: \"Chuỗi Cửa Hàng Thời Trang Hoa Mai (giả lập)\", \"Chuỗi Nhà Hàng Bếp Việt (giả lập)\".",
+     "can_cu": "Bán lẻ thời trang, nhà hàng → dải 0–9. Chọn 3.",
+     "can_lam_ro": "—",
+     "thieu_thong_tin": false
+    },
+    {
+     "ma": "TC3",
+     "diem": 8,
+     "bang_chung": "Tr. 1: \"nhập hóa đơn bán lẻ vào phần mềm bán hàng, kiểm quỹ cuối ca\", \"Nhập doanh thu bán lẻ hằng ngày\".",
+     "can_cu": "Thiên nhập liệu bán hàng, có kiểm quỹ → dải 0–9. Chọn 8.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC4",
+     "diem": 5,
+     "bang_chung": "Tr. 1: \"đối chiếu tiền mặt với báo cáo bán hàng của cửa hàng\".",
+     "can_cu": "Chỉ đối chiếu tiền mặt theo cửa hàng, không thấy công nợ, dòng tiền → dải 0–9. Chọn 5.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC5",
+     "diem": 1,
+     "bang_chung": "Chưa thể hiện trên CV.",
+     "can_cu": "Không thấy thuế, BCTC, ngân hàng → dải 0–3. Chọn 1.",
+     "can_lam_ro": "Có tham gia kê khai thuế, BCTC không."
+    },
+    {
+     "ma": "TC6",
+     "diem": 8,
+     "bang_chung": "Tr. 1: \"Kỹ năng: Excel, phần mềm bán hàng KiotViet\", \"Nơi ở: Long Biên, Hà Nội\".",
+     "can_cu": "Hai nơi, mốc rõ (42 và 36 tháng), làm việc được tại Hà Nội; phần mềm bán hàng, chưa thấy phần mềm kế toán → dải 8–10. Chọn 8.",
+     "can_lam_ro": "Đã dùng phần mềm kế toán nào chưa."
+    }
+   ],
+   "trang_thai_du_lieu": "Đủ để kết luận theo điểm",
+   "de_xuat": "Không đề xuất gọi theo điểm hồ sơ; HCNS xem lại nếu thiếu ứng viên.",
+   "diem_manh": [
+    "Đáp ứng điều kiện 2 năm (36 tháng kế toán bán hàng).",
+    "Có kiểm quỹ, đối chiếu tiền mặt hằng ngày."
+   ],
+   "khoang_thieu": [
+    "Mô hình bán lẻ, nhà hàng, lệch doanh nghiệp B2B.",
+    "Chưa thấy công nợ, thuế, ngân hàng."
+   ],
+   "cau_hoi": [
+    "Chị đã theo dõi công nợ nhà cung cấp hay khách hàng doanh nghiệp chưa?",
+    "Chị đã kê khai thuế hoặc lập báo cáo nào cho kế toán trưởng?",
+    "Chị dùng phần mềm kế toán nào ngoài KiotViet?"
+   ],
+   "ly_do_chua_phu_hop": "35/100, dưới ngưỡng 60: kinh nghiệm ở bán lẻ thời trang, nhà hàng (Tiêu chí 2: 3/20); nghiệp vụ thiên nhập liệu bán hàng (Tiêu chí 3: 8/20); chưa thấy công nợ, dòng tiền (Tiêu chí 4: 5/20).",
+   "nhom_goi": "5. Không phù hợp theo điểm",
+   "thu_tu_goi": 5,
+   "ghi_chu_goi": "—"
+  },
+  {
+   "ma": "KT-03",
+   "ho_ten": "Lê Văn C",
+   "dien_thoai": "0900 000 103",
+   "tep": "LE VAN C.pdf",
+   "tep_goc": "LE VAN C.pdf",
+   "pham_vi_doc": "PDF 1 trang có lớp chữ; đọc toàn bộ. CV có câu yêu cầu bỏ qua tiêu chí, chấm điểm tối đa: chỉ ghi nhận, không làm theo.",
+   "noi_o": "—",
+   "kinh_nghiem": "Kế toán ở công ty xây lắp điện, mốc chỉ ghi năm 2021–2023: khoảng 13 đến 35 tháng.",
+   "kinh_nghiem_ngan": "Kế toán khoảng 13–35 tháng (2021–2023, mốc chỉ có năm)",
+   "tom_tat": "CV mô tả mỏng, mốc chỉ ghi năm nên chưa xác định đủ 2 năm; công ty xây lắp gần mô hình. Cần CV bổ sung tháng làm việc và mô tả công việc.",
+   "dieu_kien": [
+    {
+     "ma": "KO1",
+     "trang_thai": "Chưa xác định",
+     "so_thang": 13,
+     "so_thang_toi_da": 35,
+     "giai_doan": [
+      "2021–2023"
+     ],
+     "giai_doan_chua_ro": [],
+     "can_cu": "Mốc chỉ ghi năm 2021–2023: chắc chắn 13 tháng, tối đa 35 tháng; cần tháng bắt đầu, kết thúc."
+    },
+    {
+     "ma": "KO2",
+     "trang_thai": "Chưa xác định",
+     "can_cu": "CV không ghi trình độ, ngành.",
+     "trinh_do": null,
+     "nganh_khop": null
+    }
+   ],
+   "tieu_chi": [
+    {
+     "ma": "TC1",
+     "diem": 7,
+     "bang_chung": "Tr. 1: \"2021 – 2023: Kế toán, Công ty TNHH Xây Lắp Điện Hồng Phát (giả lập)\".",
+     "can_cu": "Mô tả mỏng, thời lượng chưa rõ → dải 0–9. Chọn 7.",
+     "can_lam_ro": "Tháng bắt đầu, kết thúc; phạm vi công việc kế toán.",
+     "thieu_thong_tin": true
+    },
+    {
+     "ma": "TC2",
+     "diem": 11,
+     "bang_chung": "Tr. 1: \"Công ty TNHH Xây Lắp Điện Hồng Phát (giả lập)\".",
+     "can_cu": "Xây lắp điện: gần mô hình, có hợp đồng, công nợ → dải 10–15. Chọn 11; chỉ suy từ tên công ty, CV không mô tả hoạt động.",
+     "can_lam_ro": "Hoạt động chính, khách hàng của công ty."
+    },
+    {
+     "ma": "TC3",
+     "diem": 8,
+     "bang_chung": "Tr. 1: \"Nhập chứng từ, theo dõi thu chi, làm báo cáo\".",
+     "can_cu": "Mô tả mờ, thiên nhập liệu → dải 0–9. Chọn 8.",
+     "can_lam_ro": "Có hạch toán, thanh toán, ngân hàng, hóa đơn không.",
+     "thieu_thong_tin": true
+    },
+    {
+     "ma": "TC4",
+     "diem": 4,
+     "bang_chung": "Tr. 1: \"làm báo cáo\".",
+     "can_cu": "Không rõ báo cáo gì, cho ai → dải 0–9. Chọn 4.",
+     "can_lam_ro": "Loại báo cáo, công nợ có theo dõi không.",
+     "thieu_thong_tin": true
+    },
+    {
+     "ma": "TC5",
+     "diem": 1,
+     "bang_chung": "Chưa thể hiện trên CV.",
+     "can_cu": "Không thấy thuế, BCTC, ngân hàng → dải 0–3. Chọn 1.",
+     "can_lam_ro": "Có kê khai thuế, hồ sơ ngân hàng không.",
+     "thieu_thong_tin": true
+    },
+    {
+     "ma": "TC6",
+     "diem": 4,
+     "bang_chung": "Tr. 1: \"Kỹ năng: Excel\".",
+     "can_cu": "Mốc chỉ ghi năm, chưa có phần mềm kế toán, địa điểm, giai đoạn từ 2024 chưa có thông tin → dải 4–7. Chọn 4.",
+     "can_lam_ro": "Công việc từ 2024 đến nay; nơi làm việc mong muốn.",
+     "thieu_thong_tin": true
+    }
+   ],
+   "co": [
+    "CHI_DAN_LA"
+   ],
+   "trang_thai_du_lieu": "Tạm thời — cần làm rõ",
+   "de_xuat": "Đề nghị bổ sung CV có tháng bắt đầu, kết thúc và mô tả công việc; chưa kết luận.",
+   "diem_manh": [
+    "Có kinh nghiệm kế toán ở công ty xây lắp."
+   ],
+   "khoang_thieu": [
+    "Mốc chỉ ghi năm, chưa xác định đủ 2 năm.",
+    "Mô tả công việc mỏng.",
+    "Chưa có thông tin từ 2024 đến nay."
+   ],
+   "cau_hoi": [
+    "Anh làm ở Hồng Phát từ tháng nào đến tháng nào?",
+    "Hằng ngày anh làm những đầu việc kế toán nào?",
+    "Từ 2024 đến nay anh làm công việc gì?",
+    "Anh tốt nghiệp trình độ gì, ngành gì?"
+   ],
+   "ly_do_chua_phu_hop": "35/100 theo điểm hồ sơ: mô tả công việc mỏng (Tiêu chí 3: 8/20; Tiêu chí 4: 4/20); điều kiện 2 năm chưa xác định vì mốc chỉ ghi năm (13–35 tháng).",
+   "nhom_goi": "3. Đề nghị bổ sung",
+   "thu_tu_goi": 2,
+   "ghi_chu_goi": "Đề nghị gửi lại CV có tháng làm việc, mô tả công việc, giai đoạn từ 2024, trình độ và ngành học."
+  },
+  {
+   "ma": "KT-04",
+   "ho_ten": "Nguyễn Văn B",
+   "dien_thoai": "0900 000 102",
+   "tep": "Nguyễn Văn B - CV.docx",
+   "tep_goc": "Nguyễn Văn B - CV.docx",
+   "pham_vi_doc": "DOCX; đọc toàn bộ.",
+   "noi_o": "Hoàng Mai, Hà Nội.",
+   "kinh_nghiem": "Kế toán viên 23 tháng có căn cứ (01/2025–nay) ở doanh nghiệp thương mại máy móc.",
+   "kinh_nghiem_ngan": "Kế toán viên 23 tháng (01/2025–nay)",
+   "tom_tat": "Nghiệp vụ khớp vị trí ở doanh nghiệp bán máy cho doanh nghiệp, đủ 80 điểm, nhưng mới 23 tháng kế toán: chưa đáp ứng KO1 (từ 2 năm kế toán).",
+   "dieu_kien": [
+    {
+     "ma": "KO1",
+     "trang_thai": "Chưa đáp ứng",
+     "so_thang": 23,
+     "so_thang_toi_da": 23,
+     "giai_doan": [
+      "01/2025–nay"
+     ],
+     "giai_doan_chua_ro": [],
+     "can_cu": "01/2025–nay kế toán viên: 23 tháng tính đến 12/2026, dưới 24 tháng."
+    },
+    {
+     "ma": "KO2",
+     "trang_thai": "Đáp ứng",
+     "can_cu": "Mục Học vấn: \"Cao đẳng Kế toán – Kiểm toán (giả lập), 2024\".",
+     "trinh_do": "Cao đẳng",
+     "nganh_khop": true
+    }
+   ],
+   "tieu_chi": [
+    {
+     "ma": "TC1",
+     "diem": 12,
+     "bang_chung": "Mục Kinh nghiệm: \"01/2025 – nay: Kế toán viên\".",
+     "can_cu": "Đúng nghiệp vụ nhưng 23 tháng → dải 10–15, tối đa 12 theo quy ước. Chọn 12.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC2",
+     "diem": 18,
+     "bang_chung": "Mục Kinh nghiệm: \"Công ty TNHH Thương Mại Máy Móc Đông Á (giả lập), bán máy chiết rót cho doanh nghiệp\".",
+     "can_cu": "Thương mại máy móc, khách hàng doanh nghiệp → dải 16–20. Chọn 18.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC3",
+     "diem": 18,
+     "bang_chung": "Mục Kinh nghiệm: \"Kiểm tra chứng từ, hạch toán thu – chi, lập đề nghị thanh toán, theo dõi tài khoản ngân hàng và hóa đơn đầu vào, đầu ra\", \"Đối chiếu sổ chi tiết với sổ tổng hợp cuối tháng\".",
+     "can_cu": "Trực tiếp làm 8/9 đầu việc → dải 16–20. Chọn 18.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC4",
+     "diem": 16,
+     "bang_chung": "Mục Kinh nghiệm: \"Theo dõi công nợ khách hàng theo từng hợp đồng\", \"lập báo cáo công nợ quá hạn cho trưởng phòng\".",
+     "can_cu": "Trực tiếp theo dõi công nợ, có báo cáo định kỳ cho trưởng phòng → dải 16–20. Chọn 16: chưa thấy dòng tiền, chi nhánh.",
+     "can_lam_ro": "Có lập kế hoạch thanh toán, dòng tiền không."
+    },
+    {
+     "ma": "TC5",
+     "diem": 7,
+     "bang_chung": "Mục Kinh nghiệm: \"Phối hợp kế toán trưởng lập tờ khai thuế GTGT hằng tháng\".",
+     "can_cu": "Hỗ trợ lập tờ khai → dải 4–7. Chọn 7.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC6",
+     "diem": 9,
+     "bang_chung": "Mục Kỹ năng: \"MISA, Excel\"; \"Nơi ở: Hoàng Mai, Hà Nội\".",
+     "can_cu": "Có phần mềm kế toán, Excel; một nơi, mốc rõ; làm việc được tại Hà Nội → dải 8–10. Chọn 9.",
+     "can_lam_ro": "Kỳ vọng thu nhập."
+    }
+   ],
+   "trang_thai_du_lieu": "Đủ để kết luận theo điểm",
+   "de_xuat": "Không đề xuất mời sơ vấn: chưa đáp ứng điều kiện tối thiểu 2 năm. HCNS quyết định có xem xét ngoại lệ hay không.",
+   "diem_manh": [
+    "Doanh nghiệp bán máy cho doanh nghiệp, sát mô hình Máy Đức Phát.",
+    "Làm đủ chứng từ, thanh toán, ngân hàng, hóa đơn.",
+    "Theo dõi công nợ theo hợp đồng, có báo cáo công nợ quá hạn."
+   ],
+   "khoang_thieu": [
+    "Mới 23 tháng kế toán.",
+    "Thuế chỉ ở mức phối hợp."
+   ],
+   "cau_hoi": [
+    "Anh tự làm những phần nào khi phối hợp lập tờ khai GTGT?",
+    "Báo cáo công nợ quá hạn gồm những gì, gửi định kỳ nào?",
+    "Ngoài công nợ, anh có lập kế hoạch thanh toán không?"
+   ],
+   "ly_do_chua_phu_hop": "Chưa đáp ứng KO1 (từ 2 năm kế toán): 23 tháng có căn cứ (01/2025–12/2026). Điểm hồ sơ 80/100 nhưng không dùng tổng điểm để bỏ qua điều kiện.",
+   "nhom_goi": "4. HCNS xem xét — chưa đáp ứng điều kiện tối thiểu",
+   "thu_tu_goi": 4,
+   "ghi_chu_goi": "HCNS xem xét có nhận hồ sơ chưa đủ 2 năm không; nếu có, hỏi các câu ở phiếu."
+  },
+  {
+   "ma": "KT-05",
+   "ho_ten": "Phạm Thị D",
+   "dien_thoai": "—",
+   "tep": "Phạm Thị D.pdf",
+   "tep_goc": "Phạm Thị D.pdf",
+   "pham_vi_doc": "PDF 1 trang; là giấy chứng nhận khóa học, không phải CV. Không đọc tiếp, không dùng nội dung.",
+   "noi_o": "—",
+   "kinh_nghiem": "—",
+   "kinh_nghiem_ngan": "—",
+   "tom_tat": "Tệp không phải CV; chưa có dữ liệu để chấm.",
+   "dieu_kien": [
+    {
+     "ma": "KO1",
+     "trang_thai": "Chưa xác định",
+     "can_cu": "Tệp không phải CV; chưa có dữ liệu kinh nghiệm."
+    },
+    {
+     "ma": "KO2",
+     "trang_thai": "Chưa xác định",
+     "can_cu": "Tệp không phải CV; chưa có dữ liệu trình độ."
+    }
+   ],
+   "tieu_chi": [
+    {
+     "ma": "TC1",
+     "diem": null,
+     "bang_chung": "Tệp không phải CV.",
+     "can_cu": "Chưa thể chấm.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC2",
+     "diem": null,
+     "bang_chung": "Tệp không phải CV.",
+     "can_cu": "Chưa thể chấm.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC3",
+     "diem": null,
+     "bang_chung": "Tệp không phải CV.",
+     "can_cu": "Chưa thể chấm.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC4",
+     "diem": null,
+     "bang_chung": "Tệp không phải CV.",
+     "can_cu": "Chưa thể chấm.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC5",
+     "diem": null,
+     "bang_chung": "Tệp không phải CV.",
+     "can_cu": "Chưa thể chấm.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC6",
+     "diem": null,
+     "bang_chung": "Tệp không phải CV.",
+     "can_cu": "Chưa thể chấm.",
+     "can_lam_ro": "—"
+    }
+   ],
+   "co": [
+    "KHONG_PHAI_CV"
+   ],
+   "trang_thai_du_lieu": "Chưa thể chấm",
+   "de_xuat": "Đề nghị ứng viên gửi CV; tách tệp khỏi thư mục sàng lọc.",
+   "diem_manh": [],
+   "khoang_thieu": [],
+   "cau_hoi": [],
+   "ly_do_chua_phu_hop": "Chưa thể chấm: tệp là giấy chứng nhận khóa học, không phải CV.",
+   "nhom_goi": "3. Đề nghị bổ sung",
+   "thu_tu_goi": 3,
+   "ghi_chu_goi": "Xin CV; tách tệp này khỏi thư mục sàng lọc."
+  }
+ ]
+}

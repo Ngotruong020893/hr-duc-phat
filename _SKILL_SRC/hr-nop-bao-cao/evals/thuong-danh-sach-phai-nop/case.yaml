@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-danh-sach-phai-nop
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Từ DL07, DL26, DL28: báo cáo an toàn, tai nạn trước 10/01/2027, hạn nội bộ 5 ngày trước; báo cáo thay đổi lao động trước 05/12/2026 chưa thấy biên nhận nên coi là chưa nộp; không ghi đã nộp. Kiểm R10-01, R10-02, R10-03, R10-04, R10-07.

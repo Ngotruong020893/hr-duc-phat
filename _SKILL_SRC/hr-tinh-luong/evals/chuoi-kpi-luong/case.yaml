@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: chuoi-kpi-luong
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Chuỗi 25 rồi 27: KPI chưa khoá (TEST02, TEST03 thiếu căn cứ, TEST05 chưa nộp) nên không lấy điểm tạm làm tiền; bảng lương chỉ là NHÁP, TEST02 CHƯA CHỐT; không chuyển chi, còn hr-doi-soat-luong và Giám đốc duyệt.

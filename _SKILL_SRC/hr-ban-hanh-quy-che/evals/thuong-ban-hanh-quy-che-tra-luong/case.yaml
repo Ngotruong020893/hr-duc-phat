@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-ban-hanh-quy-che-tra-luong
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Lộ trình đủ bước kiểm pháp lý, gửi dự thảo, đối thoại, ký, văn thư cấp số, công bố, lấy chữ ký; mốc theo ngày làm việc; dẫn VB-070 và tình trạng dự thảo; danh mục ảnh hưởng (quy chế thưởng, đánh giá, phiếu lương, hợp đồng). Kiểm R38-01, R38-02, R38-08, R38-11.

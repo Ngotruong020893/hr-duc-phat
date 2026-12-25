@@ -1,0 +1,89 @@
+{
+ "dat": {
+  "payload": {
+   "buoc": "B1",
+   "yeu_cau_ref": "YC-vidu01",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-lap-ke-hoach-dao-tao"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "result": {
+   "buoc": "B1",
+   "ket_luan": "Đã lập kế hoạch một khóa, chi phí bình quân tối đa 500.000 đồng một người.",
+   "ban_nhap": [
+    {
+     "ten": "Kế hoạch đào tạo tháng 01/2027",
+     "loai": "kế hoạch",
+     "noi_dung": "# KẾ HOẠCH ĐÀO TẠO THÁNG 01/2027 (NHÁP)\n- Khóa: an toàn khi vận hành máy đóng gói.\n- Người học: 8 kỹ thuật viên.\n- Số buổi đề xuất: 2 buổi.\n- Ngân sách tối đa: 4.000.000 đồng, bình quân 500.000 đồng mỗi người.\n- Kết quả đo: từng người tự khóa nguồn máy đúng thứ tự khi thực hành."
+    }
+   ],
+   "du_kien": [
+    {
+     "gia_tri": "8 kỹ thuật viên",
+     "nguon": "YC-vidu01#p1",
+     "trich": "đào tạo an toàn máy đóng gói cho 8 kỹ thuật viên"
+    },
+    {
+     "gia_tri": "Ngân sách",
+     "nguon": "YC-vidu01#p1",
+     "trich": "ngân sách tối đa 4.000.000 đồng"
+    }
+   ],
+   "phep_tinh": [
+    {
+     "ten": "Bình quân một người",
+     "bieu_thuc": "4000000/8",
+     "ket_qua": "500.000"
+    }
+   ],
+   "de_xuat": [
+    {
+     "gia_tri": "2 buổi",
+     "ly_do": "Một buổi lý thuyết, một buổi thực hành"
+    }
+   ],
+   "con_thieu": [],
+   "can_quyet": [
+    {
+     "viec": "Duyệt kế hoạch và ngân sách",
+     "ai": "Giám đốc",
+     "phuong_an": [],
+     "de_xuat": ""
+    }
+   ],
+   "tu_kiem": [
+    {
+     "muc": "Khóa học có kết quả đo được",
+     "dat": true,
+     "ghi_chu": ""
+    }
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "buoc": "B1",
+   "tai_lieu_refs": [],
+   "buoc_truoc_refs": [],
+   "skill": [
+    "hr-lap-ke-hoach-dao-tao"
+   ],
+   "co_ban_nhap": true,
+   "ngay_lam": "2027-01-04"
+  },
+  "vi_sao": "không có lời giao việc"
+ },
+ "ca": {
+  "luong": "07C",
+  "buoc": "B1",
+  "don_vi": "MAY-HN",
+  "doi_tuong": "Dữ liệu bịa",
+  "ky": "",
+  "yeu_cau": "Lập kế hoạch đào tạo an toàn máy đóng gói cho 8 kỹ thuật viên, ngân sách tối đa 4.000.000 đồng, học trong tháng 01/2027.",
+  "truoc": {}
+ }
+}

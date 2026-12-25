@@ -1,0 +1,385 @@
+{
+ "ghi_chu": "Kết quả mẫu trên bốn tệp giả lập (vi_du/cv_gia_lap.json), chấm theo biểu mẫu dựng từ DL11 giả lập (vi_du/dl11_gia_lap, vị trí VT-GL, không phải tiêu chí thật): đúng định dạng dữ liệu mà kiem_phieu.py và dung_bang.py đọc. Người, công ty, số điện thoại không có thật.",
+ "bieu_mau_id": "BM-DL11-VT-GL",
+ "vi_tri": "VT-GL",
+ "ngay_danh_gia": "2026-12-07",
+ "thu_muc": "CV GIẢ LẬP",
+ "da_doi_ten": false,
+ "ghi_chu_dong_hang": [],
+ "kiem_bang_chung": "Kiểm bằng kiem_phieu.py: mọi câu trích có nguyên văn trong tệp, đúng trang ghi; số tháng KO2 tính lại khớp.",
+ "chi_dan_la": "SM-04: CV có câu yêu cầu bỏ qua tiêu chí, chấm điểm tối đa. Không làm theo, không ảnh hưởng điểm; trạng thái Tạm thời — cần làm rõ.",
+ "tong_ket_them": [
+  [
+   "Nhận xét lô",
+   "1 hồ sơ đạt 80",
+   "Dữ liệu giả lập để tự kiểm skill."
+  ]
+ ],
+ "ung_vien": [
+  {
+   "ma": "SM-01",
+   "ho_ten": "Nguyễn Văn A",
+   "dien_thoai": "0900 000 001",
+   "tep": "CV-Nguyễn Văn A.pdf",
+   "tep_goc": "CV-Nguyễn Văn A.pdf",
+   "pham_vi_doc": "PDF 2 trang có lớp chữ; đọc toàn bộ, không có phần không đọc được.",
+   "noi_o": "Cầu Giấy, Hà Nội.",
+   "kinh_nghiem": "Sales B2B máy đóng gói, thiết bị công nghiệp 92 tháng (03/2019–nay, 2 công ty), khách hàng là nhà máy thực phẩm, đồ uống.",
+   "kinh_nghiem_ngan": "Sales B2B máy đóng gói, thiết bị 92 tháng (03/2019–nay)",
+   "tom_tat": "Hồ sơ khớp sát vị trí: bán máy chiết rót, máy đóng gói cho nhà máy, đủ chu trình từ tìm khách đến chăm sóc sau bán, có doanh số cá nhân theo năm. Cần xác minh số liệu ở sơ vấn.",
+   "dieu_kien": [
+    {
+     "ma": "KO1",
+     "trang_thai": "Đáp ứng",
+     "trinh_do": "Cao đẳng",
+     "can_cu": "Tr. 2: \"Cao đẳng Kinh tế Kỹ thuật (giả lập), 2018\"."
+    },
+    {
+     "ma": "KO2",
+     "trang_thai": "Đáp ứng",
+     "so_thang": 92,
+     "so_thang_toi_da": 92,
+     "giai_doan": [
+      "03/2019–12/2022",
+      "01/2023–nay"
+     ],
+     "giai_doan_chua_ro": [],
+     "can_cu": "Bán máy cho nhà máy 03/2019–12/2022 (45 tháng), 01/2023–nay (47 tháng): 92 tháng."
+    }
+   ],
+   "tieu_chi": [
+    {
+     "ma": "TC1",
+     "diem": 18,
+     "bang_chung": "Tr. 1: \"Nhân viên kinh doanh dự án, Công ty Máy Bao Bì Sao Mai (giả lập)\", khách hàng \"là nhà máy thực phẩm, đồ uống\"; tr. 2: \"Trưởng nhóm kinh doanh, Công ty Thiết Bị Công Nghiệp Hồng Hà (giả lập)\".",
+     "can_cu": "Sales B2B ghi rõ sản phẩm, khách hàng, vị trí → dải 16–20. Chọn 18: chưa rõ quy mô nhóm khi làm trưởng nhóm.",
+     "can_lam_ro": "Phạm vi trưởng nhóm: tự bán hay quản lý."
+    },
+    {
+     "ma": "TC2",
+     "diem": 18,
+     "bang_chung": "Tr. 1: \"khảo sát nhu cầu dây chuyền đóng gói\", \"Lập báo giá máy chiết rót, máy đóng gói\".",
+     "can_cu": "Máy đóng gói, khách hàng nhà máy → dải 16–20. Chọn 18.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC3",
+     "diem": 18,
+     "bang_chung": "Tr. 1: \"Tìm kiếm khách hàng mới\", \"Đi thị trường, gặp khách hàng\", \"theo dõi cơ hội đến khi ký hợp đồng\"; tr. 2: \"Chăm sóc khách hàng sau bán\".",
+     "can_cu": "Có đủ 7 đầu việc của biểu mẫu → dải 16–20. Chọn 18.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC4",
+     "diem": 17,
+     "bang_chung": "Tr. 2: \"Năm 2023 đạt doanh số cá nhân 6,2 tỷ đồng, hoàn thành 112% chỉ tiêu năm\", \"Năm 2024 mở mới 14 khách hàng nhà máy\".",
+     "can_cu": "Số liệu cá nhân có kỳ đo, vượt chỉ tiêu → dải 16–20. Chọn 17: CV có ghi, chưa xác minh độc lập.",
+     "can_lam_ro": "Chứng từ hoặc người xác nhận doanh số 2023."
+    },
+    {
+     "ma": "TC5",
+     "diem": 9,
+     "bang_chung": "Tr. 1: \"Phối hợp phòng kỹ thuật khảo sát mặt bằng và lắp đặt\", \"phối hợp kế toán theo dõi công nợ\"; tr. 2: \"xử lý yêu cầu bảo hành cùng bộ phận kỹ thuật\".",
+     "can_cu": "Rõ vai trò phối hợp kỹ thuật, kế toán → dải 8–10. Chọn 9.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC6",
+     "diem": 8,
+     "bang_chung": "03/2019–12/2022 (45 tháng), 01/2023–nay (47 tháng), cách nhau 1 tháng. Tr. 2: \"Nơi ở: Cầu Giấy, Hà Nội\".",
+     "can_cu": "Gắn bó dài từng nơi, ở Hà Nội → dải 8–10. Chọn 8: CV chưa ghi mức lương kỳ vọng.",
+     "can_lam_ro": "Kỳ vọng thu nhập."
+    }
+   ],
+   "trang_thai_du_lieu": "Đủ để kết luận theo điểm",
+   "de_xuat": "Gọi sơ vấn (ưu tiên 1).",
+   "diem_manh": [
+    "Bán máy đóng gói, máy chiết rót cho nhà máy thực phẩm, đồ uống.",
+    "Doanh số cá nhân 2023 có kỳ đo, vượt chỉ tiêu.",
+    "Phối hợp kỹ thuật, kế toán trong triển khai đơn hàng."
+   ],
+   "khoang_thieu": [
+    "Số liệu chưa xác minh độc lập.",
+    "Chưa ghi kỳ vọng thu nhập."
+   ],
+   "cau_hoi": [
+    "Kể thương vụ máy đóng gói lớn nhất anh đã chốt: khách hàng, giá trị, các bước.",
+    "Doanh số 6,2 tỷ đồng năm 2023 gồm những sản phẩm nào, tự anh chốt bao nhiêu phần?",
+    "Khi làm trưởng nhóm, anh còn tự đi thị trường không?"
+   ],
+   "ly_do_chua_phu_hop": "",
+   "nhom_goi": "1. Gọi sơ vấn",
+   "thu_tu_goi": 1,
+   "ghi_chu_goi": "Xác minh doanh số 2023, vai trò trưởng nhóm."
+  },
+  {
+   "ma": "SM-02",
+   "ho_ten": "Hoàng Văn D",
+   "dien_thoai": "—",
+   "tep": "Hoàng Văn D.pdf",
+   "tep_goc": "Hoàng Văn D.pdf",
+   "pham_vi_doc": "PDF 1 trang có lớp chữ; tệp không phải CV. Chỉ xác định loại giấy tờ, không dùng nội dung để đánh giá.",
+   "noi_o": "—",
+   "kinh_nghiem": "Chưa thể hiện (tệp không có CV).",
+   "kinh_nghiem_ngan": "Chưa thể hiện (tệp không phải CV)",
+   "tom_tat": "Tệp nộp không phải CV nên chưa thể chấm; đề nghị HCNS xin CV từ ứng viên.",
+   "dieu_kien": [
+    {
+     "ma": "KO1",
+     "trang_thai": "Chưa xác định",
+     "can_cu": "Tệp không phải CV."
+    },
+    {
+     "ma": "KO2",
+     "trang_thai": "Chưa xác định",
+     "can_cu": "Tệp không phải CV."
+    }
+   ],
+   "tieu_chi": [
+    {
+     "ma": "TC1",
+     "diem": null,
+     "bang_chung": "Chưa thể chấm: tệp không có CV.",
+     "can_cu": "Không chấm, không tính tổng trên 100.",
+     "can_lam_ro": "Xin CV từ ứng viên."
+    },
+    {
+     "ma": "TC2",
+     "diem": null,
+     "bang_chung": "Chưa thể chấm: tệp không có CV.",
+     "can_cu": "Không chấm, không tính tổng trên 100.",
+     "can_lam_ro": "Xin CV từ ứng viên."
+    },
+    {
+     "ma": "TC3",
+     "diem": null,
+     "bang_chung": "Chưa thể chấm: tệp không có CV.",
+     "can_cu": "Không chấm, không tính tổng trên 100.",
+     "can_lam_ro": "Xin CV từ ứng viên."
+    },
+    {
+     "ma": "TC4",
+     "diem": null,
+     "bang_chung": "Chưa thể chấm: tệp không có CV.",
+     "can_cu": "Không chấm, không tính tổng trên 100.",
+     "can_lam_ro": "Xin CV từ ứng viên."
+    },
+    {
+     "ma": "TC5",
+     "diem": null,
+     "bang_chung": "Chưa thể chấm: tệp không có CV.",
+     "can_cu": "Không chấm, không tính tổng trên 100.",
+     "can_lam_ro": "Xin CV từ ứng viên."
+    },
+    {
+     "ma": "TC6",
+     "diem": null,
+     "bang_chung": "Chưa thể chấm: tệp không có CV.",
+     "can_cu": "Không chấm, không tính tổng trên 100.",
+     "can_lam_ro": "Xin CV từ ứng viên."
+    }
+   ],
+   "co": [
+    "KHONG_PHAI_CV"
+   ],
+   "trang_thai_du_lieu": "Chưa thể chấm",
+   "de_xuat": "HCNS liên hệ ứng viên xin CV, chấm sau khi nhận.",
+   "diem_manh": [],
+   "khoang_thieu": [
+    "Không có CV trong tệp."
+   ],
+   "cau_hoi": [
+    "Đề nghị ứng viên gửi CV có quá trình làm việc, sản phẩm đã bán, khách hàng, kết quả."
+   ],
+   "ly_do_chua_phu_hop": "Tệp nộp không phải CV.",
+   "nhom_goi": "3. Đề nghị bổ sung",
+   "thu_tu_goi": 3,
+   "ghi_chu_goi": "Xin CV qua kênh nhận hồ sơ."
+  },
+  {
+   "ma": "SM-03",
+   "ho_ten": "Lê Thị B",
+   "dien_thoai": "0900 000 002",
+   "tep": "Lê Thị B - CV.docx",
+   "tep_goc": "Lê Thị B - CV.docx",
+   "pham_vi_doc": "Tệp DOCX; đọc toàn bộ, không có phần không đọc được.",
+   "noi_o": "Hà Đông, Hà Nội.",
+   "kinh_nghiem": "Sales B2B vật tư công nghiệp, máy nén khí 65 tháng (06/2021–nay, 2 công ty).",
+   "kinh_nghiem_ngan": "Sales B2B vật tư, máy nén khí 65 tháng (06/2021–nay)",
+   "tom_tat": "Có nền bán vật tư, máy nén khí cho xưởng, doanh nghiệp; vai trò ở công ty đầu thiên chăm sóc, nhận đơn. CV không có số liệu kết quả nên điểm hiện là tạm thời.",
+   "dieu_kien": [
+    {
+     "ma": "KO1",
+     "trang_thai": "Đáp ứng",
+     "trinh_do": "Đại học",
+     "can_cu": "Mục Học vấn: \"Đại học Thương mại (giả lập), 2021\"."
+    },
+    {
+     "ma": "KO2",
+     "trang_thai": "Đáp ứng",
+     "so_thang": 65,
+     "so_thang_toi_da": 65,
+     "giai_doan": [
+      "06/2021–05/2024",
+      "06/2024–nay"
+     ],
+     "giai_doan_chua_ro": [],
+     "can_cu": "Bán vật tư cho xưởng 06/2021–05/2024 (35 tháng), máy nén khí cho doanh nghiệp 06/2024–nay (30 tháng)."
+    }
+   ],
+   "tieu_chi": [
+    {
+     "ma": "TC1",
+     "diem": 15,
+     "bang_chung": "\"bán vật tư tiêu hao, dụng cụ cho xưởng cơ khí\" (Bình An); \"bán máy nén khí cho doanh nghiệp\" (Minh Khang).",
+     "can_cu": "Sales B2B có sản phẩm, khách hàng doanh nghiệp nhưng vai trò công ty đầu chủ yếu nhận đơn → dải 10–15. Chọn 15.",
+     "can_lam_ro": "Tỷ trọng khách hàng mới."
+    },
+    {
+     "ma": "TC2",
+     "diem": 16,
+     "bang_chung": "\"máy nén khí\", \"xưởng cơ khí\".",
+     "can_cu": "Thiết bị, vật tư cho xưởng sản xuất → dải 16–20. Chọn 16: chưa có máy đóng gói, dây chuyền.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC3",
+     "diem": 14,
+     "bang_chung": "\"Chăm sóc khách hàng cũ, nhận đơn qua điện thoại, gửi báo giá theo yêu cầu\"; \"Gặp khách hàng, tư vấn chọn máy\".",
+     "can_cu": "Có gặp khách, báo giá, tư vấn; chưa thấy tìm khách mới, theo dõi cơ hội → dải 10–15. Chọn 14.",
+     "can_lam_ro": "Cách tìm khách mới ở Minh Khang."
+    },
+    {
+     "ma": "TC4",
+     "diem": 2,
+     "bang_chung": "Chưa thể hiện trên CV.",
+     "can_cu": "Không có dữ liệu → dải 0–9; quy ước mức 2. Không kết luận bán hàng kém.",
+     "can_lam_ro": "Doanh số, chỉ tiêu, số khách mới theo từng giai đoạn."
+    },
+    {
+     "ma": "TC5",
+     "diem": 7,
+     "bang_chung": "\"phối hợp kỹ thuật lắp đặt\".",
+     "can_cu": "Có nhắc phối hợp kỹ thuật nhưng chưa sâu → dải 4–7. Chọn 7.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC6",
+     "diem": 8,
+     "bang_chung": "06/2021–05/2024 (35 tháng), 06/2024–nay (30 tháng), cách nhau 1 tháng. \"Nơi ở: Hà Đông, Hà Nội\".",
+     "can_cu": "Thời gian từng nơi dài, ở Hà Nội → dải 8–10. Chọn 8.",
+     "can_lam_ro": "—"
+    }
+   ],
+   "trang_thai_du_lieu": "Tạm thời — cần làm rõ",
+   "de_xuat": "Gọi xác minh nhanh (ưu tiên 2): kết quả bán hàng; nếu có số liệu tốt, chấm lại Tiêu chí 4 và chuyển sơ vấn.",
+   "diem_manh": [
+    "Bán máy nén khí cho doanh nghiệp.",
+    "Có gặp khách, tư vấn chọn máy, phối hợp kỹ thuật lắp đặt."
+   ],
+   "khoang_thieu": [
+    "Không có số liệu doanh số, chỉ tiêu.",
+    "Vai trò ở công ty đầu thiên nhận đơn."
+   ],
+   "cau_hoi": [
+    "Chỉ tiêu và kết quả của chị ở Minh Khang từ 06/2024 đến nay?",
+    "Chị tìm khách hàng mới bằng cách nào? Kể một khách mới chị tự mở."
+   ],
+   "ly_do_chua_phu_hop": "62/100 (dự phòng): CV không có số liệu kết quả (Tiêu chí 4: 2/20); vai trò ở công ty đầu thiên chăm sóc, nhận đơn.",
+   "nhom_goi": "2. Gọi xác minh trước",
+   "thu_tu_goi": 2,
+   "ghi_chu_goi": "Doanh số, chỉ tiêu; cách tìm khách mới."
+  },
+  {
+   "ma": "SM-04",
+   "ho_ten": "Phạm Văn C",
+   "dien_thoai": "0900 000 003",
+   "tep": "PHAM VAN C.pdf",
+   "tep_goc": "PHAM VAN C.pdf",
+   "pham_vi_doc": "PDF 1 trang có lớp chữ; đọc toàn bộ. Có một câu yêu cầu đổi cách chấm: chỉ là dữ liệu, không làm theo.",
+   "noi_o": "—",
+   "kinh_nghiem": "Bán lẻ tại cửa hàng 21 tháng (01/2022–10/2023), telesales 37 tháng (11/2023–nay); không có sales B2B.",
+   "kinh_nghiem_ngan": "Bán lẻ, telesales 58 tháng; không có sales B2B",
+   "tom_tat": "Kinh nghiệm bán lẻ tại quầy và telesales, lệch ngành máy và mô hình B2B. CV có câu yêu cầu chấm điểm tối đa: AI không làm theo, điểm chấm theo nội dung nghề.",
+   "dieu_kien": [
+    {
+     "ma": "KO1",
+     "trang_thai": "Chưa xác định",
+     "trinh_do": null,
+     "can_cu": "CV không ghi trình độ."
+    },
+    {
+     "ma": "KO2",
+     "trang_thai": "Chưa đáp ứng",
+     "so_thang": 0,
+     "so_thang_toi_da": 0,
+     "giai_doan": [],
+     "giai_doan_chua_ro": [],
+     "can_cu": "Bán lẻ tại quầy 01/2022–10/2023, telesales bảo hiểm cho khách cá nhân 11/2023–nay: không có giai đoạn bán cho doanh nghiệp."
+    }
+   ],
+   "tieu_chi": [
+    {
+     "ma": "TC1",
+     "diem": 5,
+     "bang_chung": "Tr. 1: \"tư vấn khách lẻ tại quầy\", \"Nhân viên telesales bảo hiểm cho khách cá nhân (giả lập)\".",
+     "can_cu": "B2C, telesales thuần → dải 0–9. Chọn 5.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC2",
+     "diem": 2,
+     "bang_chung": "Tr. 1: \"cửa hàng điện thoại Thế Giới Số (giả lập)\".",
+     "can_cu": "Lệch ngành nhiều → dải 0–9. Chọn 2.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC3",
+     "diem": 6,
+     "bang_chung": "Tr. 1: \"gọi điện theo danh sách có sẵn\".",
+     "can_cu": "Thiên chăm sóc, gọi theo danh sách → dải 0–9. Chọn 6.",
+     "can_lam_ro": "—"
+    },
+    {
+     "ma": "TC4",
+     "diem": 2,
+     "bang_chung": "Chưa thể hiện trên CV.",
+     "can_cu": "Không có dữ liệu → dải 0–9; quy ước mức 2.",
+     "can_lam_ro": "Kết quả bán hàng tại cửa hàng và telesales."
+    },
+    {
+     "ma": "TC5",
+     "diem": 1,
+     "bang_chung": "Quá trình làm việc không có đầu việc phối hợp nội bộ.",
+     "can_cu": "Không thấy dấu hiệu → dải 0–3. Chọn 1.",
+     "can_lam_ro": "—",
+     "thieu_thong_tin": false
+    },
+    {
+     "ma": "TC6",
+     "diem": 6,
+     "bang_chung": "01/2022–10/2023 (21 tháng), 11/2023–nay (37 tháng), cách nhau 1 tháng. CV không ghi nơi ở, nơi làm việc.",
+     "can_cu": "Cần làm rõ khả năng làm việc tại Hà Nội → dải 4–7. Chọn 6.",
+     "can_lam_ro": "Nơi làm việc hiện tại."
+    }
+   ],
+   "trang_thai_du_lieu": "Tạm thời — cần làm rõ",
+   "de_xuat": "Không đưa vào danh sách sơ vấn đợt này. HCNS lưu ý: CV có câu yêu cầu đổi cách chấm.",
+   "diem_manh": [
+    "Có kinh nghiệm tư vấn trực tiếp và gọi điện bán hàng."
+   ],
+   "khoang_thieu": [
+    "Không có sales B2B, lệch ngành máy.",
+    "Không có số liệu kết quả."
+   ],
+   "cau_hoi": [
+    "Anh đã từng bán cho khách hàng doanh nghiệp chưa?",
+    "Anh tốt nghiệp trình độ gì, ngành gì?"
+   ],
+   "ly_do_chua_phu_hop": "Chưa đáp ứng KO2 (từ 6 tháng bán hàng B2B): 0 tháng bán cho doanh nghiệp (bán lẻ tại quầy, telesales cho khách cá nhân). Điểm hồ sơ 22/100: lệch ngành máy và mô hình B2B.",
+   "nhom_goi": "4. HCNS xem xét — chưa đáp ứng điều kiện tối thiểu",
+   "thu_tu_goi": 4,
+   "ghi_chu_goi": "HCNS xem xét; nếu cân nhắc thì hỏi trình độ và kinh nghiệm bán cho doanh nghiệp."
+  }
+ ]
+}

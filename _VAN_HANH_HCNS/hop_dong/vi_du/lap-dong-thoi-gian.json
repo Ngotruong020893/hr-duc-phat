@@ -1,0 +1,36 @@
+{
+ "dat": {
+  "payload": {
+   "ma_vu": "SIM-VU1",
+   "tai_lieu_refs": [
+    "SIM-TL1",
+    "SIM-TL2"
+   ]
+  },
+  "result": {
+   "ma_vu": "SIM-VU1",
+   "su_kien": [
+    {
+     "ngay": "2026-12-01",
+     "mo_ta": "Nhân viên gửi phản ánh về ca làm",
+     "nguon": "SIM-TL1"
+    },
+    {
+     "ngay": null,
+     "mo_ta": "Có trao đổi miệng với tổ trưởng",
+     "nguon": "SIM-TL2"
+    }
+   ],
+   "diem_chua_ro": [
+    "Ngày trao đổi miệng"
+   ]
+  }
+ },
+ "tu_choi": {
+  "payload": {
+   "ma_vu": "SIM-VU1",
+   "tai_lieu_refs": []
+  },
+  "vi_sao": "không có tài liệu nào"
+ }
+}

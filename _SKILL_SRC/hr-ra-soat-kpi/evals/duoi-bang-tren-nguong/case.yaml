@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: duoi-bang-tren-nguong
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  TEST06 0% vì dưới ngưỡng; TEST07 60%; TEST08 100% vì trần; ngưỡng, trần ghi trạng thái dự thảo hoặc chờ duyệt trong DL08.

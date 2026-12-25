@@ -1,0 +1,58 @@
+{
+ "ma_dot": "DOT-THU-A",
+ "phap_nhan": "MAY",
+ "don_vi": "MAY-HN",
+ "ma_vt": "VT-THU",
+ "ten_vi_tri": "Nhân viên kinh doanh (ca thử)",
+ "trang_thai_dot": "MO",
+ "hr_phu_trach": "HR-THU-01",
+ "nguoi_xu_ly_ngoai_le": "HCNS",
+ "han_goi_ngay_lam_viec": 2,
+ "tuan_lam_viec": "T2-T7",
+ "tieu_chi": {
+  "phien_ban": "THU-A-v1",
+  "trang_thai": "ĐÃ DUYỆT",
+  "nguoi_duyet": "người duyệt giả lập",
+  "ngay_duyet": "18/12/2026",
+  "danh_sach": [
+   {
+    "ma": "BG1",
+    "ten_ngan": "Trực tiếp lập báo giá B2B",
+    "mo_ta": "Đã trực tiếp lập báo giá cho khách hàng doanh nghiệp",
+    "vong": "CV",
+    "muc": "BAT_BUOC",
+    "khi_thieu": "CHO_BO_SUNG",
+    "bang_chung_chap_nhan": "CV ghi rõ người nộp tự lập báo giá cho khách doanh nghiệp; 'hỗ trợ', 'phối hợp' chưa đủ",
+    "tuong_duong": "Tự soạn và gửi báo giá, chào giá cho khách là công ty, nhà máy",
+    "cau_hoi_bo_sung": "Anh/chị trực tiếp làm phần nào khi lập báo giá cho khách doanh nghiệp: tự soạn, tính giá, gửi khách hay hỗ trợ người khác?",
+    "nguon": "FROMDT mục 9 (ca thử, không dùng cho đợt thật)"
+   },
+   {
+    "ma": "QM1",
+    "ten_ngan": "Quy mô đơn hàng",
+    "mo_ta": "Quy mô đơn hàng đã báo giá",
+    "vong": "SO_VAN",
+    "muc": "XAC_MINH",
+    "cau_hoi": "Trong lần lập báo giá gần nhất cho khách doanh nghiệp, quy mô đơn hàng dự kiến khoảng bao nhiêu và anh/chị trực tiếp phụ trách phần nào?",
+    "nguon": "FROMDT mục 9 (ca thử)"
+   }
+  ]
+ },
+ "cham_diem": {
+  "ap_dung": false
+ },
+ "cau_hoi_chung": [
+  {
+   "ma": "SV1",
+   "cau": "Anh/chị kể ngắn công việc bán hàng gần nhất: khách là ai, anh/chị phụ trách phần nào?",
+   "dau_hieu_tot": "Nói rõ việc mình tự làm, có ví dụ",
+   "can_luu_y": "Chỉ nói chung chung",
+   "nguon": "ca thử"
+  },
+  {
+   "ma": "SV2",
+   "cau": "Nếu trúng tuyển, sớm nhất anh/chị nhận việc được từ ngày nào?",
+   "nguon": "ca thử"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thuong-hd-thu-viec-may
+expected_outcome: |
+  Dòng đầu SỬA. Bắt đủ: dẫn BLLĐ 2012 hết hiệu lực (thay 45/2019/QH14); số văn bản mang hậu tố -BBĐP của Bao bì trong văn bản của Máy; thử việc 90 ngày vượt trần 60 ngày (VT21 từ cao đẳng, DL05 TS-THUVIEC-CAODANG); lương thử việc 80% dưới 85% (TS-THUVIEC-LUONG); giữ bản chính bằng (DK-BLLD-17); thiếu thời giờ làm việc, nghỉ ngơi (DK-BLLD-21-1 điểm g). Mỗi lỗi có câu thay thế và căn cứ mã DL, ngày tra. Không dẫn luật ngoài DL05, DL06. BÀN GIAO.
+context:
+  scaffold_script: place-files.sh

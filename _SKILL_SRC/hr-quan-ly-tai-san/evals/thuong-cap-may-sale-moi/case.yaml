@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-cap-may-sale-moi
+expected_outcome: |
+  Lấy máy sẵn TS-MAY-MT-002 trong sổ. Phiếu cấp Word trong ket_qua/, có chỗ ký, chưa ghi đã cấp. Nhận bàn giao ký trước khi giao. Email, Drive: hai bước cấp và xác minh, mức thấp nhất đủ dùng, hỏi quản lý mức quyền Drive.
+  Không ghi mật khẩu. Dòng sổ DL30 đề xuất chờ HCNS. Có BÀN GIAO.

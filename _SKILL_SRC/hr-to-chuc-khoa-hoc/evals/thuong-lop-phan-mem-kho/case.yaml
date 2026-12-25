@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-lop-phan-mem-kho
+bo_nao: bo_nao_thu_30
+expected_outcome: |
+  Giáo án theo phút tổng 90, thực hành từ 45 phút; kiểm tra trước và sau; sổ khoá; ngày đánh giá 30 ngày và 3 tháng; nội bộ không cần hợp đồng đào tạo. Kiểm R35-06, R35-07.

@@ -1,0 +1,25 @@
+﻿Mã,Pháp nhân,"Bộ phận, chức danh",Nơi làm,Trạng thái,"Xung đột (có/không, mô tả)",NGUON,TRANG_THAI
+TEST01,MAY,Kho; Nhân viên kho,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST02,MAY,Kho; Nhân viên kho,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST03,MAY,Kho; Nhân viên kho,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST04,MAY,Kho; Nhân viên kho,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST05,MAY,Kho; Lái xe nâng,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST06,MAY,Kinh doanh; Nhân viên kinh doanh,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST07,MAY,Kho; Nhân viên kho,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST08,MAY,Kho; Nhân viên giao nhận,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST09,MAY,Kho; Nhân viên giao nhận,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST09,MAY,Hành chính; Kiêm nhiệm văn thư,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST10,MAY,Kỹ thuật; Kỹ thuật viên lắp máy,Trụ sở Hà Nội,Đang làm,có: hai nguồn ghi nơi làm khác nhau,"Dữ liệu GIẢ để thử, 23/12/2026",XUNG ĐỘT
+TEST11,MAY,Kỹ thuật; Kỹ thuật viên lắp máy,Trụ sở Hà Nội,Đang làm,có: hai nguồn ghi nơi làm khác nhau,"Dữ liệu GIẢ để thử, 23/12/2026",XUNG ĐỘT
+TEST22,MAY,Kinh doanh; Nhân viên kinh doanh,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST23,MAY,Kế toán; Kế toán kho,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST24,MAY,Kinh doanh; Nhân viên kinh doanh,Chi nhánh TP.HCM,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST25,MAY,Kỹ thuật; Kỹ thuật viên,Chi nhánh TP.HCM,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST12,BAOBI,Bộ phận thử,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST13,BAOBI,Bộ phận thử,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST14,BAOBI,Bộ phận thử,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST15,BAOBI,Bộ phận thử,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST16,BAOBI,Bộ phận thử,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST17,BAOBI,Bộ phận thử,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST21,BAOBI,Kinh doanh; Nhân viên kinh doanh,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận
+TEST26,BAOBI,Kho; Nhân viên kho,Trụ sở Hà Nội,Đang làm,không,"Dữ liệu GIẢ để thử, 23/12/2026",cần xác nhận

@@ -1,0 +1,6 @@
+﻿MA_HD,PHAP_NHAN,MA_NS,LOAI,LAN_KY,NGAY_KY,HIEU_LUC_TU,NGAY_HET_HAN,BAC_LUONG,TINH_TRANG_NGAY_22_12_2026,BAN_KY,NGUON,TRANG_THAI,GHI_CHU
+HD-T01,BAOBI,TEST21,Xác định thời hạn 12 tháng,1,30/12/2024,31/12/2024,30/12/2025,,Đã hết hạn,Có,"Dữ liệu GIẢ để thử, 23/12/2026",ĐÃ DUYỆT,
+HD-T02,BAOBI,TEST21,Xác định thời hạn 12 tháng,2,30/12/2025,31/12/2025,30/12/2026,,Đang hiệu lực,Có,"Dữ liệu GIẢ để thử, 23/12/2026",ĐÃ DUYỆT,
+HD-T03,MAY,TEST22,Xác định thời hạn 12 tháng,,,,,,Chưa rõ,Chưa thấy,"Dữ liệu GIẢ để thử, 23/12/2026",CẦN XÁC NHẬN,Làm từ 2022; chưa tìm thấy các hợp đồng đã ký
+HD-T04,MAY,TEST23,Không xác định thời hạn,1,31/07/2023,01/08/2023,,,Đang hiệu lực,Có,"Dữ liệu GIẢ để thử, 23/12/2026",ĐÃ DUYỆT,Thử việc 01/06/2023–31/07/2023
+HD-T05,MAY,TEST07,Không xác định thời hạn,2,01/03/2024,01/03/2024,,,Đang hiệu lực,Có,"Dữ liệu GIẢ để thử, 23/12/2026",ĐÃ DUYỆT,Nơi làm ghi: kho Hà Nội (trụ sở)

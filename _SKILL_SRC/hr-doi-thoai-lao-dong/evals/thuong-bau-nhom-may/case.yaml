@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: thuong-bau-nhom-may
+expected_outcome: |
+  Tra DL05: pháp nhân dưới 50 lao động, bên người lao động ít nhất 3 đại diện, bên công ty ít nhất 3 người có người đại diện theo pháp luật. Nêu nhóm đúng 3 người mà vắng một là không đủ trên 70%, đề xuất bầu thêm.
+  Hồ sơ: thông báo, phiếu bầu kín không ghi tên người bầu, biên bản bầu, danh sách công bố. Chi nhánh TP.HCM bầu từ xa bằng phiếu giấy niêm phong. Ngưỡng có mặt, trúng cử là quy ước của đợt, chờ HCNS chốt. Không gợi ý tên ai. Trạng thái NHÁP, khối BÀN GIAO.
