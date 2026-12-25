@@ -266,6 +266,29 @@
         }
        }
       }
+     },
+     "kq_truoc": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "buoc",
+        "run"
+       ],
+       "properties": {
+        "buoc": {
+         "type": "string"
+        },
+        "run": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "lan_mo": {
+      "type": "integer",
+      "minimum": 0
      }
     }
    }

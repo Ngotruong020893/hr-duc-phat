@@ -1,4 +1,4 @@
-"""Móc kết thúc của Agent soạn, Agent soát: kiểm kết quả ngay khi Agent trả lời, sai thì trả lại để Agent tự sửa, tối đa hai lần.
+"""Móc kết thúc của mọi Agent làm việc qua gói: kiểm kết quả ngay khi Agent trả lời, sai thì trả lại để Agent tự sửa, tối đa hai lần.
 
 Đạt thì lưu nguyên văn vào ket_qua.json và để lại chung_nhan.json trong gói: dấu cho biết đúng Agent được giao đã tự trả đúng kết quả này.
 Cổng soát chỉ được đóng trong cùng phiên khi có dấu đó. Móc không ghi sổ; phiên chính vẫn phải chạy nhan-ket-qua.
@@ -54,7 +54,7 @@ def xet(d: dict, so=None) -> str:
     from nen import ghi_nguyen_tu
     so = so or _so(g)
     r = so.chay.get(g.name)
-    if not r or not r.get("vai") or r["kq"] != "DANG_CHAY":
+    if not r or r["kieu"] != "AGENT" or r["kq"] != "DANG_CHAY":
         return ""
     try:
         _, goc = dp.kiem_nhan(so, r, chu)

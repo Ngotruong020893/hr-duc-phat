@@ -173,7 +173,7 @@ class So:
                              "mo_ta": dl.get("mo_ta", "")})
         if loai == "BUOC":
             w["buoc"][dl["buoc"]] = {"tt": dl["kq"], "luc": e["luc"], "phien": e["phien"], "ket_qua": dl.get("ket_qua", ""),
-                                     "bang_chung": dl.get("bang_chung", ""), "ban": dl.get("ban")}
+                                     "bang_chung": dl.get("bang_chung", ""), "ban": dl.get("ban"), "agent": dl.get("agent") or {}, "khong_qua_agent": dl.get("khong_qua_agent", "")}
         elif loai == "BAN":
             w["ban"].append({k: dl[k] for k in ("so", "buoc", "tep", "bam", "luu")} | {"luc": e["luc"], "phien": e["phien"]})
         elif loai == "TRINH":
@@ -187,6 +187,7 @@ class So:
         elif loai == "LAM_LAI":
             for b in dl["buoc_mo"]:
                 w["buoc"].pop(b, None)
+                w.setdefault("mo_stt", {})[b] = e["stt"]  # kết quả Agent có trước mốc này không dùng cho lần làm mới
             for d in w["duyet"]:
                 if d["buoc"] in dl["buoc_mo"] and not d["het_hieu_luc"]:
                     d["het_hieu_luc"] = dl["mo_ta"]
@@ -211,17 +212,28 @@ class So:
         w["dem_tra_lai"] = w.get("dem_tra_lai", 0) + (1 if moi == "TRA_LAI" and cu != "TRA_LAI" else 0)
         if moi == "HOAN_TAT":
             w["xong_ngay"] = e["ngay"]
+        if moi in DONG:  # việc đã đóng thì gói còn dở không còn ai chờ
+            self._bo_goi_cu(lambda r: r["ma"] == ma)
+
+    def _bo_goi_cu(self, dieu_kien) -> None:
+        for r in self.chay.values():
+            if r["kq"] == "DANG_CHAY" and dieu_kien(r):
+                r.update(kq="THAY_THE", loi_ma="SUPERSEDED")
 
     def _ap_ky_thuat(self, e: dict) -> None:
         loai, dl = e["loai"], e["dl"]
         if loai == "CHAY":
-            self.chay[dl["run_id"]] = {**dl, "ma": e["ma"], "luc": e["luc"], "phien": e["phien"], "kq": "DANG_CHAY", "xong_luc": "", "loi_ma": "", "cau_hoi": ""}
+            if dl.get("vai") == "SOAT":  # gói soát mới thay gói cũ chưa trả: kết quả gói cũ về sau bị từ chối, không còn hiện là đang chạy
+                self._bo_goi_cu(lambda r: (r["ma"], r["buoc"], r["agent"], r["doi_tuong"]) == (e["ma"], dl["buoc"], dl["agent"], dl.get("doi_tuong", "")))
+            self.chay[dl["run_id"]] = {**dl, "ma": e["ma"], "stt": e["stt"], "luc": e["luc"], "phien": e["phien"], "kq": "DANG_CHAY", "xong_luc": "", "loi_ma": "", "cau_hoi": ""}
         elif loai in ("KET_QUA", "TRA_LOI"):
             self.chay[dl["run_id"]].update({k: v for k, v in dl.items() if k != "run_id"} | {"xong_luc": e["luc"]})
         elif loai == "BAN_GIAO":
             self.ban_giao[dl["handoff_id"]] = {**dl, "ma": e["ma"], "luc": e["luc"], "nhan_luc": "", "bang_chung": "", "ly_do": ""}
         elif loai == "BG_XN":
-            self.ban_giao[dl["handoff_id"]].update({k: v for k, v in dl.items() if k != "handoff_id"} | {"nhan_luc": e["luc"]})
+            moc = "chuyen_luc" if dl["ack_status"] == "DA_CHUYEN" else "nhan_luc"
+            for h in dl.get("handoff_ids") or [dl["handoff_id"]]:
+                self.ban_giao[h].update({k: v for k, v in dl.items() if k not in ("handoff_id", "handoff_ids")} | {moc: e["luc"]})
         elif loai == "TU_DONG":
             self.tu_dong.append({**dl, "ma": e["ma"], "luc": e["luc"], "ngay": e["ngay"]})
 
@@ -463,7 +475,8 @@ class So:
                           "rồi chạy lệnh bien-tap cho đúng tệp này.")
 
     def xong_buoc(self, ma: str, ma_buoc: str, ket_qua: str, tep: str = "", bang_chung: str = "", lan: int | None = None,
-                  chua_xac_minh: str = "") -> tuple[dict, bool]:
+                  chua_xac_minh: str = "", khong_qua_agent: str = "") -> tuple[dict, bool]:
+        import ket_noi as kn
         w = self.lay(ma)
         ma = w["ma"]
         self._kiem_lan(w, lan)
@@ -507,8 +520,11 @@ class So:
             ban = self.nop_ban(w, ma_buoc, tep)["so"]
         self._kiem_hieu_luc(w)
         tt = {"tt": "DANG_XU_LY"} if w["trang_thai"] in ("MOI", "TRA_LAI") else {}
+        ly_do = kn.kiem_ly_do(khong_qua_agent)
+        agent = {} if ly_do else kn.gan_agent(self, w, b, self._tep(w, tep)[0] if tep else None)
         self.ghi("BUOC", ma, {"buoc": ma_buoc, "kq": "XONG", "ket_qua": ket_qua, "bang_chung": bang_chung, "ban": ban,
-                              "mo_ta": f"{ma_buoc} {b['ten']}: {ket_qua}", **tt})
+                              "mo_ta": f"{ma_buoc} {b['ten']}: {ket_qua}", **({"agent": agent} if agent else {}), **({"khong_qua_agent": ly_do} if ly_do else {}), **tt})
+        kn.sau_khi_xong(self, w, b, agent)
         return w, True
 
     def _kiem_doc_lap(self, w: dict, b: dict) -> None:
@@ -536,8 +552,13 @@ class So:
         if da_xong and b["loai"] == "CONG":
             self._kiem_doc_lap(w, b)
         if da_xong:
-            self.ghi("BUOC", ma, {"buoc": ma_buoc, "kq": "XONG", "ket_qua": w["buoc"][ma_buoc]["ket_qua"], "bang_chung": bang_chung, "ban": w["buoc"][ma_buoc].get("ban"),
-                                  "mo_ta": f"{ma_buoc}: xác minh đã thành công, không làm lại", **self._lam_tiep(w, ma_buoc)})
+            import ket_noi as kn
+            so_ban = w["buoc"][ma_buoc].get("ban")
+            tep = next((Path(x["tep"]) if Path(x["tep"]).is_absolute() else self.v.goc / x["tep"] for x in w["ban"] if x["so"] == so_ban), None)
+            agent = kn.gan_agent(self, w, b, tep)
+            self.ghi("BUOC", ma, {"buoc": ma_buoc, "kq": "XONG", "ket_qua": w["buoc"][ma_buoc]["ket_qua"], "bang_chung": bang_chung, "ban": so_ban,
+                                  "mo_ta": f"{ma_buoc}: xác minh đã thành công, không làm lại", **({"agent": agent} if agent else {}), **self._lam_tiep(w, ma_buoc)})
+            kn.sau_khi_xong(self, w, b, agent)
         else:
             self.ghi("LAM_LAI", ma, {"buoc_mo": [ma_buoc], "giu_trinh": True, "mo_ta": f"{ma_buoc}: xác minh chưa thành công, được làm lại. {bang_chung}", **self._lam_tiep(w, ma_buoc)})
         return w
@@ -555,6 +576,8 @@ class So:
         chan_rieng(ly_do)
         tt = {"tt": "DANG_XU_LY"} if w["trang_thai"] in ("MOI", "TRA_LAI") else {}
         self.ghi("BUOC", ma, {"buoc": b["ma"], "kq": "BO_QUA", "ket_qua": f"Không áp dụng: {ly_do}", "mo_ta": f"{b['ma']} không áp dụng: {ly_do}", **tt})
+        import ket_noi as kn
+        kn.khi_bo_qua(self, w, b["ma"], ly_do)
         return w
 
     # ---------- duyệt ----------
@@ -654,6 +677,8 @@ class So:
                 raise LoiHCNS(f"Tệp trình đã đổi hoặc không còn sau khi trình bản {t['ban']}. Trình lại đúng bản cần duyệt.")
         self.ghi("DUYET", ma, {"buoc": t["buoc"], "ban": t["ban"], "bam": t["bam"], "nguoi": nguoi + thay, "quyet_dinh": quyet_dinh, "bang_chung": bang_chung,
                                "gia_lap": self.v.thu, "tt": "DANG_XU_LY", "mo_ta": f"{nguoi}{thay} duyệt bước {t['buoc']}" + (f", bản {t['ban']}" if t["ban"] else "") + f": {quyet_dinh}"})
+        import ket_noi as kn
+        kn.khi_quyet(self, w, t["buoc"], nguoi + thay, bang_chung)
         return w
 
     def tu_choi(self, ma: str, nguoi: str, ly_do: str, bang_chung: str, ban: int | None = None, lan: int | None = None) -> dict:
@@ -675,6 +700,8 @@ class So:
         self.ghi("TU_CHOI", ma, {"buoc": t["buoc"], "ban": t["ban"], "bam": t["bam"], "nguoi": nguoi, "quyet_dinh": f"Từ chối: {ly_do}", "bang_chung": bang_chung,
                                  "gia_lap": self.v.thu, "tt": "HOAN_TAT" if "từ chối" in l["ket_thuc"].lower() else "DA_HUY", "ly_do": ly_do,
                                  "mo_ta": f"{nguoi} từ chối bước {t['buoc']}" + (f", bản {t['ban']}" if t["ban"] else "") + f": {ly_do}. Các bước chưa làm dừng lại"})
+        import ket_noi as kn
+        kn.khi_quyet(self, w, t["buoc"], nguoi, bang_chung)
         return w
 
     def _mo_tu(self, w: dict, ve: str) -> list[str]:
@@ -699,6 +726,8 @@ class So:
         mo = self._mo_tu(w, ve_buoc.upper())
         self.ghi("LAM_LAI", ma, {"buoc_mo": mo, "tt": "TRA_LAI", "ly_do": ly_do, "cho_ai": w["phu_trach"],
                                  "mo_ta": f"{nguoi} trả lại bản {t['ban'] or 'trình'}: {ly_do}. Làm lại từ {ve_buoc.upper()}"})
+        import ket_noi as kn
+        kn.khi_mo_lai(self, w, mo, nguoi, ly_do, toi=t["buoc"])
         return w
 
     def lam_lai(self, ma: str, ve_buoc: str, ly_do: str) -> dict:
@@ -717,6 +746,8 @@ class So:
         if tt == {"tt": w["trang_thai"]}:
             tt = {}
         self.ghi("LAM_LAI", ma, {"buoc_mo": mo, "giu_trinh": giu, "mo_ta": f"Làm lại {', '.join(mo)}: {ly_do}", **tt})
+        import ket_noi as kn
+        kn.khi_mo_lai(self, w, mo, "HCNS", ly_do, toi=t["buoc"] if t and not giu else "")
         return w
 
     # ---------- trạng thái khác ----------
@@ -807,8 +838,11 @@ class So:
             raise LoiHCNS(f"Chưa hoàn tất được {ma}: còn bước {', '.join(thieu)}.")
         if con := [x["ma"] for x in self.viec_con(ma) if x["trang_thai"] not in DONG]:
             raise LoiHCNS(f"Chưa hoàn tất được {ma}: việc con {', '.join(con)} còn mở.")
-        if cho := [b["handoff_id"] for b in self.ban_giao.values() if b["ma"] == ma and b["bat_buoc"] and b["ack_status"] != "DA_NHAN"]:
-            raise LoiHCNS(f"Chưa hoàn tất được {ma}: bàn giao {', '.join(cho)} chưa có xác nhận của bên nhận.")
+        import ket_noi as kn
+        if cho := kn.ky_nhan(self, w):
+            raise LoiHCNS(f"Chưa hoàn tất được {ma}: bàn giao " + ", ".join(f"{b['handoff_id']} ({b['receiver']})" for b in cho) + " chưa có xác nhận của bên nhận.")
+        if x := kn.con_treo(self, w):
+            raise LoiHCNS(f"Chưa hoàn tất được {ma}: kết quả của Agent chưa có bên nhận dùng: " + "; ".join(f"{b['from_step']} → {b['to_step']} ({b['receiver']})" for b in x) + ".")
         if not ban_giao:
             raise LoiHCNS("Hoàn tất cần ghi đã bàn giao cho ai và kết quả nằm ở đâu.")
         chan_rieng(ban_giao)
@@ -818,6 +852,7 @@ class So:
                 self._can_bien_tap(x["bam"], Path(x["tep"]).name)
         self._doi(w, "HOAN_TAT")
         self.ghi("XONG", ma, {"tt": "HOAN_TAT", "ban_giao": ban_giao, "mo_ta": f"Hoàn tất. Bàn giao: {ban_giao}"})
+        kn.khi_hoan_tat(self, w, ban_giao)
         return w
 
     def ghi_phut(self, ma: str, tay: float, chuan_bi: float, thao_tac: float, kiem_sua: float) -> dict:

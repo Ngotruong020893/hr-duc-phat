@@ -29,7 +29,7 @@ B2 | DUYET | B1 | Chấp thuận | Người có quyền | Phiếu phương án |
 B3 | NGUOI | B2 | Bàn giao công việc | Quản lý trực tiếp | Danh sách việc đang giữ | Bàn giao có người nhận | Biên bản bàn giao việc | Người nhận xác nhận | HCNS
 B4 | NGUOI | B2 | Thu hồi tài sản, tài khoản | hr-quan-ly-tai-san | Danh sách đang giữ | AI lập phiếu; người thật thu và khóa tài khoản | Phiếu thu hồi | Từng mục có ngày thu | HCNS
 B5 | TU | B2 | Rà quyền dữ liệu | hr-bao-ve-du-lieu | Danh sách quyền | Lập danh sách phải gỡ, chuyển chủ tệp | Danh sách quyền đã rà | Không còn quyền mồ côi | HCNS
-B6 | NHAP | B2 | Đối soát quyền lợi | hr-xu-ly-nghi-viec | Công, phép, trợ cấp, hoàn trả | Tính theo DL05; khoản chưa đủ căn cứ để riêng | Bảng quyết toán, bộ biểu mẫu | Khớp công và lương kỳ cuối | HCNS
+B6 | NHAP | B2 | Đối soát quyền lợi | hr-xu-ly-nghi-viec | Công, phép, trợ cấp, hoàn trả | Tính theo DL05; tiền phép chưa nghỉ theo DL08 › CS-PHEP; khoản chưa đủ căn cứ để riêng | Bảng quyết toán, bộ biểu mẫu | Khớp công và lương kỳ cuối | HCNS
 @SOAT|B7|B6
 @PHAPLY|B8|B7
 @KY|B9|B3,B4,B5,B8|Q-QD-KY

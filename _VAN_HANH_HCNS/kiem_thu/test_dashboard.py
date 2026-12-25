@@ -324,3 +324,38 @@ def test_so_that_can_khoa_va_chi_doc(m, monkeypatch):
 def test_nhap_sai_khoa_nhieu_lan_bi_khoa_tam(m):
     _that(m)
     assert [m.goi("/api/vao", {"vai": "QL_HCNS", "khoa": "x"})[0] for _ in range(6)] == [403] * 5 + [429]
+
+
+def test_sau_ma_giong_nhau_o_so_bao_cao_dashboard(m):
+    """5 đầu ngày + 3 mới + 1 mở lại − 2 xong − 1 hủy = đúng sáu mã, ở cả ba nơi, kể cả khi thêm việc con, trùng sự kiện, mất kết nối, mở lại phiên."""
+    import re
+
+    import bao_cao
+    import so as mo_so
+    dung = set(So(m.v, "GIA-2").dem_ngay(m.v.ngay().isoformat())["con_mo"])
+    assert len(dung) == 6
+
+    def ba_noi(phien):
+        so = So(m.v, phien)
+        n = m.v.ngay().isoformat()
+        trong_so = {w["ma"] for w in so.viec.values() if w["trang_thai"] not in mo_so.DONG and not w.get("viec_cha")}
+        chu = bao_cao.chot_ngay(so)[0]
+        dong = next(d for d in chu.splitlines() if re.match(r"\| \d+ \| \d+ \| \d+ \| \d+ \| \d+ \| \d+ \|", d))
+        web = m.goi("/api/viec?chi_so=dang_mo", vai="QL_HCNS")[1]["viec"]
+        return trong_so, set(so.dem_ngay(n)["con_mo"]), dong, {x["ma"] for x in web}, len(web)
+    dau = ba_noi("P-A")
+    assert dau == (dung, dung, "| 5 | 3 | 1 | 2 | 1 | 6 |", dung, 6)
+    so = So(m.v, "P-B")
+    goc = so.lay(CV)
+    so.nhan("Việc con thêm để thử đếm", "12A", goc["don_vi"], "Việc con", viec_cha=CV)
+    xong = next(e for e in so.sk if e["loai"] == "XONG" and so.lay(e["ma"])["trang_thai"] == "HOAN_TAT")
+    so.ghi("XONG", xong["ma"], dict(xong["dl"]))
+    with open(m.v.goc / "so_viec" / "su_kien.jsonl", "ab") as f:  # mất điện khi đang ghi: một dòng dở ở cuối sổ
+        f.write(b'{"stt": 999999, "loai": "TA')
+    from nen import LoiHCNS
+    with pytest.raises((LoiHCNS, ValueError)):
+        So(m.v, "P-C").ghi("TIEP", CV, {"tt": "DANG_XU_LY", "mo_ta": "x"})
+    assert "Đã cắt 1 dòng ghi dở" in mo_so.phuc_hoi(m.v)
+    sau = ba_noi("P-D")  # phiên mới sau sự cố
+    assert sau == dau and not So(m.v, "P-D").kiem_so()["loi"]
+    assert m.goi(f"/api/viec/{CV}", vai="QL_HCNS")[1]["viec_con"]

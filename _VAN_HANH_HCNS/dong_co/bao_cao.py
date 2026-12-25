@@ -6,6 +6,7 @@ from collections import Counter
 from datetime import date, datetime, timedelta
 
 import bang
+import ket_noi as kn
 import lenh_tu_hoc
 import tu_hoc as th
 from nen import CHUNG, DON_VI, LoiHCNS, bam_chu, chan_rieng, ghi_nguyen_tu, ngay_vn, ten_don_vi
@@ -112,7 +113,7 @@ def chot_ngay(so: So) -> tuple[str, bool, str]:
     muc("Chờ bổ sung hoặc bị chặn", [f"{x['ma']} – {x['tiep']}. Chờ: {x['cho_ai']}" for x in ds if x["tt"] in ("CHO_BO_SUNG", "BI_CHAN")])
     muc("Quá hạn", [_dong_ngan(x) for x in ds if x["qua_han"]])
     muc("Chưa xác minh được", chua_xm)
-    if cho_nhan := [b for b in so.ban_giao.values() if b["ack_status"] == "DA_CHUYEN" and b["bat_buoc"]]:
+    if cho_nhan := [b for b in so.ban_giao.values() if b["ack_status"] == "DA_CHUYEN" and b["bat_buoc"] and not kn.thay_moi(so, b)]:
         muc("Bàn giao chưa có xác nhận", [f"{b['handoff_id']} của việc {b['ma']}. Chờ: {b['receiver']}" for b in cho_nhan])
     if loi := [r for r in so.chay.values() if r["kq"] == "LOI" and not r.get("da_xem")]:
         muc("Lần chạy tác nhân bị lỗi", [f"{r['run_id']} ({r['agent']}): {r['loi_ma']}" for r in loi])

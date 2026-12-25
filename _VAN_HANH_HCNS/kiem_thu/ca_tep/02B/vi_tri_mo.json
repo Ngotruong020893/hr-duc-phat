@@ -1,0 +1,16 @@
+{
+ "vi_tri": [
+  {
+   "ma_vt": "VT-THU-KD",
+   "ten": "Nhân viên kinh doanh máy",
+   "don_vi": "MAY-HN",
+   "trang_thai": "MO"
+  },
+  {
+   "ma_vt": "VT-THU-KT",
+   "ten": "Nhân viên kỹ thuật lắp đặt",
+   "don_vi": "MAY-HN",
+   "trang_thai": "MO"
+  }
+ ]
+}

@@ -76,6 +76,26 @@ def test_ca_dung_va_goi_du_quy_tac(ban, agent):
     assert dp.giao(so2, so2.chay[run]["ma"], agent)[1] == "DA_CO"  # gọi lại không chạy lần hai
 
 
+def test_rut_bai_hoc_nhan_viec_dung_chung(ban):
+    """Chạy thật 12G ngày 25/12/2026: việc ghi CHUNG cả ba đơn vị không giao được cho Agent, phiên chính phải làm thay."""
+    so = ban.so()
+    ma = so.nhan("Rút bài học ghi sai thứ", "12G", "CHUNG", "Sai thứ")[0]["ma"]
+    dp.nap_van_ban(so, ma, str(mau.ghi(ban.v.goc / "vao" / "loi_chung.txt", LOI)))
+    r, tt = dp.giao(so, ma, "rut-bai-hoc")
+    assert tt == "MOI" and r["buoc"] == "B1"
+
+
+def test_quy_trinh_rieng_don_vi_van_doi_ro_don_vi(ban):
+    """Chỉ quy trình khai dung_chung mới nhận CHUNG. Quy trình khác vẫn phải rõ đơn vị."""
+    so = ban.so()
+    ma = so.nhan("Biên bản họp", "10C", "MAY-HN", "Họp thử")[0]["ma"]
+    dp.nap_van_ban(so, ma, str(mau.ghi(ban.v.goc / "vao" / "hop_chung.txt", HOP)))
+    so.viec[ma]["don_vi"] = "CHUNG"
+    with pytest.raises(LoiHCNS) as e:
+        dp.giao(so, ma, "tach-viec-hop")
+    assert getattr(e.value, "ma", "") == "SITE_MISSING" or "SITE_MISSING" in str(e.value)
+
+
 def test_doc_cong_van(ban):
     a = "doc-cong-van"
     sai(ban, a, "MISSED_DEADLINE", lambda k: k.update(han=[]))

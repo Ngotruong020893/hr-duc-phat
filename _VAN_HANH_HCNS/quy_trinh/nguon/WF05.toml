@@ -50,7 +50,7 @@ Mã nhân sự, ngày hoặc giờ | Bắt buộc | Đơn, phiếu | Mã, dd/mm/
 Số phép đã nghỉ, giờ đã làm thêm | Bắt buộc | DL18 › PHEP_NAM; bảng công kỳ | Ngày, giờ | Đúng năm, đúng tháng | Tự lấy; sổ trống thì hỏi, không tự tính
 """
 buoc = """
-B1 | NHAP | - | Kiểm điều kiện | hr-chot-cong-phep | Đơn, số phép, giờ làm thêm | Phép theo DL08 › CS-PHEP và DL05 › TS-PHEP-*; nêu còn lại, vượt trần nếu có. Tiền phép cuối năm: chưa chốt cách tính thì để trống | Phiếu trình một dòng | Đúng loại nghỉ, đúng trần ở DL05 | Quản lý trực tiếp
+B1 | NHAP | - | Kiểm điều kiện | hr-chot-cong-phep | Đơn, số phép, giờ làm thêm | Phép theo DL08 › CS-PHEP và DL05 › TS-PHEP-*; nêu còn lại, vượt trần nếu có. Tiền phép hoàn lại tính theo DL08 › CS-PHEP, ghi rõ tháng làm căn cứ; thiếu lương hoặc ngày công thì để trống | Phiếu trình một dòng | Đúng loại nghỉ, đúng trần ở DL05 | Quản lý trực tiếp
 B2 | DUYET | B1 | Duyệt đơn | Quản lý trực tiếp | Phiếu trình | Quyết từng đơn | Duyệt hoặc từ chối | | Q-CONG-DON
 BT? | DUYET | B2 | Duyệt làm thêm giờ | Người có quyền | Phiếu trình, trần giờ | Chỉ với phiếu tăng ca. Đơn nghỉ phép thì bỏ qua, ghi lý do “đơn nghỉ phép” | Duyệt hoặc từ chối | | Q-LAMTHEM
 B3 | NGUOI | BT | Báo người gửi | HCNS | Quyết định | Chị gửi tin; AI soạn sẵn | Tin đã gửi | Có giờ gửi | Người gửi đơn

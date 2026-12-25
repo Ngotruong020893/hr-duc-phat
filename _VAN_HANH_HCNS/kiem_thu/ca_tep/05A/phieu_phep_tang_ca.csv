@@ -1,0 +1,3 @@
+﻿so_phieu,ma_ns,loai,ngay,gio_hoac_ngay,nguoi_lao_dong_dong_y,nguoi_duyet,ngay_duyet
+DP-12-03,TEST02,phép năm,2026-12-10 đến 2026-12-11,2 ngày,có,Trưởng bộ phận kho,2026-12-08
+TC-12-07,TEST02,tăng ca ngày thường,2026-12-15 từ 17:30 đến 20:30,3 giờ,có,Trưởng bộ phận kho,2026-12-14

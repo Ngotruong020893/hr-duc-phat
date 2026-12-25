@@ -303,6 +303,11 @@ if __name__ == "__main__":
         if sys.argv[1] == "goi" and not ly_do:
             import chung_nhan
             chung_nhan.ghi_doc(vao_)
+        if sys.argv[1] == "viet-dang" and not ly_do and vao_.get("tool_name") == "Write":  # để lại dấu: đúng Agent này viết tệp bài
+            from datetime import datetime
+
+            import ket_noi
+            ket_noi.ghi_dau_rieng("viet-dang-tin-tuyen-dung", Path(vao_["tool_input"]["file_path"]).resolve(), str(vao_.get("agent_id") or vao_.get("session_id") or ""), str(vao_.get("session_id") or "")[:8], datetime.now().isoformat(timespec="seconds"))
     except Exception as e:  # noqa: BLE001 - không đọc được yêu cầu thì chặn, không cho qua
         ly_do = f"Không đọc được yêu cầu dùng công cụ ({type(e).__name__})"
     if ly_do:

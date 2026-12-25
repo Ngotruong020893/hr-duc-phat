@@ -38,6 +38,7 @@ class Vung:
     """Vùng dữ liệu. Vùng thật nằm ở van_hanh/; vùng thử nằm ở vung_thu/<tên>/ hoặc thư mục chỉ định."""
 
     def __init__(self, thu: str | None = None, duong: str | None = None):
+        self.ten = thu or ""  # tên vùng thử gõ ở tham số --thu, để lệnh gợi ý cho phiên sau ghi đúng vùng
         thu = thu or os.environ.get("HCNS_THU", "")  # phiên thử đặt biến này để nói đúng câu thật mà không ghi vào sổ thật
         if duong:
             self.goc = Path(duong)

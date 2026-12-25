@@ -14,7 +14,7 @@ Nguồn ghi mã bảng, không ghi trạng thái: đọc trạng thái và hiệ
 | R22-05 | Trợ cấp mất việc: mức một năm và mức tối thiểu theo tham số | BLLĐ Điều 47; TS-TROCAP-MATVIEC, TS-TROCAP-MATVIEC-MIN |
 | R22-06 | Tháng lẻ quy đổi theo tham số; tiền lương tính là bình quân sáu tháng liền kề theo hợp đồng | TS-TROCAP-LE, TS-TROCAP-LUONG |
 | R22-07 | Trả đủ các khoản trong số ngày làm việc theo tham số; kéo dài chỉ trong trường hợp luật liệt kê | BLLĐ Điều 48; TS-THANHTOAN-NGHI, TS-THANHTOAN-NGHI-KEODAI |
-| R22-08 | Phép chưa nghỉ do thôi việc, mất việc thì được trả tiền | BLLĐ Điều 113 |
+| R22-08 | Phép chưa nghỉ do thôi việc, mất việc thì được trả tiền; cách tính theo sổ chính sách, lương căn cứ là lương hợp đồng của tháng trước liền kề tháng thôi việc | BLLĐ Điều 113; NĐ 145/2020 Điều 67; CS-PHEP |
 | R22-09 | Không bàn giao: vẫn trả lương đúng hạn, xử lý tài sản riêng | NV-02, NV-04 |
 | R22-10 | Bỏ việc: từ đủ số ngày làm việc liên tục theo tham số, không lý do chính đáng | BLLĐ Điều 36; TS-BOVIEC-CHAMDUT |
 | R22-11 | Phải thông báo bằng văn bản về việc chấm dứt, trừ các trường hợp luật loại trừ | BLLĐ Điều 45 |
@@ -29,7 +29,7 @@ Dữ liệu trong mẫu là giả, mã nhân sự `TEST…`.
 | Khoản | Cách tính | Số | Căn cứ | Chờ gì |
 |---|---|---|---|---|
 | Lương tháng cuối | Lương ÷ công chuẩn × công | Trong tệp | DL14, DL18 | Bảng công tháng 02 |
-| Phép chưa nghỉ | Lương tháng trước ÷ ngày làm việc × 3 ngày | Trong tệp | DL18 | HCNS chốt số phép |
+| Phép chưa nghỉ | Lương hợp đồng tháng trước liền kề : số ngày làm việc bình thường của tháng đó × 3 ngày | Trong tệp | DL14, DL18; CS-PHEP | HCNS chốt số phép |
 | Trợ cấp thôi việc | 1 năm × 0,5 tháng | 0,5 tháng lương | TS-TROCAP-THOIVIEC | Sổ BHXH xác nhận tháng BHTN |
 | Hoàn trả | – | 0 | Không có cam kết ký | – |
 

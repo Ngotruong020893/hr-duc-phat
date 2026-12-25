@@ -41,7 +41,7 @@ tools: Read
 model: sonnet
 maxTurns: 6
 omitClaudeMd: true
-{_hook('goi', '.*')}---
+{_hook('goi', '.*')}{_hook_ket()}---
 
 # {t['ma']} (bản {t['phien_ban']})
 
@@ -107,8 +107,8 @@ omitClaudeMd: true
 
 
 def _dieu_phoi() -> str:
-    ag = [t["ma"] for t in dm.tac_nhan().values() if t["kieu"] == "AGENT"] + ["viet-dang-tin-tuyen-dung"]
-    bang = "\n".join(f"| `{t['ma']}` | {'Agent' if t['kieu'] == 'AGENT' else 'Hàm'} | {', '.join(t['buoc'])} | {t['dau_ra']} | {t['noi_nhan']} |" for t in dm.tac_nhan().values())
+    ag = [t["ma"] for t in dm.tac_nhan().values() if t["kieu"] == "AGENT"] + list(dm.agent_rieng())
+    bang = "\n".join(f"| `{t['ma']}` | {'Hàm' if t['kieu'] == 'HAM' else 'Agent'} | {', '.join(t['buoc'])} | {t['dau_ra']} | {'theo bước kế tiếp của quy trình' if t.get('vai') or t['kieu'] == 'RIENG' else t['noi_nhan']} |" for t in [*dm.tac_nhan().values(), *dm.agent_rieng().values()])
     return f"""---
 name: hcns-dieu-phoi
 description: Điều phối công việc HCNS Đức Phát ở phiên chính. Nhận việc, chọn quy trình, giao gói cho tác nhân chuyên môn, nhận kết quả qua bộ thực thi, trình người có quyền. Chạy bằng claude --agent hcns-dieu-phoi, không gọi làm tác nhân con.
@@ -149,7 +149,7 @@ skills:
 omitClaudeMd: true
 {_hook('viet-dang', 'Bash|Write|WebFetch')}---
 
-# Viết và đăng tin tuyển dụng
+# Viết và đăng tin tuyển dụng (bản {dm.agent_rieng()['viet-dang-tin-tuyen-dung']['phien_ban']})
 
 Người giao đưa mã việc `V-…` và một trong hai việc: **VIẾT** hoặc **ĐĂNG**. Thiếu mã việc thì hỏi lại, không làm.
 Đứng ở thư mục gốc dự án. `hcns` dưới đây là `_CONG_CU/.venv/Scripts/python.exe _VAN_HANH_HCNS/dong_co/hcns.py`. Việc chạy thử thì thêm `--thu <tên>` ở cuối lệnh, ví dụ `hcns viec V-… --thu <tên>`. Mỗi lần gọi Bash chỉ một lệnh, không `cd`, không nối thêm lệnh khác; xem tệp thì dùng Read, Glob, Grep.
@@ -195,7 +195,7 @@ def tai_lieu() -> dict[str, str]:
         phieu += [f"| {k} | {_o(v)} |" for k, v in (
             ("Mục tiêu", t["muc_tieu"]), ("Khi nào gọi", t["goi_khi"]), ("Không gọi khi", t["loai_tru"]), ("Bước phục vụ", ", ".join(t["buoc"])), ("Đầu vào", f"`hop_dong/tac_nhan/{t.get('hop_dong') or t['ma']}.v1.json` › payload"),
             ("Đầu ra duy nhất", t["dau_ra"]), ("Nguồn được đọc", ", ".join(t["nguon"])), ("Quy tắc", ", ".join(t["quy_tac"])), ("Skill gốc", t["skill"]), ("Quyền", t["quyen"]), ("Không được làm", "; ".join(t["cam"])),
-            ("Khi lỗi", t["khi_loi"]), ("Bàn giao cho", t["noi_nhan"] + (", phải có xác nhận đã nhận" if t.get("can_xac_nhan") else "")), ("Người kiểm", t["nguoi_kiem"]), ("Người quyết", t["nguoi_quyet"]), ("Mức mật", t["mat"]),
+            ("Khi lỗi", t["khi_loi"]), ("Bàn giao cho", "bên làm bước kế tiếp của quy trình; bước cuối thì HCNS" if t.get("vai") else t["noi_nhan"] + (", phải có xác nhận đã nhận" if t.get("can_xac_nhan") else "")), ("Người kiểm", t["nguoi_kiem"]), ("Người quyết", t["nguoi_quyet"]), ("Mức mật", t["mat"]),
             ("Số lần thử, thời gian chờ", f"{t['so_lan_toi_da']} lần, {t['het_han_phut']} phút"))]
         phieu += ["", f"Ví dụ đạt: đầu vào `{json.dumps(vd['dat']['payload'], ensure_ascii=False)[:420]}`; kết quả `{json.dumps(vd['dat']['result'], ensure_ascii=False)[:420]}`.", "", f"Ví dụ bị từ chối: {vd['tu_choi']['vi_sao']}."]
     cot = {"nhom": "Nghiệp vụ", "luong": "Workflow", "buoc": "Bước", "loai": "Loại", "dau_ra": "Đầu ra", "chiu_trach_nhiem": "Người chịu trách nhiệm", "thuc_hien": "Skill, hàm hoặc Agent", "nguon": "Nguồn", "nhan": "Bước nhận", "tinh_trang": "Tình trạng"}

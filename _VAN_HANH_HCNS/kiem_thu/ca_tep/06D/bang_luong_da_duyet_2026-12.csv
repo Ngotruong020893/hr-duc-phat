@@ -1,0 +1,4 @@
+Mã,Lương hợp đồng,Công chuẩn,Công thực tế,Phụ cấp,Thu nhập chịu thuế,Bảo hiểm người lao động đóng,Người phụ thuộc,Thuế TNCN đã khấu trừ,Thực nhận
+TEST01,10000000,27,27,500000,10500000,1050000,0,0,9450000
+TEST02,12000000,27,27,0,12000000,1260000,0,0,10740000
+Tổng,,,,500000,22500000,2310000,0,0,20190000

@@ -1,0 +1,54 @@
+{
+ "ma_dot": "DOT-2701-MAY",
+ "phap_nhan": "MAY",
+ "don_vi": "MAY-HN",
+ "ma_vt": "VT-THU-KT",
+ "ten_vi_tri": "Nhân viên kỹ thuật lắp đặt",
+ "trang_thai_dot": "MO",
+ "hr_phu_trach": "HR-THU-01",
+ "nguoi_xu_ly_ngoai_le": "HCNS",
+ "han_goi_ngay_lam_viec": 2,
+ "tuan_lam_viec": "T2-T7",
+ "tieu_chi": {
+  "phien_ban": "THU-v1",
+  "trang_thai": "ĐÃ DUYỆT",
+  "nguoi_duyet": "người duyệt giả lập",
+  "ngay_duyet": "03/01/2027",
+  "danh_sach": [
+   {
+    "ma": "LD1",
+    "ten_ngan": "Đã trực tiếp lắp đặt hoặc sửa chữa máy công nghiệp",
+    "mo_ta": "Đã trực tiếp lắp đặt hoặc sửa chữa máy công nghiệp",
+    "vong": "CV",
+    "muc": "BAT_BUOC",
+    "khi_thieu": "CHO_BO_SUNG",
+    "bang_chung_chap_nhan": "CV ghi rõ người nộp tự làm; “hỗ trợ”, “phối hợp” chưa đủ",
+    "cau_hoi_bo_sung": "Anh/chị kể một lần gần nhất: đã trực tiếp lắp đặt hoặc sửa chữa máy công nghiệp?",
+    "cau_hoi": "Anh/chị cho biết: đã trực tiếp lắp đặt hoặc sửa chữa máy công nghiệp?",
+    "nguon": "tiêu chí thử"
+   },
+   {
+    "ma": "CT1",
+    "ten_ngan": "Khả năng đi công trình ở tỉnh",
+    "mo_ta": "Khả năng đi công trình ở tỉnh",
+    "vong": "SO_VAN",
+    "muc": "XAC_MINH",
+    "khi_thieu": "CHO_BO_SUNG",
+    "bang_chung_chap_nhan": "CV ghi rõ người nộp tự làm; “hỗ trợ”, “phối hợp” chưa đủ",
+    "cau_hoi_bo_sung": "Anh/chị kể một lần gần nhất: khả năng đi công trình ở tỉnh?",
+    "cau_hoi": "Anh/chị cho biết: khả năng đi công trình ở tỉnh?",
+    "nguon": "tiêu chí thử"
+   }
+  ]
+ },
+ "cham_diem": {
+  "ap_dung": false
+ },
+ "cau_hoi_chung": [
+  {
+   "ma": "SV1",
+   "cau": "Nếu trúng tuyển, sớm nhất anh/chị nhận việc từ ngày nào?",
+   "nguon": "ca thử"
+  }
+ ]
+}

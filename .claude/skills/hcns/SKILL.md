@@ -71,7 +71,7 @@ Trả lời các câu này bằng chính nội dung lệnh in ra, rút gọn cò
    - Báo nghi trùng: hỏi chị, hoặc nêu điểm khác bằng `--khac-viec`.
 
 ## 5. Làm từng bước
-Lệnh `viec` in các bước đang làm được. Bước có tác nhân riêng đã bật (đọc CV, đối soát công, soạn hoặc soát theo bước…) thì làm theo [references/tac-nhan.md](references/tac-nhan.md). Với mỗi bước:
+Lệnh `viec` in các bước đang làm được, kèm dòng “Agent phụ trách” và đúng lệnh phải gọi. **Bước có Agent phụ trách đang bật thì giao Agent đó**, theo [references/tac-nhan.md](references/tac-nhan.md); không tự làm thay. `buoc-xong` chỉ nhận khi có kết quả của Agent. Agent không dùng được (lỗi hai lần, đang tắt, thiếu nguồn bắt buộc) thì mới làm theo Skill, thêm `--khong-qua-agent "<lý do>"` và nói lý do đó cho chị. Với mỗi bước:
 
 1. **Bước có Skill** (`hr-…`, `loc-cv-…`): đọc `_SKILL_SRC/<tên>/SKILL.md`, làm đúng phần liên quan tới bước này. Skill nói lưu lên Drive thì **không lưu**, trừ khi chị vừa cho phép; ghi "Chưa lưu lên Drive".
 2. **Dữ liệu:** đọc Drive bằng connector, mã tệp ở `_LAM_SACH/_DRIVE_IDS.json`. Chỉ dùng dòng ĐÃ DUYỆT, đúng đơn vị, còn hiệu lực; nêu nguồn dạng `DL08 › CS-…`. Dòng CHỜ DUYỆT chỉ để tham khảo và phải ghi rõ. Không lục ổ đĩa hay Drive ngoài các tệp có mã ở đó và thư mục chị chỉ. Hai nguồn lệch thì ghi cả hai, `hcns cho-bo-sung`, hỏi người có quyền chọn.
@@ -81,10 +81,11 @@ Lệnh `viec` in các bước đang làm được. Bước có tác nhân riêng
 6. **Cổng soát** (`hr-soat-truoc-ky`, `hr-kiem-phap-ly`, `hr-doi-soat-luong`): người soạn không tự soát bài mình.
    - Agent soát của cổng đã bật: giao Agent theo mục *Agent theo bước* ở [references/tac-nhan.md](references/tac-nhan.md). Agent cho đạt và lệnh báo “ghi được ngay trong phiên này” thì đóng cổng, đi tiếp.
    - Chưa bật, hoặc lệnh báo phải ghi ở phiên khác: dừng tại đây, bảo chị mở phiên mới và nói "Tiếp tục việc <mã>".
-   - Agent chưa cho đạt: sửa bản, ghi lại bước soạn, soát lại. Không giao lại cùng một bản để xin kết luận khác.
+   - Agent chưa cho đạt: chạy đúng hai lệnh mà `nhan-ket-qua` in ra (`lam-lai`, `nap-buoc`); lỗi có mã tự đi kèm về Agent soạn. Không giao lại cùng một bản để xin kết luận khác. Được tự sửa hai lượt; hết lượt thì dừng, đưa chị các lỗi còn lại.
 7. **Công cụ lỗi**, không rõ đã ghi được chưa: `--chua-xac-minh "<lý do>"`, kiểm nơi nhận rồi `hcns xac-minh`. Không làm lại khi chưa kiểm.
 8. **Xem bản in:** không mở Word, Excel chạy ẩn để xuất PDF, vì trên máy này hay bị treo và giữ khóa tệp. Đọc lại nội dung tệp bằng mã, rồi nói rõ chưa xem bản in và nhờ chị mở xem bố cục.
-9. **Hết bước:** `hcns hoan-tat <mã> --ban-giao "<ai nhận, ở đâu>"`. Lệnh gợi ý việc nối tiếp thì hỏi chị có mở không.
+9. **Cần tệp Word để trình ký:** soát đạt rồi mới chạy `hcns tao-word <mã>`. Thiếu ngày hiệu lực, căn cứ hoặc đối tượng áp dụng thì hỏi chị rồi dừng, giữ mã việc; chưa tạo tệp Word, kể cả bản nháp, và không dùng mã của Skill khác để tạo. Lệnh tạo Word từ đúng bản đã soát và đọc lại, so từng chữ. Trình bản đã soát, đưa chị liên kết tệp Word, rồi dừng chờ người ký.
+10. **Hết bước:** `hcns hoan-tat <mã> --ban-giao "<ai nhận, ở đâu>"`. Lệnh gợi ý việc nối tiếp thì hỏi chị có mở không.
 
 Làm liền các bước AI tự làm được. Chỉ dừng khi gặp bước duyệt, bước người làm, cổng soát chưa có Agent, hoặc thiếu dữ liệu.
 

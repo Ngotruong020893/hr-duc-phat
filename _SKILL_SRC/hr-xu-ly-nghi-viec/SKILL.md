@@ -2,7 +2,7 @@
 name: hr-xu-ly-nghi-viec
 description: Xử lý đơn nghỉ, hết hạn không ký tiếp, thoả thuận chấm dứt, bỏ việc; tính ngày báo trước, trợ cấp, tiền phép, hạn thanh toán. Dùng khi có người nộp đơn nghỉ, hỏi phải báo trước bao lâu, muốn cho nghỉ. Không dùng khi sa thải do kỷ luật, thu tài sản.
 ---
-# HR Xử lý nghỉ việc · v1.3 · 24/12/2026
+# HR Xử lý nghỉ việc · v1.4 · 25/12/2026
 
 Đầu phiên đọc `BAI-HOC.md` và bài học của Skill này ở `DL35_FEEDBACK_LOOP › QUY_TAC`, trạng thái ĐÃ KIỂM CHỨNG hoặc ĐÃ DUYỆT; mỗi bài khớp tình huống là một bước phải kiểm trước khi trả kết quả. Cuối việc bắt buộc rút kinh nghiệm theo nguyên tắc 14 của hướng dẫn Project, kể cả khi không có lỗi. Nguyên tắc chung theo hướng dẫn Project.
 

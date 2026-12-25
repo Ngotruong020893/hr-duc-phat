@@ -23,7 +23,7 @@ Máy sinh từ `hcns.py`, không sửa tay. Tham số in đậm là bắt buộc
 | `bao-cao` | báo cáo kỳ | `--moc`, **`<ky> tuan/thang`** |
 | `ghi-nguon` | ghi tình trạng đọc nguồn | **`<nguon>`**, **`--ghi-chu`**, `--khong-doc-duoc` |
 | `phan-hoi` | ghi lỗi hoặc góp ý | **`--ma-loi`**, **`--noi-dung`**, `--viec` |
-| `buoc-xong` | ghi bước đã xong | **`<ma>`**, **`<buoc>`**, `--ket-qua`, `--tep`, `--bang-chung`, `--lan`, `--chua-xac-minh`, `--bai-hoc` |
+| `buoc-xong` | ghi bước đã xong | **`<ma>`**, **`<buoc>`**, `--ket-qua`, `--tep`, `--bang-chung`, `--lan`, `--chua-xac-minh`, `--bai-hoc`, `--khong-qua-agent` |
 | `bo-qua` | bước không áp dụng | **`<ma>`**, **`<buoc>`**, **`--ly-do`** |
 | `trinh` | trình duyệt | **`<ma>`**, **`<buoc>`**, **`--can-quyet`**, `--tep`, `--phuong-an`, `--anh-huong`, `--lan` |
 | `duyet` | ghi quyết định đồng ý | **`<ma>`**, **`--nguoi`**, **`--bang-chung`**, `--quyet-dinh`, `--ban`, `--lan`, `--thay-cho`, `--giay-uy-quyen`, `--uy-quyen-den` |
@@ -46,8 +46,10 @@ Máy sinh từ `hcns.py`, không sửa tay. Tham số in đậm là bắt buộc
 | `cv-tiep-nhan` | mở tiếp nhận khi ứng viên nhận lời | **`<ma>`**, **`--luot`**, **`--ngay`** |
 | `tac-nhan` | danh mục tác nhân, hoặc phiếu của một tác nhân | `--ma` |
 | `kiem-tac-nhan` | kiểm chéo danh mục tác nhân, quy tắc, nguồn, hợp đồng | Không có |
+| `kiem-ket-noi` | kiểm mọi chỗ nối: đường gọi, Skill, quyền, nguồn, hợp đồng, bên nhận, vòng lặp, ca thử, phiên bản; xuất bản đồ kèm bằng chứng | `--ra`, `--so-viec`, `--chot`, `--du` |
+| `tao-word` | tạo tệp Word để trình ký từ đúng bản đã soát, đọc lại và so chữ | **`<ma>`** |
 | `sinh-tac-nhan` | sinh .claude/agents, phiếu đặc tả, ma trận từ danh mục | Không có |
-| `nap-dau-vao` | nạp phiếu đầu vào của một việc | **`<ma>`**, **`--tep`** |
+| `nap-dau-vao` | nạp dữ liệu cho hàm (--ham <tên hàm>, chưa có --tep thì in khuôn), hoặc nạp cả phiếu đầu vào của một việc | **`<ma>`**, `--tep`, `--ham`, `--nguon`, `--yeu-cau`, `--duyet` |
 | `cv-nap` | nạp hồ sơ ứng tuyển đã tiếp nhận vào việc 02B | **`<ma>`**, **`--danh-muc`**, **`--cau-hinh`**, `--vi-tri-mo` |
 | `chuoi` | tình trạng từng hồ sơ trong chuỗi tác nhân | **`<ma>`** |
 | `chay-tiep` | chạy hàm sẵn sàng, đóng gói việc cho Agent | **`<ma>`**, `--toi-da` |

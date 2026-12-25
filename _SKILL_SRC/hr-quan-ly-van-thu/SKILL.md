@@ -2,7 +2,7 @@
 name: hr-quan-ly-van-thu
 description: Cấp số, vào sổ, lưu và theo dõi hiệu lực văn bản đi, công văn đến, con dấu, chữ ký số. Dùng khi cần số quyết định, tìm bản đang có hiệu lực, vừa nhận công văn. Không dùng khi soạn nội dung (hr-soan-van-ban) hoặc giải thích quy chế.
 ---
-# HR Quản lý văn thư · v1.2 · 24/12/2026
+# HR Quản lý văn thư · v1.3 · 25/12/2026
 
 Đầu phiên đọc `BAI-HOC.md` và bài học của Skill này ở `DL35_FEEDBACK_LOOP › QUY_TAC`, trạng thái ĐÃ KIỂM CHỨNG hoặc ĐÃ DUYỆT; mỗi bài khớp tình huống là một bước phải kiểm trước khi trả kết quả. Cuối việc bắt buộc rút kinh nghiệm theo nguyên tắc 14 của hướng dẫn Project, kể cả khi không có lỗi. Nguyên tắc chung theo hướng dẫn Project.
 

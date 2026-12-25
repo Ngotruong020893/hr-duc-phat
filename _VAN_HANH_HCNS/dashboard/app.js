@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s);
 let T = null;
 const MAN = {'hom-nay': 'Hôm nay', 'cho-duyet': 'Chờ duyệt', 'tac-nhan': 'Agent và tự động hóa', 'du-lieu': 'Dữ liệu và báo cáo'};
 const LOP = {CHO_DUYET: 'vang', CHO_BO_SUNG: 'vang', TRA_LAI: 'vang', BI_CHAN: 'do'};
-const KQ = {ok: ['Đạt', ''], da_xac_nhan: ['Đã xác nhận', ''], needs_input: ['Chờ người trả lời', 'vang'], needs_approval: ['Chờ duyệt', 'vang'], blocked: ['Thiếu dữ liệu', 'vang'], da_tra_loi: ['Đã trả lời', ''], LOI: ['Lỗi', 'do'], DANG_CHAY: ['Đang chạy', ''], THANH_CONG: ['Đạt', '']};
+const KQ = {ok: ['Đạt', ''], da_xac_nhan: ['Đã xác nhận', ''], needs_input: ['Chờ người trả lời', 'vang'], needs_approval: ['Chờ duyệt', 'vang'], blocked: ['Thiếu dữ liệu', 'vang'], da_tra_loi: ['Đã trả lời', ''], LOI: ['Lỗi', 'do'], DANG_CHAY: ['Đang chạy', ''], THAY_THE: ['Không còn dùng', ''], THANH_CONG: ['Đạt', '']};
 
 function h(the, tt, ...con) {
   const e = document.createElement(the);

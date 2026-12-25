@@ -2,7 +2,7 @@
 name: hr-giai-quyet-khieu-nai
 description: Tiếp nhận đơn, tin nhắn tố quản lý, quấy rối, phân biệt đối xử, trả lương bất công; lập phiếu, hạn, kế hoạch xác minh, dự thảo trả lời. Dùng khi có người tố cáo hoặc giấy mời toà. Không dùng khi kiểm lương tính thiếu (hr-doi-soat-luong), kỷ luật.
 ---
-# HR Giải quyết khiếu nại · v1.4 · 24/12/2026
+# HR Giải quyết khiếu nại · v1.5 · 25/12/2026
 
 Đầu phiên đọc `BAI-HOC.md` và bài học của Skill này ở `DL35_FEEDBACK_LOOP › QUY_TAC`, trạng thái ĐÃ KIỂM CHỨNG hoặc ĐÃ DUYỆT; mỗi bài khớp tình huống là một bước phải kiểm trước khi trả kết quả. Cuối việc bắt buộc rút kinh nghiệm theo nguyên tắc 14 của hướng dẫn Project, kể cả khi không có lỗi. Nguyên tắc chung theo hướng dẫn Project.
 

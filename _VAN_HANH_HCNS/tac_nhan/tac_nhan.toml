@@ -11,6 +11,39 @@ quyen = "Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, kh�
 khi_loi = "Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi"
 ban_giao_quy_tac = "QT-BG-01"
 
+# Agent soát trả sửa thì bước soạn được tự sửa tối đa chừng này lượt; hết lượt thì chuyển người có quyền xem, kèm lỗi còn lại.
+[vong_soat]
+tu_sua_toi_da = 2
+
+# Agent riêng: có công cụ và cách làm riêng, không chạy qua gói GOI.md. Khai ở đây để có chủ bước, phiên bản, điều kiện gọi, bên nhận như các Agent khác.
+# bat chỉ là được giao việc viết; quyền đăng lên Page thật nằm riêng ở cau_hinh/dang_bai.toml.
+[[agent_rieng]]
+ma = "viet-dang-tin-tuyen-dung"
+phien_ban = "1.1"
+bat = true
+nhom = "02"
+muc_tieu = "Viết bài, tin tuyển cho Page Đức Phát Tuyển Dụng; đăng hoặc hẹn giờ bài đã đủ hai quyết định trong sổ"
+goi_khi = "Việc 02F, hoặc bước soạn, bước đăng của 02A khi kênh là Page Facebook"
+loai_tru = "Duyệt, chấm CV, trả lời bình luận, chạy quảng cáo, tin cho kênh khác Page"
+dau_ra = "Tệp bài có bản đăng Facebook và phiếu cho HR; liên kết bài khi đã đăng"
+nguon = ["DL11.VI_TRI", "DL16.DOT_TUYEN"]
+skill = "noi-dung-page-tuyen-dung-duc-phat"
+buoc = ["02A.B4", "02A.B7", "02F.B1", "02F.B4"]
+nguoi_kiem = "HCNS"
+nguoi_quyet = "HCNS"
+cam = ["Trình, duyệt, cho phép đăng", "Đăng ngoài lệnh dang-bai", "Hỏi, đọc, ghi khóa Page"]
+mat = "M2"
+
+[agent_rieng.dieu_kien]
+"02A.B4" = "kênh đăng là Page Facebook Đức Phát Tuyển Dụng"
+"02A.B7" = "kênh đăng là Page Facebook Đức Phát Tuyển Dụng"
+
+[agent_rieng.loi_giao]
+B1 = "VIẾT việc {ma}."
+B4 = "VIẾT việc {ma}."
+B7 = "ĐĂNG việc {ma}."
+"02F.B4" = "ĐĂNG việc {ma}."
+
 # Skill riêng theo vị trí: bộ thực thi đưa tệp quy ước của Skill vào gói của ba Agent dưới đây khi hồ sơ đúng vị trí. Vị trí khác dùng Skill chung.
 [[skill_vi_tri]]
 ma = "VT08"
@@ -334,13 +367,14 @@ mat = "M3"
 
 [[tac_nhan]]
 ma = "kiem-de-nghi-dich-vu"
+phien_ban = "1.1"
 kieu = "HAM"
 nhom = "10"
 muc_tieu = "Kiểm phiếu đề nghị đã đủ thông tin chưa"
 goi_khi = "Có phiếu đề nghị và biểu mẫu áp dụng"
 loai_tru = "Chọn nhà cung cấp, đặt dịch vụ"
 dau_ra = "Phiếu kiểm tra tính đầy đủ"
-nguon = ["DL03.BIEU_MAU", "DL08.CHINH_SACH", "DL31.DICH_VU"]
+nguon = ["DL03.BIEU_MAU", "DL08.CHINH_SACH", "DL31.DICH_VU", "YEU_CAU.VIEC", "TEP_KEM.VIEC"]
 skill = "hr-quan-ly-hanh-chinh"
 quy_tac = ["QT-HC-01"]
 buoc = ["10D.B1", "11A.B1"]
@@ -494,6 +528,7 @@ dau_ra = "Bản nháp tuyển dụng kèm phiếu dữ kiện"
 nguon = ["DL01.THAM_QUYEN", "DL02.DINH_BIEN", "DL03.BIEU_MAU", "DL04.SO_VAN_BAN", "DL05.THAM_SO", "DL08.CHINH_SACH", "DL09.THANG_LUONG", "DL11.VI_TRI", "DL11.TIEU_CHI_CV", "DL11.DIEU_KIEN_KO", "DL12.NHAN_SU", "DL16.DOT_TUYEN", "DL16.HO_SO_UNG_TUYEN", "YEU_CAU.VIEC", "TEP_KEM.VIEC", "BAN_NHAP.VIEC"]
 skill = "hr-to-chuc-phong-van"
 quy_tac = ["QT-SOAN-01", "QT-SOAN-02", "QT-SOAN-03", "QT-SOAN-04", "QT-N02-01"]
+dieu_kien = { "02A.B4" = "tin cho kênh khác Page Facebook" }
 buoc = ["02A.B1", "02A.B2", "02A.B4", "02D.B2", "02D.B3", "02D.B5", "02E.B1", "02E.B4", "02E.B8"]
 thu_tu = 1
 hop_dong = "soan-viec"

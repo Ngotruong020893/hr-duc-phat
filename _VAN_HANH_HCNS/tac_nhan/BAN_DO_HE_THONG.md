@@ -79,6 +79,13 @@ Chị giao xây ngày 24/12/2026. Mỗi Agent chỉ đọc một gói dữ liệ
 
 Bài Page, tin tuyển trên Page: Agent `viet-dang-tin-tuyen-dung` viết theo Skill `noi-dung-page-tuyen-dung-duc-phat`, đăng bằng lệnh `dang-bai` (`dong_co/dang_bai.py`) sau khi sổ có đủ duyệt nội dung và cho phép đăng (02F, 02A). Công tắc: `cau_hinh/dang_bai.toml`, đang tắt. Kỷ luật, khiếu nại: Agent chỉ xếp dòng thời gian và soạn nháp hồ sơ, không kết luận lỗi, không chọn hình thức xử lý.
 
+### Đường nối giữa Agent và quy trình
+- **Ai được gọi ở bước nào:** `hcns viec <mã việc>` in tên Agent, phiên bản, đang bật hay tắt, lệnh gọi. `buoc-xong` không nhận bước có Agent đang bật mà thiếu kết quả của Agent đó, trừ khi ghi rõ lý do.
+- **Kết quả đi đâu:** sổ ghi bốn mốc đã tạo, đã chuyển, đã nhận, trả sửa cho từng bên nhận. Bước bị bỏ qua thì kết quả chuyển thẳng cho bên đứng sau.
+- **Soát trả sửa:** lỗi có mã quay về đúng Agent soạn. Tự sửa tối đa hai lượt, sau đó chuyển người.
+- **Kiểm toàn bộ chỗ nối:** `hcns kiem-ket-noi`, chạy trước mỗi lần phát hành. Mốc đã chốt ở [moc_ket_noi.json](moc_ket_noi.json).
+- **Thêm, đổi, gỡ Agent:** theo [04_NOI_AGENT_MOI.md](../huong_dan/04_NOI_AGENT_MOI.md).
+
 ## 4. Ba lớp chặn
 1. **Khai báo của Agent:** Agent chuyên môn chỉ có quyền đọc tệp.
 2. **Móc chặn trước mỗi lần dùng công cụ:** Agent chỉ mở được gói của lần chạy; điều phối không chạm được sổ, mã, Drive. Đã thử ngay trong thư mục `<thư mục dự án>`: móc chặn đúng. Ở phiên thường, móc của điều phối không áp cho phiên chính; lớp 3 vẫn chặn. 

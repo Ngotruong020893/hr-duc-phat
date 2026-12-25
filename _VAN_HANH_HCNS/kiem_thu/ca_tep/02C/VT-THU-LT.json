@@ -1,0 +1,66 @@
+{
+ "ma_dot": "DOT-2701-MAY",
+ "phap_nhan": "MAY",
+ "don_vi": "MAY-HN",
+ "ma_vt": "VT-THU-LT",
+ "ten_vi_tri": "Lễ tân",
+ "trang_thai_dot": "MO",
+ "hr_phu_trach": "HR-THU-01",
+ "nguoi_xu_ly_ngoai_le": "HCNS",
+ "han_goi_ngay_lam_viec": 2,
+ "tuan_lam_viec": "T2-T7",
+ "tieu_chi": {
+  "phien_ban": "THU-v1",
+  "trang_thai": "ĐÃ DUYỆT",
+  "nguoi_duyet": "người duyệt giả lập",
+  "ngay_duyet": "03/01/2027",
+  "danh_sach": [
+   {
+    "ma": "LT1",
+    "ten_ngan": "Từng trực tiếp đón khách hoặc trực điện thoại từ 1 năm",
+    "mo_ta": "Từng trực tiếp đón khách hoặc trực điện thoại từ 1 năm",
+    "vong": "CV",
+    "muc": "BAT_BUOC",
+    "khi_thieu": "CHO_BO_SUNG",
+    "bang_chung_chap_nhan": "CV ghi rõ người nộp tự làm; “hỗ trợ”, “phối hợp” chưa đủ",
+    "cau_hoi_bo_sung": "Anh/chị kể một lần gần nhất: đã trực tiếp lập báo giá cho khách hàng doanh nghiệp?",
+    "cau_hoi": "Anh/chị cho biết: từng trực tiếp đón khách hoặc trực điện thoại từ 1 năm?",
+    "nguon": "tiêu chí thử"
+   },
+   {
+    "ma": "LT2",
+    "ten_ngan": "Dùng được Word và Excel",
+    "mo_ta": "Dùng được Word và Excel",
+    "vong": "CV",
+    "muc": "BAT_BUOC",
+    "khi_thieu": "CHO_BO_SUNG",
+    "bang_chung_chap_nhan": "CV ghi rõ người nộp tự làm; “hỗ trợ”, “phối hợp” chưa đủ",
+    "cau_hoi_bo_sung": "Anh/chị kể một lần gần nhất: đã trực tiếp lập báo giá cho khách hàng doanh nghiệp?",
+    "cau_hoi": "Anh/chị cho biết: dùng được Word và Excel?",
+    "nguon": "tiêu chí thử"
+   },
+   {
+    "ma": "LT3",
+    "ten_ngan": "Từng nhận, vào sổ, chuyển thư hoặc công văn",
+    "mo_ta": "Từng nhận, vào sổ, chuyển thư hoặc công văn",
+    "vong": "CV",
+    "muc": "UU_TIEN",
+    "khi_thieu": "CHO_BO_SUNG",
+    "bang_chung_chap_nhan": "CV ghi rõ người nộp tự làm; “hỗ trợ”, “phối hợp” chưa đủ",
+    "cau_hoi_bo_sung": "Anh/chị kể một lần gần nhất: đã trực tiếp lập báo giá cho khách hàng doanh nghiệp?",
+    "cau_hoi": "Anh/chị cho biết: từng nhận, vào sổ, chuyển thư hoặc công văn?",
+    "nguon": "tiêu chí thử"
+   }
+  ]
+ },
+ "cham_diem": {
+  "ap_dung": false
+ },
+ "cau_hoi_chung": [
+  {
+   "ma": "SV1",
+   "cau": "Nếu trúng tuyển, sớm nhất anh/chị nhận việc từ ngày nào?",
+   "nguon": "ca thử"
+  }
+ ]
+}

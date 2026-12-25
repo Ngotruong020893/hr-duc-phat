@@ -430,6 +430,56 @@ def test_chua_nhan_thi_chua_hoan_tat(ban):
     assert so.hoan_tat(w["ma"], "HCNS, bảng công")["trang_thai"] == "HOAN_TAT"
 
 
+def _cong(ban):
+    so = ban.so()
+    w, _ = so.nhan("Kiểm tra công tháng 12 Máy Hà Nội", "05A", "MAY-HN", "", "2026-12")
+    so.xong_buoc(w["ma"], "B1", "Đủ dữ liệu")
+    dp.nap(so, w["ma"], str(mau.phieu_cong(ban.v.goc / "c", NGAY)))
+    return so, w["ma"], dp.chay_ham(so, w["ma"], "doi-soat-cong")[0]
+
+
+def test_ky_nhan_roi_buoc_nhan_xong_thi_ghi_da_dung(ban):
+    """Ký nhận trước hay sau khi bước nhận xong đều phải để lại dấu: kết quả đã được dùng ở bước nào."""
+    so, ma, r = _cong(ban)
+    b = f"BG-{r['run_id']}"
+    dp.xac_nhan(so, b, "Quản lý trực tiếp", True, "Tin nhắn 10:00")
+    assert not so.ban_giao[b].get("dung")
+    so = ban.di(ma)
+    assert so.ban_giao[b]["dung"] == "BUOC B3" and so.ban_giao[b]["bang_chung"] == "Tin nhắn 10:00"
+
+
+def test_ky_nhan_sau_khi_buoc_nhan_da_xong(ban):
+    so, ma, r = _cong(ban)
+    so = ban.di(ma)
+    dp.xac_nhan(so, f"BG-{r['run_id']}", "Quản lý trực tiếp", True, "Tin nhắn 10:00")
+    assert so.ban_giao[f"BG-{r['run_id']}"]["dung"] == "BUOC B3"
+
+
+def test_nguoi_phai_ky_nhan_da_duyet_thi_la_da_nhan(ban):
+    """07B: người nhận danh sách minh chứng cũng là người duyệt bước sau. Duyệt có bằng chứng là đã nhận; bản cũ đã có bản mới thay thì không chặn việc."""
+    import ket_noi as kn
+    so = ban.so()
+    w, _ = so.nhan("Rà KPI tháng 12 của kho", "07B", "MAY-HN", "Kỳ 12/2026", "2026-12")
+    art = so.v.goc / "kq.json"
+    art.write_text("{}", encoding="utf-8")
+    from nen import bam_tep
+    def bg(h, run, nguoi="Quản lý trực tiếp"):
+        so.chay[run] = {"agent": "kiem-minh-chung-kpi", "mat": "M2", "nguon": [], "cau_hoi": "", "run_id": run, "ma": w["ma"]}
+        so.ghi("BAN_GIAO", w["ma"], {"handoff_id": h, "task_id": w["ma"], "from_step": "B2", "to_step": "B3", "artifact_ref": "kq.json", "revision": 1, "acceptance_rule_id": "QT-BG-01-v1",
+                                     "receiver": nguoi, "ack_status": "DA_CHUYEN", "run_id": run, "bam_kq": bam_tep(art), "doi_tuong": "", "bat_buoc": True})
+    bg("BG-1", "R1"); bg("BG-2", "R2"); bg("BG-3", "R3", "Kế toán")
+    assert [b["handoff_id"] for b in kn.ky_nhan(so, so.lay(w["ma"]))] == ["BG-2", "BG-3"]
+    kn.khi_quyet(so, so.lay(w["ma"]), "B3", "Quản lý trực tiếp", "")  # không có bằng chứng thì không tính là đã nhận
+    assert so.ban_giao["BG-2"]["ack_status"] == "DA_CHUYEN"
+    kn.khi_quyet(so, so.lay(w["ma"]), "B3", "Quản lý trực tiếp", "Tin nhắn 09:00")
+    assert (so.ban_giao["BG-2"]["ack_status"], so.ban_giao["BG-2"]["dung"]) == ("DA_NHAN", "QUYET B3")
+    assert [b["handoff_id"] for b in kn.ky_nhan(so, so.lay(w["ma"]))] == ["BG-3"], "Người khác duyệt không thay được chữ nhận của Kế toán"
+    bg("BG-4", "R4")
+    art.write_text("[]", encoding="utf-8")
+    kn.khi_quyet(so, so.lay(w["ma"]), "B3", "Quản lý trực tiếp", "Tin nhắn 09:30")
+    assert so.ban_giao["BG-4"]["ack_status"] == "DA_CHUYEN", "Tệp đã đổi sau khi chuyển thì không tự nhận"
+
+
 # ---------- ba chuỗi bắt buộc ----------
 def test_chuoi_1_xu_ly_cv_moi(cv, ban):
     """Quét → nhận diện → hồ sơ mơ hồ dừng, hồ sơ khác đi tiếp → nhân sự xác nhận → mở lại phiên → chạy nốt → bàn giao sơ vấn."""

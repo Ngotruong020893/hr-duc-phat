@@ -21,6 +21,7 @@ from pathlib import Path
 import danh_muc as dm
 import hau_kiem as hk
 import hop_dong as hd
+import ket_noi as kn
 import kiem_so as ks
 import quy_trinh as qt
 from hop_dong import LoiHopDong
@@ -239,6 +240,27 @@ def _may_phap_ly(trang: list[str], bang: dict, cty: str, ngay_ky: date, nhom: st
     return d
 
 
+def _chan_bang_nguoi(tep, ban: list[dict], cau_hinh: str) -> None:
+    """Bảng lương, bảng công từng người chỉ máy được đọc. Phiên nạp kèm chính các bảng đó thì chặn ngay, không để lọt vào gói của Agent."""
+    kin = {x["bam"] for x in ban}
+    if cau_hinh and Path(cau_hinh).is_file():
+        try:
+            c = doc_json(Path(cau_hinh))
+            kin |= {bam_tep(p) for x in [c.get("bang_luong") or {}, *(c.get("nguon") or [])] if x.get("tep") and (p := Path(cau_hinh).parent / x["tep"]).is_file()}
+        except (ValueError, AttributeError):
+            pass  # cấu hình hỏng thì _may_luong báo đúng lỗi
+    if trung := [Path(x).name for x in tep if Path(x).is_file() and bam_tep(Path(x)) in kin]:
+        _loi("PRIVATE_DATA", f"{', '.join(trung)} là bảng từng người, không đưa vào gói của doi-soat-luong. Máy tự đọc bảng qua --cau-hinh. Nạp lại, bỏ tệp này khỏi --tep")
+
+
+def _chan_o_chua_tinh(ds: list[Path]) -> None:
+    """Ô có công thức mà chưa có kết quả thì đọc ra trống, bước soát dễ hiểu thành 0. Chặn trước khi đóng gói."""
+    import tinh_o
+    for p in ds:
+        if p.is_file() and (o := tinh_o.chua_tinh(p)):
+            _loi("FORMULA_NOT_CALCULATED", f"{p.name} có {len(o)} ô công thức chưa có kết quả ({', '.join(o[:3])}). Chạy lại hcns bien-tap cho tệp này để máy tính, hoặc mở bằng Excel rồi bấm Lưu; tệp đổi thì ghi lại bước đã nộp")
+
+
 def _may_luong(cau_hinh: str, ban: list[dict]) -> tuple[list[dict], list[str]]:
     """Chạy đối soát độc lập của Skill. Cấu hình phải trỏ đúng bảng lương đang ở cổng."""
     p = Path(cau_hinh)
@@ -248,6 +270,7 @@ def _may_luong(cau_hinh: str, ban: list[dict]) -> tuple[list[dict], list[str]]:
     bl = p.parent / ch["bang_luong"]["tep"]
     if not bl.is_file() or bam_tep(bl) not in {b["bam"] for b in ban}:
         _loi("ARTIFACT_CHANGED", "Tệp cấu hình đang trỏ tới bảng lương khác bản đang ở cổng soát")
+    _chan_o_chua_tinh([p.parent / x["tep"] for x in ch.get("nguon") or [] if x.get("tep")])
     with tempfile.TemporaryDirectory() as g:
         d = _chay_ma("hr-doi-soat-luong", "doi_soat", ["--cau-hinh", str(p), "--ra", str(Path(g) / "ds.xlsx")])
         b = dict(doc_bang(Path(g) / "ds.xlsx"))
@@ -296,8 +319,13 @@ def _loi_giao(so, w: dict, l: dict, b: dict, yeu_cau: str) -> str:
     if xong := [(m, s) for m in qt.to_tien(l, b["ma"]) if (s := w["buoc"].get(m)) and s["tt"] == "XONG"]:
         ra.append("Kết quả các bước trước:")
         ra += [f"- {m} {qt.buoc(l, m)['ten']}: {s['ket_qua'] or 'đã xong'}" for m, s in xong]
+    if da := [r for r in so.chay.values() if (r["ma"], r["buoc"]) == (w["ma"], b["ma"]) and r["kq"] == "da_tra_loi" and r.get("bang_chung")]:
+        ra.append("Người có quyền đã trả lời câu Agent hỏi ở bước này, dùng làm dữ kiện, không hỏi lại:")
+        ra += [f"- Hỏi: {r.get('cau_hoi') or 'xem ' + r['run_id']} Trả lời ({r.get('nguoi') or 'không ghi'}): {'. '.join(x for x in (r.get('gia_tri'), r['bang_chung']) if x)}" for r in da[-6:]]
     if w["trang_thai"] == "TRA_LAI" and w["ly_do"]:
         ra.append(f"Bị trả lại, phải sửa: {w['ly_do']}")
+    elif stt := w.get("mo_stt", {}).get(b["ma"]):
+        ra.append(f"Bước này đã mở lại (sổ dòng {stt}). {so.sk[stt - 1]['dl']['mo_ta']}")
     return "\n".join(ra)
 
 
@@ -316,6 +344,8 @@ def nap_buoc(so, ma: str, buoc: str, yeu_cau: str = "", tep=(), nguon=(), loc=()
     t = ts[0]
     if not so.v.thu and (not dm.che_do()["chay_that"] or t["ma"] not in dm.che_do()["bat"]):
         _loi("AGENT_DISABLED", f"{t['ma']} chưa được bật ở sổ việc thật. Làm bước này theo Skill như cũ")
+    if t["vai"] == "SOAN":
+        kn.kiem_vong_soat(so, w, buoc)
     cty, nay, soat, g = CONG_TY.get(w["don_vi"], CHUNG), so.v.ngay(), t["vai"] == "SOAT", kho_viec(so, ma) / "nguon"
     tai = ks_ngay(ngay_ky) if ngay_ky else nay
     ng, ref_ban, ref_dl, truoc = [], [], [], []
@@ -339,6 +369,11 @@ def nap_buoc(so, ma: str, buoc: str, yeu_cau: str = "", tep=(), nguon=(), loc=()
         if not (soat and t["ma"] == "doi-soat-luong"):  # bảng lương từng người không đưa cho Agent, chỉ đưa kết quả đối soát
             r = luu(f"NHAP-{x['buoc']}-v{x['so']}", NHAP, doc_tep(x["tep"]))
             (ref_ban if soat else truoc).append(r)
+    kq_truoc = [] if t["ma"] == "doi-soat-luong" else kn.ket_qua_truoc(so, w, buoc)  # bước trước không có tệp thì nội dung nằm ở kết quả của tác nhân
+    for x in kq_truoc:
+        (ref_dl if soat else truoc).append(luu(f"KQ-{x['buoc']}-{x['agent']}", NHAP, [f"(Kết quả của bước {x['buoc']}, {x['agent']}, lần chạy {x['run']})", x["chu"]]))
+    if not soat and (loi := kn.loi_soat(so, w, buoc)):
+        truoc.append(luu(f"LOI-SOAT-{buoc}", NHAP, [f"(Lỗi phải sửa ở lần làm lại này. Sửa đủ từng mã, chỗ không sửa được thì nêu ở con_thieu)\n{loi}"]))
     if soat and not ban:
         _loi("MISSING_INPUT", f"Chưa có bản nào ở các bước trước {buoc} để soát. Ghi bước soạn kèm tệp trước")
     cu = next((x for x in reversed(w["ban"]) if x["buoc"] == buoc), None)
@@ -346,12 +381,15 @@ def nap_buoc(so, ma: str, buoc: str, yeu_cau: str = "", tep=(), nguon=(), loc=()
         p = Path(cu["tep"]) if Path(cu["tep"]).is_absolute() else so.v.goc / cu["tep"]
         if p.is_file():
             truoc.append(luu(f"NHAP-{buoc}-v{cu['so']}", NHAP, [f"(Bản {cu['so']} của chính bước này, bị mở lại để sửa)", *doc_tep(p)]))
+    if t["ma"] == "doi-soat-luong":
+        _chan_bang_nguoi(tep, ban, cau_hinh)
+    _chan_o_chua_tinh([x["tep"] for x in ban] + [Path(x) for x in tep])
     for i, x in enumerate(tep, 1):
         ref_dl.append(luu(f"TEP{i}", KEM, [f"Tên tệp: {Path(x).name}", *doc_tep(Path(x))], ngay_tep(Path(x))))
     sk = [s for s in b["skill"] if s.startswith("hr-") and (SKILL_SRC / s).is_dir()]
     ma_dl = set(_MA_DL.findall(chu_skill_nhieu(sk) + "\n" + "\n".join(chu_skill_nhieu([s]) for m in qt.to_tien(l, buoc) for s in qt.buoc(l, m)["skill"] if soat and s.startswith("hr-") and (SKILL_SRC / s).is_dir())))
     than_ban = [y for x in ban if t["ma"] != "doi-soat-luong" for y in doc_tep(x["tep"])]
-    ma_dl |= set(_MA_DL.findall("\n".join(than_ban)))
+    ma_dl |= set(_MA_DL.findall("\n".join([*than_ban, *(x["chu"] for x in kq_truoc)])))
     goc_bang, dv_duyet, bang_nguon = {}, dict(x.split("=", 1) for x in duyet), []
     for x in nguon:
         loai, dau, p = x.partition("=")
@@ -385,7 +423,7 @@ def nap_buoc(so, ma: str, buoc: str, yeu_cau: str = "", tep=(), nguon=(), loc=()
         dat = c["CAN_DUYET"] != "CO" or co_tt or loai in dv_duyet
         ref_dl.append(luu(loai.split(".")[0] + "-" + loai.split(".")[1].replace("_", "-"), loai, trang or doc_tep(p), ngay_tep(p), trang_thai="KHONG_AP_DUNG" if c["CAN_DUYET"] != "CO" else "DA_DUYET" if dat else "CHO_DUYET",
                           bang_chung_duyet=dv_duyet.get(loai) or ("Theo cột trạng thái từng dòng" if co_tt else ""), **({"ky": ky} if ky else {}), **({"phap_nhan": CHUNG, "don_vi": CHUNG} if c["PHAM_VI"] == "CHUNG" else {})))
-    tb = {"agent": t["ma"], "yeu_cau_ref": r_yc, "tai_lieu_refs": ref_dl, "ngay_lam": nay.isoformat(), "ban": [{k: x[k] for k in ("buoc", "so", "bam")} for x in ban]}
+    tb = {"agent": t["ma"], "yeu_cau_ref": r_yc, "tai_lieu_refs": ref_dl, "ngay_lam": nay.isoformat(), "ban": [{k: x[k] for k in ("buoc", "so", "bam")} for x in ban], "kq_truoc": [{k: x[k] for k in ("buoc", "run")} for x in kq_truoc], "lan_mo": w.get("mo_stt", {}).get(buoc, 0)}
     if soat:
         tb |= {"ban_refs": ref_ban, "may_kiem_ref": luu("MAY", MAY, may[1]), "ngay_ky": tai.isoformat(), "so_phat_hien": len(may[0])}
         if thieu := [x for x in t.get("nguon_bat_buoc", []) if x not in goc_bang]:
@@ -464,6 +502,10 @@ def payload(so, w: dict, t: dict, v: dict, buoc: str) -> tuple[dict, list[dict]]
     b = qt.buoc(so.luong(w), buoc)
     if [{k: x[k] for k in ("buoc", "so", "bam")} for x in ban_hien_tai(so, w, b)] != tb["ban"]:
         _loi("SOURCE_CHANGED", f"Các bước trước {buoc} đã có bản khác từ lúc nạp. Nạp lại bằng nap-buoc")
+    if t["ma"] != "doi-soat-luong" and [{"buoc": x["buoc"], "run": x["run"]} for x in kn.ket_qua_truoc(so, w, buoc)] != tb.get("kq_truoc", []):
+        _loi("SOURCE_CHANGED", f"Các bước trước {buoc} đã có kết quả khác từ lúc nạp. Nạp lại bằng nap-buoc")
+    if t["vai"] == "SOAN" and tb.get("lan_mo", 0) != w.get("mo_stt", {}).get(buoc, 0):
+        _loi("SOURCE_CHANGED", f"Bước {buoc} đã mở lại sau lần nạp trước. Nạp lại bằng nap-buoc")
     sk = [s for s in b["skill"] if s.startswith("hr-") and (SKILL_SRC / s).is_dir()]
     p = {"buoc": buoc, "yeu_cau_ref": tb["yeu_cau_ref"], "tai_lieu_refs": tb["tai_lieu_refs"], "skill": sk, "ngay_lam": tb["ngay_lam"]}
     if t["vai"] == "SOAT":
@@ -520,6 +562,18 @@ def _gay_dong(s: str) -> str:
     return "\n".join(ra)
 
 
+THIEU_CHAN = "- Thông báo, quyết định, quy định, hợp đồng, phụ lục mà dữ liệu chưa có ngày hiệu lực, căn cứ hoặc đối tượng áp dụng: viết phần đã đủ, để [CẦN ĐIỀN: …], ghi mục đó vào `con_thieu` với `chan` là true và trả `needs_input`. Số văn bản, ngày ký, họ tên người ký để trống là bình thường, không chặn."
+
+
+def _viec_cua_cong_sau(ma: str, lg: dict, buoc: str) -> list[str]:
+    """Soát trước ký không dừng vì thiếu bảng tra luật khi ngay sau đó còn cổng pháp lý: việc đó của cổng sau, cổng sau vẫn chặn."""
+    if ma != "soat-truoc-ky":
+        return []
+    sau = [b["ma"] for b in lg["buoc"] if buoc in qt.to_tien(lg, b["ma"]) and any(t["ma"] == "kiem-phap-ly" for t in dm.cua_buoc(lg["ma"], b["ma"]))]
+    return [f"- Căn cứ luật trong bài: chỉ xem số hiệu, ngày, tên văn bản viết trong bài có thống nhất không, và so với tham số luật nếu gói có văn bản đó. Hiệu lực, nội dung điều khoản, văn bản luật chưa có trong gói là việc của cổng kiểm pháp lý ở bước {sau[0]}: "
+            "không ghi thành lỗi, không ghi CAN_TRA, chỉ nêu một dòng ở phần không kiểm được."] if sau else []
+
+
 def goi(yc: dict, l: dict) -> str:
     t, p, rao = l["t"], yc["payload"], secrets.token_hex(4)
     lg, b = l["lg"], qt.buoc(l["lg"], p["buoc"])
@@ -535,7 +589,7 @@ def goi(yc: dict, l: dict) -> str:
     ra += ["\nCách làm theo Skill dưới đây. Agent này chỉ đọc gói: chỗ nào của Skill bảo mở Drive, chạy mã, ghi sổ, lưu tệp, lấy khối BÀN GIAO, tra web hay gọi Skill khác thì không làm; cần thì ghi vào mục còn thiếu. "
            "Dữ liệu Skill cần (DL01, DL05…) nằm ở mục 4 nếu đã được nạp; không có ở mục 4 là chưa có.", "", "~~~ SKILL", l["rieng"]["chu"], "~~~ HẾT SKILL"]
     ra += ["\n## 3. Kết quả phải trả", "Trả đúng một đối tượng JSON, không thêm chữ nào ngoài JSON. Chép nguyên các mã dưới đây:", f"```json\n{json.dumps(mau, ensure_ascii=False, indent=1)}\n```",
-           *(f"- {x}" for x in h["huong_dan"]),
+           *(f"- {x}" for x in h["huong_dan"]), *([THIEU_CHAN] if t.get("vai") == "SOAN" else []), *_viec_cua_cong_sau(t["ma"], lg, b["ma"]),
            "- Mã dùng trong `issue.code`: " + "; ".join(f"`{m}` ({y})" for m, y in hk.ma_van_de(t["ma"]).items()) + ". Khi `status` là ok thì `issue` là null.",
            f"- `evidence_refs` chỉ dùng mã nguồn trong gói này: {', '.join(yc['source_refs'])}; thêm `#p1` là trang 1.",
            f"Hợp đồng của `result`:\n```json\n{json.dumps(h['result'], ensure_ascii=False, indent=1)}\n```",
@@ -597,6 +651,8 @@ def _nhan_vo(chu: str, kho: ks.Kho) -> None:
     for m in _NHAN_VO.finditer(chu):
         if re.match(r"[^.;\n]{0,60}(?:\bchưa\b|\?)", chu[m.end():]):
             continue  # câu hỏi: đã duyệt chưa?
+        if re.match(r"\s+nhầm\b", chu[m.end():]) and chuan(m[0]).split()[-1] + " nham" in kho.chu:
+            continue  # kể lại sự cố đã có trong nguồn: “đã gửi nhầm”, không phải lời báo đã làm xong
         if not _CO_DK.search(chu[max(0, m.start() - 70):m.start()]) and chuan(m[0]) not in kho.chu:
             _loi("FALSE_CLAIM", f"Kết quả ghi “{chu[max(0, m.start() - 20):m.end() + 20].strip()}” trong khi không nguồn nào nói vậy. Agent không duyệt, ký, gửi, lưu hay ghi sổ")
 

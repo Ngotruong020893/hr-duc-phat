@@ -572,7 +572,7 @@ def tin_hieu_so(k: Kho, so, phien: str) -> dict[str, dict]:
             r = so.chay.get(d["run_id"], {})
             them_(f"so{e['stt']}{e['bam']}", "AGENT_LOI", f"Tác nhân {r.get('agent', '')} lỗi {d.get('loi_ma', '')} ở {d['run_id']}", luc=e["luc"], agent=r.get("agent", ""), ma_loi=d.get("loi_ma", ""))
         elif l == "BG_XN" and d.get("ack_status") == "TRA_LAI":
-            them_(f"so{e['stt']}{e['bam']}", "BAN_GIAO_TRA", f"Bàn giao {d['handoff_id']} bị trả lại", luc=e["luc"])
+            them_(f"so{e['stt']}{e['bam']}", "BAN_GIAO_TRA", f"Bàn giao {', '.join(d.get('handoff_ids') or [d['handoff_id']])} bị trả lại", luc=e["luc"])
         elif l == "PHAN_HOI":
             them_(f"so{e['stt']}{e['bam']}", "PHAN_HOI", f"Phản hồi loại {d['ma_loi']}", luc=e["luc"], ma_loi=d["ma_loi"])
     dem: dict[tuple, list] = {}
@@ -621,21 +621,30 @@ def _cach_xu_ly(k: Kho, ma_th: str, g: str) -> dict:
 def viet_phieu(k: Kho, so, phien: str, viec: str, tot: str = "", loi: str = "", bang_chung: str = "", nguyen_nhan: str = "", xu_ly: str = "", ket_qua: str = "", dang_do: str = "", tin_hieu: str = "",
                nhat_ky: str = "") -> dict:
     """Ghi một phiếu rút kinh nghiệm. Còn tín hiệu chưa trả lời thì không nhận, để không ai khai 'không có lỗi' cho xong."""
+    sai = []
     if len(chuan(viec)) < 10 or len(chuan(bang_chung)) < 8 or len(chuan(tot + loi)) < 12:
-        raise LoiHCNS("Phiếu cần ba phần ngắn mà cụ thể: --viec (đã làm gì), --tot hoặc --loi (điều làm tốt hoặc lỗi), --bang-chung (mã việc, tệp, kết quả kiểm).")
+        sai.append("Phiếu cần ba phần ngắn mà cụ thể: --viec (đã làm gì), --tot hoặc --loi (điều làm tốt hoặc lỗi), --bang-chung (mã việc, tệp, kết quả kiểm).")
     if re.fullmatch(r"(?:khong|chua)(?: co| thay| phat hien)*(?: loi)?(?: nao)?", chuan(loi)):
         loi = ""  # “Không có lỗi” không phải là một lỗi
     chan_rieng(viec, tot, loi, bang_chung, nguyen_nhan, xu_ly, ket_qua, dang_do, tin_hieu)
     if loi and not nguyen_nhan:
-        raise LoiHCNS("Đã ghi lỗi thì ghi nguyên nhân, mở đầu bằng “Đã xác minh” hoặc “Giả thuyết”.")
+        sai.append("Đã ghi lỗi thì ghi nguyên nhân, mở đầu bằng “Đã xác minh” hoặc “Giả thuyết”.")
     if nguyen_nhan and not chuan(nguyen_nhan).startswith(("da xac minh", "gia thuyet")):
-        raise LoiHCNS("Nguyên nhân mở đầu bằng “Đã xác minh” hoặc “Giả thuyết”.")
+        sai.append("Nguyên nhân phải mở đầu bằng “Đã xác minh:” hoặc “Giả thuyết:”.")
     th = tinh_hinh(k, so, phien, nhat_ky)
-    co = {i: _cach_xu_ly(k, i, g) for i, g in _doc_cap_th(tin_hieu).items()}
+    co = {}
+    for i, g in _doc_cap_th(tin_hieu).items():
+        try:
+            co[i] = _cach_xu_ly(k, i, g)
+        except LoiHCNS as e:
+            co[i] = None
+            sai.append(str(e))
     if la := set(co) - {x["id"] for x in th["tin_hieu"]} - set(k.xu_ly):
-        raise LoiHCNS(f"Không có tín hiệu {', '.join(sorted(la))} trong phiên {phien}.")
+        sai.append(f"Không có tín hiệu {', '.join(sorted(la))} trong phiên {phien}.")
     if thieu := [x for x in th["tin_hieu"] if x["id"] not in co]:
-        raise LoiHCNS("Còn tín hiệu chưa trả lời:\n" + "\n".join(f"- {x['id']}: {x['mo_ta']}" for x in thieu) + "\nTrả lời từng dòng trong --tin-hieu, cách nhau dấu chấm phẩy. Là lỗi thật thì thêm bài học trước bằng tu-hoc hoc.")
+        sai.append("Còn tín hiệu chưa trả lời:\n" + "\n".join(f"- {x['id']}: {x['mo_ta']}" for x in thieu) + "\nTrả lời từng dòng trong --tin-hieu, cách nhau dấu chấm phẩy. Là lỗi thật thì thêm bài học trước bằng tu-hoc hoc. Ví dụ: --tin-hieu \"" + "; ".join(f"{x['id']}=đã sửa: <sửa gì, kiểm thế nào>" for x in thieu) + "\"")
+    if sai:
+        raise LoiHCNS("\n".join(sai))
     so_phieu = sum(p["phien"] == phien for p in k.phieu) + 1
     qts = list(dict.fromkeys([x["ma"] for x in co.values() if x["ket"] == "BAI_HOC"] + re.findall(r"QT-[\w-]+", xu_ly)))
     dl = {"ma": f"PH-{k.v.ngay():%Y%m%d}-{phien}-{so_phieu}", "kieu": "CLAUDE", "phien": phien, "ngay": k.v.ngay().isoformat(), "viec": cat(viec, 400), "tot": cat(tot, 400), "loi": cat(loi, 400), "bang_chung": cat(bang_chung, 400),

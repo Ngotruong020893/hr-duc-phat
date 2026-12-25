@@ -162,11 +162,26 @@ def _cau_chua(s: str, i: int) -> str:
     return s[a:b]
 
 
+_CO_QUAN = re.compile(r"-(?:CP|TTG|QH\d*|UBND|HĐND|VPCP|TLĐ|BHXH|B[A-ZĐ]{1,8})$")
+
+
+def _so_moi_cua_cong_ty(x: str, nguon: Kho, tinh_: Kho, de_xuat: Kho, nam_nay: int) -> bool:
+    """Số văn bản đi kế tiếp do Agent đề xuất: đã khai ở de_xuat, số thứ tự có phép tính, cùng năm, cùng đuôi với văn bản công ty trong nguồn.
+    Đánh riêng từng loại (DL08 › CS-SO-VB): phải bằng số lớn nhất của đúng loại đó trong năm cộng 1, loại chưa có số thì là 01. Số văn bản luật không bao giờ đi đường này."""
+    x, mau = x.upper(), re.compile(r"0*(\d{1,4})(/\d{4}/.+-([^-/]+))")
+    m = mau.fullmatch(x)
+    if not (m and x in de_xuat.van_ban and not _CO_QUAN.search(x) and Decimal(m[1]).normalize() in tinh_.so and f"/{nam_nay}/" in x
+            and any(v != x and v.endswith("-" + m[3]) for v in nguon.van_ban)):
+        return False
+    da_co = [int(k[1]) for k in map(mau.fullmatch, nguon.van_ban) if k and k[2] == m[2]]
+    return int(m[1]) == max(da_co, default=0) + 1
+
+
 def doi_chieu(nhap: str, nguon: Kho, skill: Kho, tinh_: Kho, de_xuat: Kho, nam_nay: int) -> list[str]:
     """Trả các chỗ trong bản nháp không truy được về nguồn. Rỗng là đạt."""
     s, loi = O_TRONG.sub(" ", _bang_kem_don_vi(sach(nhap))), []
     for x in dict.fromkeys(VAN_BAN.findall(s)):
-        if x.upper() not in nguon.van_ban and chuan(x) not in nguon.chu:
+        if x.upper() not in nguon.van_ban and chuan(x) not in nguon.chu and not _so_moi_cua_cong_ty(x, nguon, tinh_, de_xuat, nam_nay):
             loi.append(f"số văn bản “{x}” không có trong nguồn")
     for m in DIEU_LUAT.finditer(s):
         so = m[1] or m[2]

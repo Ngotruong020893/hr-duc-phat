@@ -81,7 +81,15 @@ Mở Dashboard dữ liệu giả tại <http://127.0.0.1:8765>. Dừng bằng Ct
 powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1 -KiemThuDayDu
 ```
 
-Chạy toàn bộ kiểm thử, khoảng 5 phút, gồm 1.217 ca. Có 10 ca được bỏ qua vì cần tài liệu kiến trúc giữ riêng.
+Chạy toàn bộ kiểm thử, khoảng 5 phút, gồm 1.432 ca. Có 10 ca được bỏ qua vì cần tài liệu kiến trúc giữ riêng.
+
+**Kiểm Agent đã nối vào quy trình hay chưa:**
+
+```powershell
+_CONG_CU\.venv\Scripts\python.exe -X utf8 _VAN_HANH_HCNS\dong_co\hcns.py kiem-ket-noi
+```
+
+Lệnh báo số chỗ nối, chỗ đứt theo mức P0, P1, P2. Có tệp Agent chưa phải là Agent đã nối; cách nối một Agent mới ở `_VAN_HANH_HCNS/huong_dan/04_NOI_AGENT_MOI.md`.
 
 **Cập nhật bản mới:** chạy `git pull` rồi chạy lại `cai-dat.ps1`. Script giữ nguyên `.env`, sổ việc và bài Page đã có.
 

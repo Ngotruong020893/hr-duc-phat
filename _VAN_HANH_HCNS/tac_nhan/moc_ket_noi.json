@@ -1,0 +1,493 @@
+{
+ "quy_trinh": {
+  "01A": "1e07220b0daf5c45",
+  "01B": "392a9398e4719ddb",
+  "01C": "9d111375b64154ad",
+  "02A": "84952c2eef50ca7d",
+  "02B": "1b17647cb2810aa1",
+  "02C": "60caf3178eff3bf0",
+  "02D": "fc0ec9da2d4941b6",
+  "02E": "ae654981aeb984f8",
+  "02F": "76334613e3bf84df",
+  "03A": "3eaff0cd5d5845fe",
+  "03B": "193d2dadd865c45e",
+  "03C": "77299795b8635632",
+  "04A": "0070e2746bbb2004",
+  "04B": "f52cee82e8938994",
+  "04C": "19ce734e982bd76f",
+  "04D": "519af72c167f6a9e",
+  "05A": "b7783a7a8d937db9",
+  "05B": "5750fb514082b85a",
+  "05C": "b45472645324ddfe",
+  "06A": "615a4d5cafe67656",
+  "06B": "031f4eb279faa791",
+  "06C": "0b675a87fd7bcb79",
+  "06D": "261b6bdad6176a1b",
+  "06E": "097e61cde31cc3b4",
+  "06F": "4d86466f0e70a391",
+  "07A": "420a13b3e8db4df2",
+  "07B": "6919226ce97cca5f",
+  "07C": "8307250b660152e6",
+  "07D": "2eb4fbaef31d7ec9",
+  "07E": "fe027fcffaeec14c",
+  "08A": "2d78b8cabb0a8f1a",
+  "08B": "1cca237991e0da33",
+  "08C": "ea691e8e98f70eac",
+  "08D": "219abdc3880c7483",
+  "08E": "d696e67b2a2f48b9",
+  "08F": "616ddffecf589bdb",
+  "08G": "e612ade79c751c3e",
+  "08H": "baacbd67f48f2109",
+  "09A": "ea0e375a7b4313e5",
+  "10A": "1f0a9018ce5dec25",
+  "10B": "a8e50c8b29b6ad4a",
+  "10C": "86e381866a540be2",
+  "10D": "cd297547dcc8a263",
+  "10E": "dacc947803b07e3a",
+  "11A": "532e131275e68eee",
+  "11B": "7a2c2a21a6e79bdc",
+  "11C": "0059c6b85d58c30a",
+  "12A": "ca6184da52966345",
+  "12B": "581f3bdff52d58cd",
+  "12C": "d302d56304ae9685",
+  "12D": "af026c2dc0c7c6ac",
+  "12E": "63cfe6c985a146d8",
+  "12F": "fe6c4702116c571d",
+  "12G": "f1808d58d5a680b8"
+ },
+ "skill": {
+  "hr-ban-hanh-quy-che": "2ad0878bb186bf41",
+  "hr-bao-cao-bgd": "2dec220a5df8e189",
+  "hr-bao-ve-du-lieu": "80fa018f7ea408d7",
+  "hr-cai-thien-hieu-suat": "da0f40335e5ef98a",
+  "hr-chot-cong-phep": "42aedb4b7ab21a97",
+  "hr-chuan-bi-thanh-tra": "40fbfb3c2f88ffa4",
+  "hr-danh-gia-nam": "09a2d5f2e7625a04",
+  "hr-dieu-chuyen-nhan-su": "70fb07238da16ecf",
+  "hr-dieu-phoi-viec": "61226e1b1021eada",
+  "hr-doi-soat-luong": "1ac31c5c284faa68",
+  "hr-doi-thoai-lao-dong": "5a4e9c09adcd42ea",
+  "hr-don-nhan-vien-moi": "72799ea1ef2e3d49",
+  "hr-giai-dap-nhan-vien": "2b4ed96277e1a2e4",
+  "hr-giai-quyet-khieu-nai": "4deb8d67d4f56a90",
+  "hr-ho-tro-quan-ly": "2e68028281d3c9e3",
+  "hr-hoach-dinh-nhan-su": "f368602e2f5ff572",
+  "hr-khao-sat-gan-ket": "b5fc780aa6555ba1",
+  "hr-kiem-phap-ly": "24518e512267dcc3",
+  "hr-lap-ke-hoach-dao-tao": "bd327ecbf0942fe6",
+  "hr-lap-tieu-chi-tuyen": "3c453812982a354c",
+  "hr-mo-phong-quy-luong": "91e8986b53ecc8de",
+  "hr-moi-nhan-viec": "b222e805235ea244",
+  "hr-nop-bao-cao": "b669befe2c4787e4",
+  "hr-quan-ly-an-toan": "1eab5807b26e02b6",
+  "hr-quan-ly-hanh-chinh": "487ade8b3e428199",
+  "hr-quan-ly-ho-so": "b708498570542332",
+  "hr-quan-ly-lao-dong-dac-thu": "7122dfe670669686",
+  "hr-quan-ly-tai-san": "ba344ad8f6f37a8c",
+  "hr-quan-ly-van-thu": "277640c0360eaa7b",
+  "hr-quet-han": "43e1d61057eac351",
+  "hr-ra-soat-kpi": "67b32c6b80db4bea",
+  "hr-rut-kinh-nghiem": "e582e610f076ee1f",
+  "hr-sang-loc-ung-vien": "77501893fdadd354",
+  "hr-soan-hop-dong": "cab232eb2c01b5c0",
+  "hr-soan-van-ban": "50569866a18ced6e",
+  "hr-soat-truoc-ky": "58fb8be3fbb0124d",
+  "hr-theo-doi-thu-viec": "af0da4dba2a8f5bd",
+  "hr-tim-ung-vien": "8cb23648476011ff",
+  "hr-tinh-bao-hiem": "88002760ba180918",
+  "hr-tinh-luong": "571c00f250e02706",
+  "hr-tinh-thue-tncn": "26bba19020c04e70",
+  "hr-tinh-thuong-phuc-loi": "2bde680bd590119b",
+  "hr-to-chuc-khoa-hoc": "d00284674388cde2",
+  "hr-to-chuc-phong-van": "3ccdd4c52ed0bcc1",
+  "hr-to-chuc-su-kien": "bd2767e2518c2db6",
+  "hr-tra-cuu-du-kien": "f9d51f64de68004c",
+  "hr-truyen-thong-noi-bo": "a88cfa51c3021ef3",
+  "hr-xay-jd": "fb59106f627f2d8a",
+  "hr-xay-kpi": "3829bf0c47918355",
+  "hr-xay-thang-luong": "fec7a2bcbb3e8d34",
+  "hr-xu-ly-ky-luat": "568c40e6f21f8a93",
+  "hr-xu-ly-nghi-viec": "05651cfb67e94b65",
+  "hr-xu-ly-tai-nan": "e0312ff574f74a7a",
+  "loc-cv-ke-toan-may-ha-noi": "f46834429a44027f",
+  "loc-cv-sale-may-ha-noi": "3509f17d808a885c",
+  "noi-dung-page-tuyen-dung-duc-phat": "fc345de4e5e0cc78"
+ },
+ "tac_nhan": {
+  "doc-cong-van": {
+   "buoc": [
+    "10B.B1"
+   ],
+   "phien_ban": "1.0",
+   "than": "d61eed5625349f94"
+  },
+  "doi-chieu-dinh-bien": {
+   "buoc": [
+    "01A.B1",
+    "01C.B1"
+   ],
+   "phien_ban": "1.0",
+   "than": "865cf9b93d835863"
+  },
+  "doi-chieu-tieu-chi": {
+   "buoc": [
+    "02B.B3"
+   ],
+   "phien_ban": "1.2",
+   "than": "789351406b4dad10"
+  },
+  "doi-soat-bao-cao": {
+   "buoc": [
+    "12D.B1",
+    "12E.B1"
+   ],
+   "phien_ban": "1.0",
+   "than": "d5a47508dd7927ad"
+  },
+  "doi-soat-cong": {
+   "buoc": [
+    "05A.B2"
+   ],
+   "phien_ban": "1.0",
+   "than": "b93b3c0b108d2b07"
+  },
+  "doi-soat-luong": {
+   "buoc": [
+    "06A.B5",
+    "06B.B3",
+    "06D.B2"
+   ],
+   "phien_ban": "1.0",
+   "than": "8914e56f29a06b31"
+  },
+  "doi-soat-tai-san": {
+   "buoc": [
+    "11B.B1"
+   ],
+   "phien_ban": "1.0",
+   "than": "d4b9bd3c3ed6cdff"
+  },
+  "kiem-ban-giao-nghi-viec": {
+   "buoc": [
+    "09A.B4"
+   ],
+   "phien_ban": "1.0",
+   "than": "620b181aba5fbffe"
+  },
+  "kiem-de-nghi-dich-vu": {
+   "buoc": [
+    "10D.B1",
+    "11A.B1"
+   ],
+   "phien_ban": "1.1",
+   "than": "834774a703176700"
+  },
+  "kiem-ho-so-tiep-nhan": {
+   "buoc": [
+    "03A.B1"
+   ],
+   "phien_ban": "1.0",
+   "than": "22329c07ab79864c"
+  },
+  "kiem-minh-chung-kpi": {
+   "buoc": [
+    "07B.B2"
+   ],
+   "phien_ban": "1.0",
+   "than": "ad7c01faa53cc7eb"
+  },
+  "kiem-phap-ly": {
+   "buoc": [
+    "01B.B3",
+    "02E.B6",
+    "03B.B3",
+    "03C.B5",
+    "04A.B4",
+    "04B.B4",
+    "05C.B5",
+    "06C.B3",
+    "06E.B5",
+    "07D.B3",
+    "08A.B5",
+    "08B.B6",
+    "08C.B5",
+    "08D.B3",
+    "08H.B2",
+    "09A.B8",
+    "10A.B3",
+    "12C.B6",
+    "12D.B3"
+   ],
+   "phien_ban": "1.0",
+   "than": "3b98b053e36c50ba"
+  },
+  "kiem-tra-luong": {
+   "buoc": [
+    "06A.B5"
+   ],
+   "phien_ban": "1.0",
+   "than": "66e07410adc98eab"
+  },
+  "lap-dong-thoi-gian": {
+   "buoc": [
+    "08A.B2"
+   ],
+   "phien_ban": "1.0",
+   "than": "38c962543b3a38c5"
+  },
+  "lap-luong-nhap": {
+   "buoc": [
+    "06A.B4"
+   ],
+   "phien_ban": "1.0",
+   "than": "7e9694f72085622b"
+  },
+  "nhan-dien-vi-tri": {
+   "buoc": [
+    "02B.B2"
+   ],
+   "phien_ban": "1.1",
+   "than": "f1d8cfe5d5c68ecd"
+  },
+  "ra-han-hop-dong": {
+   "buoc": [
+    "04A.B1",
+    "12A.B1"
+   ],
+   "phien_ban": "1.0",
+   "than": "5084beb08ee8048b"
+  },
+  "rut-bai-hoc": {
+   "buoc": [
+    "12G.B1"
+   ],
+   "phien_ban": "1.0",
+   "than": "769b59541e8782f2"
+  },
+  "soan-cong-phep": {
+   "buoc": [
+    "05A.B1",
+    "05A.B4",
+    "05B.B1",
+    "05C.B1",
+    "05C.B3",
+    "05C.B7"
+   ],
+   "phien_ban": "1.0",
+   "than": "5eec3b42e729b693"
+  },
+  "soan-hanh-chinh": {
+   "buoc": [
+    "10A.B1",
+    "10A.B5",
+    "10C.B3",
+    "10D.B4",
+    "10E.B1",
+    "10E.B4"
+   ],
+   "phien_ban": "1.0",
+   "than": "3def3ed75641b019"
+  },
+  "soan-hoi-nhap": {
+   "buoc": [
+    "03A.B2",
+    "03A.B3",
+    "03A.B4",
+    "03A.B5",
+    "03A.B7",
+    "03B.B1",
+    "03B.B6",
+    "03C.B1",
+    "03C.B3",
+    "03C.B7"
+   ],
+   "phien_ban": "1.0",
+   "than": "87347800c4f64935"
+  },
+  "soan-hop-dong": {
+   "buoc": [
+    "04A.B2",
+    "04A.B7",
+    "04A.B8",
+    "04B.B1",
+    "04B.B2",
+    "04B.B7",
+    "04B.B8",
+    "04C.B1",
+    "04D.B1",
+    "04D.B2"
+   ],
+   "phien_ban": "1.0",
+   "than": "cdcd7e993114cd40"
+  },
+  "soan-kpi-dao-tao": {
+   "buoc": [
+    "07A.B1",
+    "07B.B1",
+    "07C.B1",
+    "07C.B3",
+    "07C.B5",
+    "07D.B1",
+    "07E.B1"
+   ],
+   "phien_ban": "1.0",
+   "than": "bc461d5df2ea39c6"
+  },
+  "soan-luong-phuc-loi": {
+   "buoc": [
+    "06A.B1",
+    "06A.B2",
+    "06A.B3",
+    "06A.B8",
+    "06B.B1",
+    "06B.B2",
+    "06C.B1",
+    "06D.B1",
+    "06E.B1",
+    "06E.B3",
+    "06E.B8",
+    "06F.B1"
+   ],
+   "phien_ban": "1.0",
+   "than": "bdfdb528568b4349"
+  },
+  "soan-nghi-viec": {
+   "buoc": [
+    "09A.B1",
+    "09A.B11",
+    "09A.B5",
+    "09A.B6"
+   ],
+   "phien_ban": "1.0",
+   "than": "863b08a48546dde1"
+  },
+  "soan-phieu-so-van": {
+   "buoc": [
+    "02B.B3"
+   ],
+   "phien_ban": "1.1",
+   "than": "70b210f78427ccce"
+  },
+  "soan-quan-he-lao-dong": {
+   "buoc": [
+    "08A.B1",
+    "08A.B3",
+    "08B.B1",
+    "08B.B2",
+    "08B.B4",
+    "08B.B8",
+    "08C.B1",
+    "08C.B3",
+    "08C.B8",
+    "08D.B1",
+    "08D.B6",
+    "08E.B1",
+    "08F.B1",
+    "08F.B4",
+    "08G.B1",
+    "08H.B1"
+   ],
+   "phien_ban": "1.0",
+   "than": "bdccf035046df63e"
+  },
+  "soan-tai-san": {
+   "buoc": [
+    "11A.B3",
+    "11A.B6",
+    "11B.B4",
+    "11C.B1",
+    "11C.B4"
+   ],
+   "phien_ban": "1.0",
+   "than": "46ac3202d7a81f35"
+  },
+  "soan-to-chuc": {
+   "buoc": [
+    "01A.B2",
+    "01A.B3",
+    "01B.B1",
+    "01B.B6",
+    "01C.B2"
+   ],
+   "phien_ban": "1.0",
+   "than": "1d66dbb7a9fce092"
+  },
+  "soan-tuan-thu": {
+   "buoc": [
+    "12A.B3",
+    "12B.B1",
+    "12B.B4",
+    "12C.B1",
+    "12C.B4",
+    "12C.B9",
+    "12F.B1",
+    "12F.B3"
+   ],
+   "phien_ban": "1.0",
+   "than": "7c5827a27690e591"
+  },
+  "soan-tuyen-dung": {
+   "buoc": [
+    "02A.B1",
+    "02A.B2",
+    "02A.B4",
+    "02D.B2",
+    "02D.B3",
+    "02D.B5",
+    "02E.B1",
+    "02E.B4",
+    "02E.B8"
+   ],
+   "phien_ban": "1.0",
+   "than": "56ae595932f81b0d"
+  },
+  "soat-truoc-ky": {
+   "buoc": [
+    "01B.B2",
+    "02E.B5",
+    "03B.B2",
+    "03C.B4",
+    "04A.B3",
+    "04B.B3",
+    "05C.B4",
+    "06C.B2",
+    "06E.B4",
+    "07D.B2",
+    "08A.B4",
+    "08B.B5",
+    "08C.B4",
+    "08D.B2",
+    "09A.B7",
+    "10A.B2",
+    "12C.B5",
+    "12D.B2"
+   ],
+   "phien_ban": "1.0",
+   "than": "c177527daae9656a"
+  },
+  "tach-viec-hop": {
+   "buoc": [
+    "10C.B1"
+   ],
+   "phien_ban": "1.0",
+   "than": "af56fac3aa2a3bd8"
+  },
+  "trich-xuat-cv": {
+   "buoc": [
+    "02B.B3"
+   ],
+   "phien_ban": "1.2",
+   "than": "86aa56dd63a433d5"
+  },
+  "viet-dang-tin-tuyen-dung": {
+   "buoc": [
+    "02A.B4",
+    "02A.B7",
+    "02F.B1",
+    "02F.B4"
+   ],
+   "phien_ban": "1.1",
+   "than": "d35ba1ed8114a178"
+  }
+ }
+}

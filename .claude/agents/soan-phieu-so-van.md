@@ -11,6 +11,10 @@ hooks:
       hooks:
         - type: command
           command: '"$CLAUDE_PROJECT_DIR/_CONG_CU/.venv/Scripts/python.exe" -B "$CLAUDE_PROJECT_DIR/_VAN_HANH_HCNS/dong_co/chan_quyen.py" goi'
+  Stop:
+    - hooks:
+        - type: command
+          command: '"$CLAUDE_PROJECT_DIR/_CONG_CU/.venv/Scripts/python.exe" -B "$CLAUDE_PROJECT_DIR/_VAN_HANH_HCNS/dong_co/chung_nhan.py"'
 ---
 
 # soan-phieu-so-van (bản 1.1)

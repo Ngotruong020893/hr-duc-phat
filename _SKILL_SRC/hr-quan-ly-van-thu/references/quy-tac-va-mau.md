@@ -7,7 +7,7 @@ Nguồn ghi mã bảng, không ghi trạng thái: đọc trạng thái và hiệ
 
 | Mã | Quy tắc | Nguồn |
 |---|---|---|
-| R47-01 | Cấp số sau khi có chữ ký; số liên tiếp theo năm, theo loại, theo pháp nhân | VT-02; NĐ 30/2020 Điều 15 (chuẩn tham khảo với doanh nghiệp tư nhân) |
+| R47-01 | Cấp số sau khi có chữ ký; số liên tiếp theo năm, theo loại, theo pháp nhân | CS-SO-VB; VT-02; NĐ 30/2020 Điều 15 (chuẩn tham khảo với doanh nghiệp tư nhân) |
 | R47-02 | Đuôi số theo pháp nhân: Máy `-ĐP`, Bao bì `-BBĐP` | VT-02; DL01 (tra trạng thái dòng hậu tố) |
 | R47-03 | Phát hiện trùng số: giữ văn bản ban hành trước, cấp lại số cho dự thảo; hai văn bản đều đã ban hành thì hỏi Giám đốc | VT-02 |
 | R47-04 | HCNS cấp số cho cả hai pháp nhân | VT-02 |

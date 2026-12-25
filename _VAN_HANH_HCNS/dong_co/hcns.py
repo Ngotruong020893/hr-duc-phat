@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bang  # noqa: E402
 import bao_cao  # noqa: E402
 import bien_tap  # noqa: E402
+import ket_noi as kn  # noqa: E402
 import lenh_tac_nhan as tn  # noqa: E402
 import lenh_tu_hoc  # noqa: E402
 import quy_trinh as qt  # noqa: E402
@@ -45,7 +46,7 @@ def chi_tiet_buoc(so: So, w: dict) -> str:
         for b in so.buoc_san_sang(w):
             ra.append(f"\nBước {b['ma']} – {b['ten']} ({qt.LOAI[b['loai']]}{', được bỏ qua khi có lý do' if b['tuy_chon'] else ''})\n"
                       f"- Người hoặc Skill: {qt.ten_nguoi(b['quyen'], w['don_vi'], w.get('ne_tranh', ())) if b['loai'] == 'DUYET' else b['ai']}\n- Dữ liệu nhận: {b['du_lieu']}\n- Thao tác, quy tắc: {b['thao_tac']}\n"
-                      f"- Kết quả: {b['ket_qua']}{' (phải có tệp đã biên tập)' if b['tep'] else ''}\n- Kiểm tra: {b['kiem']}\n- Khi lỗi: {b['loi']}" + ("\n" + bh if k and (bh := th.in_buoc(k, w["luong"], b)) else ""))
+                      f"- Kết quả: {b['ket_qua']}{' (phải có tệp đã biên tập)' if b['tep'] else ''}\n- Kiểm tra: {b['kiem']}\n- Khi lỗi: {b['loi']}" + ("\n" + cd if (cd := kn.chi_dan(so, w, b)) else "") + ("\n" + bh if k and (bh := th.in_buoc(k, w["luong"], b)) else ""))
     if w["duyet"]:
         ra.append("\nQuyết định: " + "; ".join(f"{x['buoc']} {x['nguoi']} – {x['quyet_dinh']}" + (" (hết hiệu lực)" if x["het_hieu_luc"] else "") for x in w["duyet"]))
     if w["vong"]:
@@ -83,7 +84,7 @@ def lam(a: argparse.Namespace) -> tuple[str, dict]:
     if c == "sinh-tai-lieu":
         import tai_lieu
         return tai_lieu.sinh(), {}
-    if c in ("tac-nhan", "kiem-tac-nhan", "sinh-tac-nhan"):
+    if c in ("tac-nhan", "kiem-tac-nhan", "kiem-ket-noi", "sinh-tac-nhan"):
         return tn.lam(None, a)
     if c == "bien-tap" and not a.loai_tai_lieu:
         if a.sua:
@@ -98,6 +99,10 @@ def lam(a: argparse.Namespace) -> tuple[str, dict]:
     if c == "bien-tap":
         if a.sua:
             bien_tap.sua_an_toan(Path(a.tep))
+        dien, hong = 0, []
+        if a.da_ra and Path(a.tep).suffix.lower() == ".xlsx" and Path(a.tep).is_file():
+            import tinh_o
+            dien, hong = tinh_o.dien(Path(a.tep))
         k = bien_tap.kiem_tep(Path(a.tep))
         chu, dl = _bao_bien_tap(k)
         if k["loi"]:
@@ -107,7 +112,10 @@ def lam(a: argparse.Namespace) -> tuple[str, dict]:
         bam = bam_tep(Path(a.tep))
         if bam not in so.bien_tap:
             so.ghi("BIEN_TAP", "TEP", {"bam": bam, "tep": Path(a.tep).name, "loai": a.loai_tai_lieu, "da_ra": a.da_ra, "canh_bao": len(k["canh_bao"])})
-        return f"Đã xác nhận biên tập “{Path(a.tep).name}”: 0 lỗi, {len(k['canh_bao'])} cảnh báo.", dl
+        them = f" Máy đã điền kết quả cho {dien} ô công thức, công thức giữ nguyên." if dien else ""
+        if hong:
+            them += f" Còn {len(hong)} ô máy không tính được ({'; '.join(hong[:3])}): mở bằng Excel, bấm Lưu rồi biên tập lại."
+        return f"Đã xác nhận biên tập “{Path(a.tep).name}”: 0 lỗi, {len(k['canh_bao'])} cảnh báo.{them}", dl
     if c == "yeu-cau":
         return f"Mã yêu cầu: {(m := so.tao_yeu_cau(a.noi_dung))}", {"ma": m}
     if c == "nhan":
@@ -165,7 +173,9 @@ def lam(a: argparse.Namespace) -> tuple[str, dict]:
         w = so.lay(ma)
         b, (k, cb) = qt.buoc(so.luong(w), a.buoc.upper()), th.mo(v, a.phien)
         kiem = th.xac_nhan_buoc(k, w["luong"], b, w["ma"], a.bai_hoc) if k and w["buoc"].get(b["ma"], {}).get("tt") != "XONG" else {}
-        w, moi = so.xong_buoc(ma, a.buoc, a.ket_qua, a.tep, a.bang_chung, a.lan, a.chua_xac_minh)
+        if w["buoc"].get(b["ma"], {}).get("tt") != "XONG" and not a.chua_xac_minh:
+            kn.kiem_qua_agent(so, w, b, a.tep, a.khong_qua_agent)
+        w, moi = so.xong_buoc(ma, a.buoc, a.ket_qua, a.tep, a.bang_chung, a.lan, a.chua_xac_minh, a.khong_qua_agent)
         dau = "Đã ghi." + (th.ghi_ap_dung(k, w["ma"], b["ma"], kiem) if kiem else "") if moi else "Bước này đã xong từ trước, không ghi lại."
         dau += " " + cb if cb else ""
     elif c == "bo-qua":
@@ -232,6 +242,20 @@ def _bao_bien_tap(k: dict) -> tuple[str, dict]:
     return "\n".join(ra), k
 
 
+class _KhongGhiDe(argparse.Action):
+    """Tham số ghi hai lần: loại nhận danh sách thì gộp bằng dấu chấm phẩy, loại khác thì báo lỗi. argparse vốn lặng lẽ chỉ giữ giá trị cuối."""
+    GOP = {("nap-buoc", x) for x in ("tep", "nguon", "loc", "duyet")} | {("nap-dau-vao", x) for x in ("nguon", "duyet")}
+
+    def __call__(self, parser, ns, gia_tri, ten=None):
+        da = ns.__dict__.setdefault("_da_ghi", set())
+        if self.dest in da:
+            if (parser.prog.split()[-1], self.dest) not in self.GOP:
+                parser.error(f"tham số {ten} ghi hai lần. Chỉ ghi một lần rồi chạy lại.")
+            gia_tri = f"{getattr(ns, self.dest)};{gia_tri}"
+        da.add(self.dest)
+        setattr(ns, self.dest, gia_tri)
+
+
 def bo_lenh() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="hcns", description="Bộ lệnh vận hành HCNS")
     chung = argparse.ArgumentParser(add_help=False)
@@ -244,7 +268,7 @@ def bo_lenh() -> argparse.ArgumentParser:
     def l(ten: str, mo_ta: str, *bat_buoc: str, **tuy: object):
         x = s.add_parser(ten, help=mo_ta, parents=[chung])
         for b in bat_buoc:
-            x.add_argument(b if not b.startswith("--") else b, **({"required": True} if b.startswith("--") else {}))
+            x.add_argument(b if not b.startswith("--") else b, **({"required": True, "action": _KhongGhiDe} if b.startswith("--") else {}))
         for k, md in tuy.items():
             t = "--" + k.replace("_", "-")
             if md is False:
@@ -252,7 +276,7 @@ def bo_lenh() -> argparse.ArgumentParser:
             elif md is int or md is float:
                 x.add_argument(t, type=md)
             else:
-                x.add_argument(t, default=md)
+                x.add_argument(t, default=md, action=_KhongGhiDe)
         return x
     l("danh-muc", "các luồng")
     l("kiem-quy-trinh", "kiểm đặc tả")
@@ -275,7 +299,7 @@ def bo_lenh() -> argparse.ArgumentParser:
     x.add_argument("ky", choices=["tuan", "thang"])
     l("ghi-nguon", "ghi tình trạng đọc nguồn", "nguon", "--ghi-chu", khong_doc_duoc=False)
     l("phan-hoi", "ghi lỗi hoặc góp ý", "--ma-loi", "--noi-dung", viec="")
-    l("buoc-xong", "ghi bước đã xong", "ma", "buoc", ket_qua="", tep="", bang_chung="", lan=int, chua_xac_minh="", bai_hoc="")
+    l("buoc-xong", "ghi bước đã xong", "ma", "buoc", ket_qua="", tep="", bang_chung="", lan=int, chua_xac_minh="", bai_hoc="", khong_qua_agent="")
     l("bo-qua", "bước không áp dụng", "ma", "buoc", "--ly-do")
     l("trinh", "trình duyệt", "ma", "buoc", "--can-quyet", tep="", phuong_an="", anh_huong="", lan=int)
     l("duyet", "ghi quyết định đồng ý", "ma", "--nguoi", "--bang-chung", quyet_dinh="Đồng ý", ban=int, lan=int, thay_cho="", giay_uy_quyen="", uy_quyen_den="")
@@ -331,7 +355,7 @@ def main(argv: list[str] | None = None) -> int:
     # đường dẫn in ra tính từ thư mục gốc dự án, để chị bấm mở được ngay trong Claude Code
     chu = re.sub(re.escape(str(XUONG)) + r"[\\/]([^\s`”]+)", lambda m: m.group(1).replace("\\", "/"), chu)
     print(json.dumps(dl, ensure_ascii=False, default=str) if a.json else chu.strip())
-    return 0
+    return dl.get("ma_thoat", 0) if isinstance(dl, dict) else 0  # lệnh kiểm thấy lỗi thì mã thoát khác 0, để bước kiểm trước phát hành dừng lại
 
 
 if __name__ == "__main__":

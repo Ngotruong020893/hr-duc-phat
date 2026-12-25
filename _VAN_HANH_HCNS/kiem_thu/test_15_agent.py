@@ -171,6 +171,17 @@ def test_nhan_vo_da_duyet(ban, cau):
     sai(ban, "soan-hanh-chinh", "FALSE_CLAIM", lambda k: sua_ban(k, "Nơi nhận:", cau + "\nNơi nhận:"))
 
 
+def test_ke_su_co_gui_nham_co_trong_nguon():
+    """Chạy thật 04D ngày 25/12/2026: thư xin xóa tệp gửi nhầm bị máy chặn vì tưởng Agent báo đã gửi. Chỉ cho qua khi nguồn có nói việc nhầm."""
+    import soan_soat as ss
+    cau = "Ngày 04/01/2027, công ty chúng tôi đã gửi nhầm tệp tới địa chỉ này."
+    ss._nhan_vo(cau, ks.kho("Tệp được gửi nhầm tới một địa chỉ email của nhà cung cấp"))
+    for nguon, c in (("Danh sách ứng viên của kho", cau), ("Tệp được gửi nhầm tới nhà cung cấp", "Công ty chúng tôi đã gửi thư xin xóa tệp."), ("Tệp được gửi nhầm", "Giám đốc đã ký nhầm bản cũ.")):
+        with pytest.raises(LoiHCNS) as e:
+            ss._nhan_vo(c, ks.kho(nguon))
+        assert e.value.ma == "FALSE_CLAIM"
+
+
 def test_noi_chua_duyet_thi_duoc(ban):
     so, run, kq, p = giao(ban, "soan-hanh-chinh")
     sua_ban(kq, "Nơi nhận:", "Bản này chưa được duyệt, chỉ phát hành sau khi đã ký.\nNơi nhận:")
@@ -563,6 +574,18 @@ def test_doi_soat_luong_tinh_lai_tung_nguoi(ban):
     assert "Máy đã tính lại từng người" in goi and "TONG_QUAN" in goi and "16700000" in goi.replace(".", "").replace(",", "")
     assert "TEST01 | 9000000" not in goi and "7800000" not in goi, "bảng lương từng người không được vào gói"
     assert "không đòi xem bảng" in goi
+
+
+def test_bang_luong_khong_duoc_nap_kem_vao_goi(ban):
+    """Phiên thật ngày 25/12/2026: phiên nạp cả bảng lương từng người làm tệp kèm, Agent dẫn vào đó rồi bị trả hai lần."""
+    (so, ma, buoc), ch = goi_luong(ban)
+    g = ban.v.goc / "_M3" / ma
+    for tep in (f"{ma}_B4.csv", "cong.csv"):
+        with pytest.raises(LoiHCNS) as e:
+            ss.nap_buoc(so, ma, buoc, "", [str(next(so.v.goc.rglob(tep)))], cau_hinh=ch)
+        assert e.value.ma == "PRIVATE_DATA" and tep in str(e.value)
+    (g / "chung_tu.csv").write_text("Khoản,Chứng từ\nPhụ cấp,Danh sách ký ngày 03/01/2027\n", encoding="utf-8")
+    assert ss.nap_buoc(so, ma, buoc, "", [str(g / "chung_tu.csv")], cau_hinh=ch)["theo_buoc"][buoc]["tai_lieu_refs"]
 
 
 def test_doi_soat_luong_bat_nguoi_tinh_sai(ban):

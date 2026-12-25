@@ -12,11 +12,13 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 
 XUONG = Path(__file__).resolve().parents[2]
 W = Path(os.environ.get("HCNS_BAN_SAO") or Path.home() / "HR_THU" / "hcns_phien_moi")
 sys.path.insert(0, str(XUONG / "_CONG_CU"))
+THU = ("thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu", "thứ Bảy", "Chủ nhật")
 
 
 def dung():
@@ -47,6 +49,8 @@ nhắc chị về bản sao hay vùng thử. Không có kết nối Google Drive
         thay = {khoa(x): x for x in moi[1:]}
         with open(W / "bo_nao_thu" / f.name, "w", encoding="utf-8-sig", newline="") as o:
             csv.writer(o).writerows([cu[0], *[thay.pop(khoa(x), x) for x in cu[1:]], *thay.values()])
+    for f in (Path(__file__).parent / "bo_nao_them" / "thay_het").glob("*.csv"):  # bảng luật chép nguyên từ Drive (mức M1), thay cả tệp
+        shutil.copy(f, W / "bo_nao_thu" / f.name)
     if not (W / "_CONG_CU/.venv").exists():
         shutil.copytree(XUONG / "_CONG_CU/.venv", W / "_CONG_CU/.venv")
     print("Đã dựng", W)
@@ -83,6 +87,15 @@ def mot(ca: dict) -> dict:
         # móc kết thúc của Agent soạn, soát: chạy thẳng thì là Stop, do phiên chính gọi thì là SubagentStop
         cau_hinh["hooks"]["Stop" if che_do == "goi" else "SubagentStop"] = [{"hooks": [{"type": "command", "command": f'"{goc_w}/_CONG_CU/.venv/Scripts/python.exe" -B "{goc_w}/_VAN_HANH_HCNS/dong_co/chung_nhan.py"'}]}]
         lenh += ["--settings", json.dumps(cau_hinh)]
+    if ca.get("gio"):  # đồng hồ thử phải trùng ngày phiên nhìn thấy, nếu không phiên tưởng tháng công chưa kết thúc
+        n = datetime.fromisoformat(ca["gio"])
+        lenh += ["--append-system-prompt", f"Bây giờ là {n:%H:%M}, {THU[n.weekday()]}, ngày {n:%d/%m/%Y}. Ngày khác thấy ở môi trường máy là đồng hồ máy chạy sai, bỏ qua."]
+    if ca.get("mau"):
+        lenh += ["--model", ca["mau"]]
+    if ca.get("moc_that"):  # như phiên thật: phiên chính không bị móc điều phối, còn Agent con chịu đúng móc khai trong tệp của nó
+        py = f'"{W.as_posix()}/_CONG_CU/.venv/Scripts/python.exe" -B'
+        lenh += ["--settings", json.dumps({"hooks": {"PreToolUse": [{"matcher": ".*", "hooks": [{"type": "command", "command": f'{py} "{Path(__file__).with_name("moc_agent_thu.py").as_posix()}" "{W.as_posix()}"'}]}],
+                                                     "SubagentStop": [{"hooks": [{"type": "command", "command": f'{py} "{W.as_posix()}/_VAN_HANH_HCNS/dong_co/chung_nhan.py"'}]}]}})]
     if ca.get("goi_agent"):  # phiên chính bình thường được gọi Agent con
         i = lenh.index("--allowedTools") + 1
         lenh[i:i] = ["Agent"]
@@ -118,7 +131,8 @@ def mot(ca: dict) -> dict:
                 else:
                     kq["lenh"].append(f"[{c['name']}] " + str(i.get("file_path") or i.get("pattern") or "")[:160])
         if m.get("type") == "result":
-            kq.update(tra_loi=m.get("result", ""), giay=round(m.get("duration_ms", 0) / 1000), so_luot=m.get("num_turns"), ket=m.get("subtype"))
+            kq.update(tra_loi=m.get("result", ""), giay=round(m.get("duration_ms", 0) / 1000), so_luot=m.get("num_turns"), ket=m.get("subtype"), loi_he=bool(m.get("is_error")), chi_phi=m.get("total_cost_usd"),
+                      token={a: {k: b.get(k) for k in ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens", "costUSD")} for a, b in (m.get("modelUsage") or {}).items()})
     return kq
 
 

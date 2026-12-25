@@ -420,7 +420,7 @@ Ví dụ đạt: đầu vào `{"ma_ns": "SIM-NV1", "ho_so_da_duyet": true, "hang
 
 Ví dụ bị từ chối: chưa có danh mục bàn giao.
 
-## kiem-de-nghi-dich-vu (bản 1.0, hàm, sẵn sàng)
+## kiem-de-nghi-dich-vu (bản 1.1, hàm, sẵn sàng)
 
 | Mục | Nội dung |
 |---|---|
@@ -430,7 +430,7 @@ Ví dụ bị từ chối: chưa có danh mục bàn giao.
 | Bước phục vụ | 10D.B1, 11A.B1 |
 | Đầu vào | `hop_dong/tac_nhan/kiem-de-nghi-dich-vu.v1.json` › payload |
 | Đầu ra duy nhất | Phiếu kiểm tra tính đầy đủ |
-| Nguồn được đọc | DL03.BIEU_MAU, DL08.CHINH_SACH, DL31.DICH_VU |
+| Nguồn được đọc | DL03.BIEU_MAU, DL08.CHINH_SACH, DL31.DICH_VU, YEU_CAU.VIEC, TEP_KEM.VIEC |
 | Quy tắc | QT-HC-01 |
 | Skill gốc | hr-quan-ly-hanh-chinh |
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
@@ -514,7 +514,7 @@ Ví dụ bị từ chối: thiếu bộ lọc của danh sách.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Sửa hộ văn bản; Tự cho đạt khi còn lỗi hoặc thiếu căn cứ; Dẫn luật, số liệu ngoài gói; Duyệt hoặc ký thay người có quyền |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M3 |
@@ -540,7 +540,7 @@ Ví dụ bị từ chối: không nêu bản đang soát.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Sửa hộ văn bản; Tự cho đạt khi còn lỗi hoặc thiếu căn cứ; Dẫn luật, số liệu ngoài gói; Duyệt hoặc ký thay người có quyền |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M3 |
@@ -566,7 +566,7 @@ Ví dụ bị từ chối: không nêu bản đang soát.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Sửa hộ văn bản; Tự cho đạt khi còn lỗi hoặc thiếu căn cứ; Dẫn luật, số liệu ngoài gói; Duyệt hoặc ký thay người có quyền |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M3 |
@@ -592,7 +592,7 @@ Ví dụ bị từ chối: không nêu bản đang soát.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M2 |
@@ -618,7 +618,7 @@ Ví dụ bị từ chối: không có lời giao việc.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M2 |
@@ -644,7 +644,7 @@ Ví dụ bị từ chối: không có lời giao việc.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M3 |
@@ -670,7 +670,7 @@ Ví dụ bị từ chối: không có lời giao việc.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M3 |
@@ -696,7 +696,7 @@ Ví dụ bị từ chối: không có lời giao việc.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M3 |
@@ -722,7 +722,7 @@ Ví dụ bị từ chối: không có lời giao việc.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M3 |
@@ -748,7 +748,7 @@ Ví dụ bị từ chối: không có lời giao việc.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M3 |
@@ -774,7 +774,7 @@ Ví dụ bị từ chối: không có lời giao việc.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M3 |
@@ -800,7 +800,7 @@ Ví dụ bị từ chối: không có lời giao việc.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M3 |
@@ -826,7 +826,7 @@ Ví dụ bị từ chối: không có lời giao việc.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M2 |
@@ -852,7 +852,7 @@ Ví dụ bị từ chối: không có lời giao việc.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M2 |
@@ -878,7 +878,7 @@ Ví dụ bị từ chối: không có lời giao việc.
 | Quyền | Chỉ đọc gói dữ liệu của lần chạy. Không ghi tệp, không chạy lệnh, không mở Drive, không gọi tác nhân khác, không đổi trạng thái việc |
 | Không được làm | Tự duyệt, ký, gửi, đăng, chi tiền, ghi sổ hay lưu Drive; Tự đặt số tiền, mức, ngày, số văn bản chưa có nguồn; Bỏ bước soát hoặc nới điều kiện trong Skill |
 | Khi lỗi | Thiếu thông tin: needs_input. Cần quyết định: needs_approval. Vướng quyền hoặc căn cứ: blocked. Lỗi kỹ thuật: error. Luôn nêu mã nguyên nhân và một câu hỏi |
-| Bàn giao cho | HCNS |
+| Bàn giao cho | bên làm bước kế tiếp của quy trình; bước cuối thì HCNS |
 | Người kiểm | HCNS |
 | Người quyết | HCNS |
 | Mức mật | M3 |

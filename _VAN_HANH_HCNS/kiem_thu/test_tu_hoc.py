@@ -191,6 +191,16 @@ def test_phieu_khong_nhan_du_lieu_rieng_va_nguyen_nhan_khong_ro_muc_do(ban, k):
         th.viet_phieu(k, ban.so(), "P1", "Lập bảng công nháp", loi="Cộng sai dòng tổng", nguyen_nhan="Do vội", bang_chung="Bảng công bản 1")
 
 
+def test_phieu_bao_du_loi_trong_mot_lan(ban, monkeypatch):
+    """Phiên thật từng phải sửa phiếu 2 đến 5 lần vì mỗi lần chỉ báo một lỗi."""
+    goi_moc(ban, "nhan-loi", monkeypatch, prompt="Sai rồi, làm lại", prompt_id="p1")
+    k = th.Kho(ban.v, "P1")
+    i = next(iter(k.tin_hieu))
+    with pytest.raises(LoiHCNS) as e:
+        th.viet_phieu(k, ban.so(), "P1", "Lập", loi="Cộng sai dòng tổng", nguyen_nhan="Do vội", bang_chung="Bảng công bản 1", tin_hieu="TH-0000=đã sửa: cộng lại từng dòng")
+    assert all(x in str(e.value) for x in ("Phiếu cần ba phần", "Giả thuyết", "TH-0000", i, "--tin-hieu")) and not k.phieu
+
+
 # ---------- vòng đời bài học ----------
 def test_bai_hoc_moi_chi_la_luu_y(ban, k):
     b, tt = th.them(k, **BAI)
@@ -291,14 +301,14 @@ def test_buoc_co_bai_hoc_thi_phai_tra_loi_tung_bai(ban, k):
     b = len_kiem_chung(ban, k, skill="hr-chot-cong-phep")
     ma = viec_05a(ban)
     assert b["ma"] in lenh(ban, "viec", ma)[1]
-    m, chu = lenh(ban, "buoc-xong", ma, "B1", "--ket-qua", "Đủ ba bảng")
+    m, chu = lenh(ban, "buoc-xong", ma, "B1", "--ket-qua", "Đủ ba bảng", "--khong-qua-agent", "Ca thử không gọi Agent")
     assert m == 2 and b["ma"] in chu and "B1" not in ban.so().lay(ma)["buoc"]
     for sai in (f"{b['ma']}=rồi", f"{b['ma']}=không áp dụng", f"{b['ma']}=đạt; QT-20270104-77=đạt"):
-        assert lenh(ban, "buoc-xong", ma, "B1", "--ket-qua", "Đủ ba bảng", "--bai-hoc", sai)[0] == 2
-    m, chu = lenh(ban, "buoc-xong", ma, "B1", "--ket-qua", "Đủ ba bảng", "--bai-hoc", f"{b['ma']}=đạt")
+        assert lenh(ban, "buoc-xong", ma, "B1", "--ket-qua", "Đủ ba bảng", "--khong-qua-agent", "Ca thử không gọi Agent", "--bai-hoc", sai)[0] == 2
+    m, chu = lenh(ban, "buoc-xong", ma, "B1", "--ket-qua", "Đủ ba bảng", "--khong-qua-agent", "Ca thử không gọi Agent", "--bai-hoc", f"{b['ma']}=đạt")
     assert m == 0 and "Đã kiểm 1 bài học" in chu
     assert th.Kho(ban.v).bai[b["ma"]]["tac_vu"] == 1
-    lenh(ban, "buoc-xong", ma, "B1", "--ket-qua", "Đủ ba bảng")
+    lenh(ban, "buoc-xong", ma, "B1", "--ket-qua", "Đủ ba bảng", "--khong-qua-agent", "Ca thử không gọi Agent")
     assert th.Kho(ban.v).bai[b["ma"]]["tac_vu"] == 1
 
 
@@ -307,7 +317,7 @@ def test_bai_dung_chung_tra_loi_o_buoc_thi_ghi_nhan_khong_chan(ban, k):
     b = len_kiem_chung(ban, k, skill="Mọi Skill")
     cho, _ = th.them(k, **(BAI | {"skill": "hr-tinh-luong", "khi_gap": "Lập phiếu lương nháp cho người nghỉ giữa tháng", "thuc_hien": "ghi rõ số ngày công lấy từ bảng nào"}))
     ma = viec_05a(ban)
-    m, chu = lenh(ban, "buoc-xong", ma, "B1", "--ket-qua", "Đủ ba bảng", "--bai-hoc", f"{b['ma']}=đạt; {cho['ma']}=đạt")
+    m, chu = lenh(ban, "buoc-xong", ma, "B1", "--ket-qua", "Đủ ba bảng", "--khong-qua-agent", "Ca thử không gọi Agent", "--bai-hoc", f"{b['ma']}=đạt; {cho['ma']}=đạt")
     assert m == 0 and "Đã kiểm 1 bài học" in chu and "B1" in ban.so().lay(ma)["buoc"]
     assert th.Kho(ban.v).bai[b["ma"]]["tac_vu"] == 1
 
@@ -321,14 +331,14 @@ def test_dat_vung_thu_truoc_ten_lenh_van_chay(dau, ra):
 
 def test_bai_cho_kiem_chung_khong_chan_buoc(ban, k):
     th.them(k, **(BAI | {"skill": "hr-chot-cong-phep"}))
-    assert lenh(ban, "buoc-xong", viec_05a(ban), "B1", "--ket-qua", "Đủ ba bảng")[0] == 0
+    assert lenh(ban, "buoc-xong", viec_05a(ban), "B1", "--ket-qua", "Đủ ba bảng", "--khong-qua-agent", "Ca thử không gọi Agent")[0] == 0
 
 
 def test_kho_tu_hoc_hong_khong_khoa_so_viec(ban, k):
     th.them(k, **BAI)
     t = ban.v.goc / "tu_hoc/su_kien.jsonl"
     t.write_text(t.read_text(encoding="utf-8").replace("cộng lại", "bỏ qua"), encoding="utf-8")
-    m, chu = lenh(ban, "buoc-xong", viec_05a(ban), "B1", "--ket-qua", "Đủ ba bảng")
+    m, chu = lenh(ban, "buoc-xong", viec_05a(ban), "B1", "--ket-qua", "Đủ ba bảng", "--khong-qua-agent", "Ca thử không gọi Agent")
     assert m == 0 and "Chưa kiểm được bài học cũ" in chu
 
 

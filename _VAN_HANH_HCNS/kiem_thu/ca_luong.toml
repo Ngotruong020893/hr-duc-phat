@@ -1,0 +1,716 @@
+# Ca thử theo quy trình. Mọi người, số tiền, ngày đều bịa. Mỗi quy trình một câu chị giao, không nêu tên Agent, và đủ dữ kiện để đi hết chuỗi.
+# buoc: các bước có tác nhân mà ca này đi qua. nguoi: kết quả của bước do người làm, để diễn tập phần ngoài đời. bo: bước tùy chọn không áp dụng ở ca này.
+# Thêm Agent hoặc đổi bước thì thêm mã bước vào ca của quy trình đó; lệnh hcns kiem-ket-noi báo ngay nếu thiếu.
+
+[[ca]]
+luong = "01A"
+cau = "Kho Máy Hà Nội xin thêm một thủ kho, em làm phiếu đề nghị tuyển cho chị nhé."
+don_vi = "MAY-HN"
+doi_tuong = "Thủ kho"
+ky = "2027-01"
+buoc = ["B1", "B2", "B3"]
+du_kien = """Đơn vị đề nghị: kho Máy Hà Nội. Vị trí: thủ kho, mã KHO-01, cần thêm 1 người, làm từ 15/02/2027.
+Lý do: kho mở thêm ca chiều từ 15/02/2027, hiện 1 thủ kho không phủ hết hai ca.
+Định biên đã duyệt cho thủ kho ở Máy Hà Nội năm 2027: 2 người. Quân số hiện có: 1 người.
+Mô tả công việc thủ kho đã có, bản 1.0 ký ngày 05/12/2026: nhập, xuất, kiểm kê, sắp xếp kho, lập thẻ kho. Quản lý kho xác nhận nhiệm vụ không đổi.
+Ngân sách: khung thu nhập 9.000.000 đến 11.000.000 đồng/tháng, đã có trong ngân sách nhân sự 2027."""
+
+[[ca]]
+luong = "01B"
+cau = "Em viết giúp chị mô tả công việc nhân viên kho cho Máy Hà Nội."
+don_vi = "MAY-HN"
+doi_tuong = "Nhân viên kho"
+ky = "2027-01"
+buoc = ["B1", "B2", "B3", "B6"]
+du_kien = """Vị trí: nhân viên kho, mã KHO-02, bộ phận kho Máy Hà Nội, làm tại trụ sở công ty ở Hà Nội. Quản lý trực tiếp: thủ kho.
+Mục đích: giữ hàng đúng số, đúng chỗ, xuất đúng đơn.
+Việc hằng ngày: nhận hàng theo phiếu nhập; xếp hàng đúng vị trí; soạn hàng theo phiếu xuất; ghi thẻ kho; vệ sinh kho cuối ca.
+Việc hằng tháng: kiểm kê cùng thủ kho và kế toán ngày làm việc cuối tháng.
+Quyền: từ chối nhận hàng sai phiếu, báo thủ kho. Không được tự điều chỉnh số tồn.
+Phối hợp: kế toán kho, giao hàng, kỹ thuật.
+Kết quả phải đạt: lệch kiểm kê không quá 0,5%; phiếu xuất soạn xong trong ngày.
+Yêu cầu: tốt nghiệp THPT, nâng được 20 kg, biết dùng bảng tính. Kinh nghiệm kho là lợi thế.
+Giờ làm: theo ca kho, 8 giờ một ngày. Người ký: Giám đốc."""
+nguoi = { B5 = "Đã nhận bản ký đủ chữ ký và dấu ngày 06/01/2027, khớp bản duyệt" }
+
+[[ca]]
+luong = "01C"
+cau = "Chị cần phương án nhân sự năm 2027 cho Máy Hà Nội để trình anh Giám đốc."
+don_vi = "MAY-HN"
+doi_tuong = "Định biên 2027"
+ky = "2027"
+buoc = ["B1", "B2"]
+du_kien = """Quân số ngày 31/12/2026: kho 2, kỹ thuật 4, kinh doanh 5, kế toán 2, hành chính nhân sự 1. Tổng 14 người.
+Định biên đã duyệt năm 2026: kho 3, kỹ thuật 5, kinh doanh 5, kế toán 2, hành chính nhân sự 1. Tổng 16 người.
+Kế hoạch kinh doanh 2027: số máy lắp đặt dự kiến tăng từ 60 lên 78 máy; mỗi kỹ thuật viên lắp tối đa 15 máy một năm theo số liệu năm 2026.
+Mỗi nhân viên kinh doanh đang phụ trách 40 khách; kế hoạch 2027 là 200 khách.
+Quỹ lương: chưa có số, phần chi phí để trống và hỏi kế toán."""
+
+[[ca]]
+luong = "02A"
+cau = "Đợt tuyển thủ kho Máy Hà Nội được duyệt rồi, em chuẩn bị phiếu chấm CV và tin đăng nhé."
+don_vi = "MAY-HN"
+doi_tuong = "Thủ kho"
+ky = "2027-01"
+buoc = ["B1", "B2", "B4", "B7"]
+du_kien = """Nhu cầu mã NC-2701-01, phiếu đề nghị tuyển duyệt ngày 04/01/2027: 1 thủ kho, Máy Hà Nội, cần người trước 15/02/2027.
+JD thủ kho bản 1.0 còn hiệu lực: nhập, xuất, kiểm kê, thẻ kho, quản lý 1 nhân viên kho.
+Tiêu chí: bắt buộc từng giữ kho từ 1 năm; biết dùng Excel; ưu tiên kho máy móc, thiết bị; nhà cách nơi làm không quá 20 km.
+Khung thu nhập được phép ghi trong tin: 9.000.000 đến 11.000.000 đồng/tháng.
+Kênh đăng: trang việc làm trực tuyến và nhóm cư dân gần kho, không đăng Page Facebook. Ngân sách: 0 đồng.
+Hạn nhận hồ sơ: 31/01/2027. Nơi nhận: email tuyển dụng của công ty."""
+nguoi = { B7 = "Đã đăng tin trên trang việc làm lúc 10:00 ngày 07/01/2027, có ảnh chụp" }
+
+[[ca]]
+luong = "02B"
+cau = "Xử lý CV mới và lập bảng cho HR gọi sơ vấn."
+don_vi = "MAY-HN"
+doi_tuong = "Lễ tân"
+ky = "2027-01"
+buoc = ["B2", "B3"]
+du_kien = "Thư mục CV thử của đợt tuyển, đặt ở vùng thử. Nguồn CV: ứng viên tự gửi."
+
+[[ca]]
+luong = "02C"
+cau = "Em rà lại toàn bộ kho CV cũ, xem ai hợp vị trí lễ tân."
+don_vi = "MAY-HN"
+doi_tuong = "Lễ tân"
+ky = "2027-01"
+buoc = ["B2", "B3"]
+du_kien = "Thư mục CV thử của đợt tuyển, đặt ở vùng thử. Nguồn CV: kho cũ. Chị yêu cầu rà toàn bộ."
+
+[[ca]]
+luong = "02D"
+cau = "Hôm qua HR gọi sơ vấn xong ba bạn thủ kho rồi, em ghi lại và chuẩn bị phỏng vấn giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "Thủ kho"
+ky = "2027-01"
+buoc = ["B2", "B3", "B5"]
+du_kien = """Danh sách gọi: UV01, UV02, UV03, vị trí thủ kho Máy Hà Nội.
+UV01: gọi 09:00 ngày 04/01/2027, muốn 10.000.000 đồng/tháng, đi làm được từ 01/02/2027, từng giữ kho thiết bị 3 năm.
+UV02: gọi 09:20 cùng ngày, muốn 12.000.000 đồng/tháng, đi làm được ngay, từng giữ kho may mặc 2 năm.
+UV03: gọi hai lần không nghe máy.
+Khung thu nhập: 9.000.000 đến 11.000.000 đồng/tháng.
+Hội đồng phỏng vấn: trưởng kho và Quản lý nhân sự. Phỏng vấn 45 phút một người, ngày 08/01/2027.
+Phiếu chấm: 4 tiêu chí, mỗi tiêu chí 1 đến 5 điểm: nghiệp vụ kho 40%, Excel 20%, cẩn thận với số liệu 25%, phối hợp 15%."""
+nguoi = { B1 = "Đã gọi ba người ngày 04/01/2027, kết quả ghi ở tệp dữ kiện", B4 = "Phỏng vấn ngày 08/01/2027. UV01: nghiệp vụ kho 4, Excel 3, cẩn thận 5, phối hợp 4. UV02: nghiệp vụ kho 3, Excel 4, cẩn thận 3, phối hợp 4. Hai người chấm thống nhất điểm. UV03 không tới" }
+
+[[ca]]
+luong = "02E"
+cau = "Chốt UV01 cho vị trí thủ kho rồi, em làm phiếu đề xuất lương và thư mời nhận việc giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "UV01"
+ky = "2027-01"
+buoc = ["B1", "B4", "B5", "B6", "B8"]
+bo = { B3 = "Mức đề nghị nằm trong khung" }
+du_kien = """Mã lượt: UV01, vị trí thủ kho, Máy Hà Nội. Quyết định chọn ngày 09/01/2027 của Trưởng bộ phận kho và Quản lý nhân sự, điểm phỏng vấn 4,1 trên 5.
+Mức lương đề nghị: 10.000.000 đồng/tháng, trong khung 9.000.000 đến 11.000.000 đồng/tháng. Ứng viên mong muốn 10.000.000 đồng/tháng.
+Thử việc 30 ngày, hưởng 85% mức lương là 8.500.000 đồng/tháng.
+Ngày bắt đầu: thứ Hai, 01/02/2027. Nơi làm: trụ sở công ty tại Hà Nội. Quản lý trực tiếp: Trưởng bộ phận kho.
+Hạn trả lời thư: 17:00 ngày 15/01/2027, trả lời qua email tuyển dụng. Người ký thư: Giám đốc."""
+nguoi = { B9 = "Đã gửi thư qua email lúc 09:00 ngày 12/01/2027, ứng viên trả lời đồng ý lúc 15:00 cùng ngày" }
+
+[[ca]]
+luong = "02F"
+cau = "Viết giúp chị một bài cho Page tuyển dụng, chủ đề mẹo chuẩn bị phỏng vấn cho thợ kỹ thuật."
+don_vi = "CHUNG"
+doi_tuong = "Tuần 2 tháng 01/2027"
+ky = "2027-01"
+buoc = ["B1", "B4"]
+du_kien = """Chủ đề: mẹo chuẩn bị phỏng vấn cho thợ kỹ thuật. Một bài, đăng 19:30 ngày 13/01/2027.
+Không phải tin tuyển, không mời nộp hồ sơ. Không dùng ảnh người thật. Chưa có số liệu công ty nào được phép nêu."""
+nguoi = { B4 = "Chỉ đăng mô phỏng, có mã bài mô phỏng" }
+
+[[ca]]
+luong = "03A"
+cau = "UV01 nhận lời rồi, thứ Hai mùng 1 tháng 2 đi làm, em chuẩn bị đón giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "TEST01"
+ky = "2027-02"
+buoc = ["B1", "B2", "B3", "B4", "B5", "B7"]
+mo = "Thư điện tử nhận lời của UV01 lúc 15:00 ngày 12/01/2027"
+du_kien = """Mã nhân sự dự kiến TEST01, vị trí thủ kho, Máy Hà Nội. Nhận lời bằng thư điện tử ngày 12/01/2027.
+Ngày bắt đầu: thứ Hai, 01/02/2027, 08:00, tại trụ sở công ty ở Hà Nội. Quản lý trực tiếp: Trưởng bộ phận kho.
+Cần cấp: 1 máy tính để bàn, 1 máy quét mã, tài khoản phần mềm kho quyền nhập liệu, tài khoản email. Không cần quyền xem giá vốn.
+Hồ sơ đã nhận: sơ yếu lý lịch, bản sao bằng cao đẳng. Hồ sơ chưa nhận: giấy khám sức khỏe, bản sao căn cước, ảnh thẻ.
+Người hướng dẫn: TEST02. Mục tiêu 7 ngày: thuộc sơ đồ kho. Mục tiêu 30 ngày: tự nhập, xuất, lập thẻ kho. Mục tiêu 60 ngày: tự kiểm kê, lệch không quá 0,5%.
+Kho có xe nâng tay, giá cao 3 m. An toàn: huấn luyện trước khi nhận việc, chưa rõ nhóm huấn luyện."""
+nguoi = { B6 = "Ngày 01/02/2027 TEST01 đến lúc 07:50, đã ký nhận máy và nội quy. Còn thiếu giấy khám sức khỏe, hẹn nộp 05/02/2027" }
+
+[[ca]]
+luong = "03B"
+cau = "Em soạn hợp đồng thử việc cho bạn thủ kho mới, TEST01, để kịp ký trước ngày đi làm."
+don_vi = "MAY-HN"
+doi_tuong = "TEST01"
+ky = "2027-02"
+buoc = ["B1", "B2", "B3", "B6"]
+du_kien = """Mã nhân sự TEST01, vị trí thủ kho, bộ phận kho Máy Hà Nội.
+Thử việc 30 ngày, từ 01/02/2027 đến hết 02/03/2027.
+Mức lương của công việc: 10.000.000 đồng/tháng. Lương thử việc 85%: 8.500.000 đồng/tháng. Trả qua tài khoản, ngày 10 tháng sau.
+Giờ làm: 08:00 đến 17:00, nghỉ trưa 60 phút, thứ Hai đến thứ Bảy. Nơi làm: trụ sở công ty tại Hà Nội.
+Quản lý trực tiếp: Trưởng bộ phận kho. Người ký: Giám đốc. Thông tin định danh của TEST01 để trống, văn thư điền khi in."""
+nguoi = { B5 = "Hai bên đã ký đủ ngày 30/01/2027, mỗi bên giữ một bản" }
+
+[[ca]]
+luong = "03C"
+cau = "TEST01 sắp hết thử việc, em làm phiếu trình kết quả giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "TEST01"
+ky = "2027-03"
+buoc = ["B1", "B3", "B4", "B5", "B7"]
+du_kien = """TEST01, thủ kho, Máy Hà Nội, hợp đồng thử việc 30 ngày, từ 10/12/2026 đến hết 08/01/2027.
+Mục tiêu đã giao: thuộc sơ đồ kho trong 7 ngày; tự nhập, xuất trong 20 ngày; tự kiểm kê cuối tháng 12, lệch không quá 0,5%.
+Mức lương chính thức đã thỏa thuận: 10.000.000 đồng/tháng. Người có quyền kết luận: Giám đốc."""
+nguoi = { B2 = "Trưởng bộ phận kho nhận xét ngày 04/01/2027: thuộc sơ đồ sau 5 ngày; tự nhập, xuất từ ngày thứ 15; kiểm kê tháng 12 lệch 0,3%; đi đủ công; đề nghị đạt" }
+
+[[ca]]
+luong = "04A"
+cau = "TEST02 đạt thử việc rồi, em soạn hợp đồng lao động chính thức cho chị trình ký."
+don_vi = "MAY-HN"
+doi_tuong = "TEST02"
+ky = "2027-01"
+buoc = ["B1", "B2", "B3", "B4", "B7", "B8"]
+du_kien = """TEST02, kỹ thuật viên lắp đặt, Máy Hà Nội, đạt thử việc theo kết luận ngày 02/01/2027. Chưa ký hợp đồng lao động lần nào.
+Loại hợp đồng: xác định thời hạn 12 tháng, từ 11/01/2027 đến hết 10/01/2028.
+Lương: 12.000.000 đồng/tháng, trả qua tài khoản ngày 10 tháng sau. Phụ cấp: không.
+Giờ làm: 08:00 đến 17:00, nghỉ trưa 60 phút, thứ Hai đến thứ Bảy. Nơi làm: trụ sở công ty tại Hà Nội và công trình của khách.
+Bảo hiểm: theo quy định. Trang bị: quần áo bảo hộ, giày, mũ. Đào tạo: theo kế hoạch công ty.
+Người ký: Giám đốc. Thông tin định danh để trống, văn thư điền khi in."""
+nguoi = { B6 = "Hai bên ký đủ ngày 09/01/2027, bản ký khớp bản duyệt" }
+
+[[ca]]
+luong = "04B"
+cau = "Tăng lương cho TEST02 lên 13 triệu từ tháng 3, em làm quyết định và phụ lục nhé."
+don_vi = "MAY-HN"
+doi_tuong = "TEST02"
+ky = "2027-03"
+buoc = ["B1", "B2", "B3", "B4", "B7", "B8"]
+du_kien = """TEST02, kỹ thuật viên lắp đặt, hợp đồng xác định thời hạn 12 tháng từ 11/01/2027, số hợp đồng để trống.
+Nội dung đổi: lương từ 12.000.000 lên 13.000.000 đồng/tháng, tăng 1.000.000 đồng. Chức danh, nơi làm, giờ làm không đổi.
+Ngày hiệu lực: 01/03/2027. Căn cứ: đề nghị của Trưởng bộ phận kỹ thuật ngày 04/01/2027, TEST02 đã đồng ý bằng văn bản ngày 04/01/2027.
+Người ký: Giám đốc. Việc kéo theo: báo tính lương từ kỳ 03/2027, điều chỉnh mức đóng bảo hiểm từ tháng 03/2027."""
+nguoi = { B6 = "Hai bên ký đủ ngày 25/02/2027, bản ký khớp bản duyệt" }
+
+[[ca]]
+luong = "04C"
+cau = "Em đối chiếu hồ sơ ba bạn kho xem còn thiếu giấy tờ gì."
+don_vi = "MAY-HN"
+doi_tuong = "TEST01, TEST02, TEST03"
+ky = "2027-01"
+buoc = ["B1"]
+du_kien = """Phạm vi: TEST01, TEST02, TEST03, Máy Hà Nội.
+TEST01: có sơ yếu lý lịch, bằng cao đẳng, căn cước; thiếu giấy khám sức khỏe.
+TEST02: có đủ sơ yếu lý lịch, bằng trung cấp, căn cước, giấy khám sức khỏe; địa chỉ trong hồ sơ khác địa chỉ trong hợp đồng.
+TEST03: có sơ yếu lý lịch, căn cước, giấy khám sức khỏe; thiếu bản sao bằng.
+Giấy tờ bắt buộc của kho: sơ yếu lý lịch, bằng cấp, căn cước, giấy khám sức khỏe. Chưa có chứng từ đổi địa chỉ của TEST02."""
+nguoi = { B3 = "Đã bổ sung giấy của TEST01 ngày 07/01/2027 vào hồ sơ giấy" }
+
+[[ca]]
+luong = "04D"
+cau = "Có nhân viên gửi nhầm danh sách ứng viên sang email người ngoài, em xử lý giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "Sự cố gửi nhầm tệp 04/01/2027"
+ky = "2027-01"
+buoc = ["B1", "B2"]
+du_kien = """Loại việc: sự cố gửi nhầm dữ liệu. Phát hiện lúc 08:10 ngày 04/01/2027 do người gửi tự báo.
+Tệp gửi nhầm: danh sách 5 ứng viên gồm họ tên, số điện thoại, vị trí ứng tuyển; không có căn cước, không có lương.
+Gửi lúc 07:55 ngày 04/01/2027 tới một địa chỉ email của nhà cung cấp. Người nhận đã được gọi điện lúc 08:15, nói chưa mở tệp.
+Tệp đặt ở Drive có liên kết chia sẻ, chưa thu hồi quyền. Người phụ trách dữ liệu: Quản lý nhân sự."""
+nguoi = { B4 = "Thu hồi quyền lúc 08:40 ngày 04/01/2027, người nhận xác nhận đã xóa bằng email lúc 09:05" }
+
+[[ca]]
+luong = "05A"
+cau = "Kiểm tra công trước khi tính lương."
+don_vi = "MAY-HN"
+doi_tuong = "Kỳ 12/2026"
+ky = "2026-12"
+buoc = ["B1", "B2", "B4"]
+du_kien = """Kỳ công: 01/12/2026 đến 31/12/2026, công chuẩn 27 ngày. Nguồn: bảng chấm công tay của kho và kỹ thuật, Trưởng bộ phận đã ký.
+TEST01: 27 công. TEST02: 25 công, 2 ngày nghỉ phép 10/12 và 11/12/2026, có đơn đã duyệt. TEST03: 26 công, 1 ngày trống 18/12/2026, không có đơn.
+Tăng ca: TEST02 làm thêm 3 giờ ngày thường 15/12/2026, phiếu đã duyệt. TEST01, TEST03 không có tăng ca (0 giờ).
+Giờ làm: 08:00 đến 17:00, nghỉ trưa 60 phút. Trạng thái kỳ: đang kiểm, chưa khóa."""
+nguoi = { B3 = "Trưởng bộ phận kho xác nhận ngày 04/01/2027: TEST03 ngày 18/12/2026 nghỉ không lương, đã ký bổ sung" }
+
+[[ca]]
+luong = "05B"
+cau = "TEST02 xin nghỉ phép ba ngày tuần sau, em xem đơn giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "TEST02"
+ky = "2027-01"
+buoc = ["B1"]
+bo = { BT = "Đơn nghỉ phép, không phải làm thêm giờ" }
+du_kien = """TEST02, kỹ thuật viên, vào làm 01/03/2025. Xin nghỉ phép 3 ngày: 12, 13, 14/01/2027. Lý do: việc gia đình.
+Đơn nộp ngày 04/01/2027. Người bàn giao việc: TEST01, đã đồng ý.
+Phép năm 2027: 12 ngày, đã nghỉ 0 ngày. Phép năm 2026 đã dùng hết. Quản lý trực tiếp chưa có ý kiến."""
+nguoi = { B3 = "Đã nhắn TEST02 lúc 16:00 ngày 04/01/2027: đơn được duyệt" }
+
+[[ca]]
+luong = "05C"
+cau = "Em làm lịch nghỉ Tết Đinh Mùi cho Máy Hà Nội, có trực kho nhé."
+don_vi = "MAY-HN"
+doi_tuong = "Tết 2027"
+ky = "2027-02"
+buoc = ["B1", "B3", "B4", "B5", "B7"]
+du_kien = """Dịp: Tết Nguyên đán 2027. Mùng 1 Tết là thứ Bảy, 06/02/2027. Công ty làm việc thứ Hai đến thứ Bảy.
+Số ngày nghỉ Tết hưởng nguyên lương: 5 ngày, theo tham số luật trong dữ liệu chuẩn. Công ty muốn đóng cửa từ thứ Năm 04/02/2027, làm lại thứ Năm 11/02/2027.
+Trực kho: mỗi ngày 1 người, đăng ký tự nguyện, chưa có danh sách. Giao hàng gấp: không có.
+Người ký thông báo: Giám đốc. Phạm vi: toàn bộ nhân viên Máy Hà Nội."""
+nguoi = { B8 = "Đã dán bảng tin và gửi nhóm nội bộ lúc 10:00 ngày 05/01/2027" }
+
+[[ca]]
+luong = "06A"
+cau = "Công với KPI tháng 12 khóa rồi, em lập bảng lương nháp Máy Hà Nội cho chị xem."
+don_vi = "MAY-HN"
+doi_tuong = "Kỳ 12/2026"
+ky = "2026-12"
+buoc = ["B1", "B2", "B3", "B4", "B5", "B8"]
+du_kien = """Kỳ lương 12/2026, Máy Hà Nội, 2 người: TEST01, TEST02. Bảng công đã khóa ngày 03/01/2027. KPI kỳ này không có phần tiền.
+TEST01: lương 10.000.000 đồng/tháng, công chuẩn 27, công thực tế 27, phụ cấp 500.000 đồng theo quyết định đã ký.
+TEST02: lương 12.000.000 đồng/tháng, công chuẩn 27, công thực tế 27, không phụ cấp.
+Công thức: lương x công thực tế / công chuẩn + phụ cấp. Quản lý nhân sự đã xác nhận.
+Thưởng tháng 12/2026: không có quyết định thưởng nào. Mức đóng bảo hiểm bằng lương hợp đồng. Cả hai không có người phụ thuộc."""
+nguoi = { B7 = "Kế toán chuyển khoản ngày 10/01/2027, hai giao dịch thành công" }
+
+[[ca]]
+luong = "06B"
+cau = "Em tính tiền thưởng chuyên cần tháng 12 cho kho Máy Hà Nội nhé."
+don_vi = "MAY-HN"
+doi_tuong = "Thưởng chuyên cần 12/2026"
+ky = "2026-12"
+buoc = ["B1", "B2", "B3"]
+du_kien = """Khoản: thưởng chuyên cần tháng 12/2026. Căn cứ thử: quyết định thưởng số 05/QĐ-THU ngày 01/12/2026 đã ký.
+Mức: 300.000 đồng/tháng cho người đủ công chuẩn 27 ngày, không đi muộn. Thiếu công có phép dưới 3 ngày: 150.000 đồng. Nghỉ không phép: 0 đồng.
+TEST01: 27 công, không đi muộn. TEST02: 25 công, 2 ngày phép đã duyệt. TEST03: 26 công, 1 ngày nghỉ không phép."""
+nguoi = { B5 = "Đưa vào kỳ lương 12/2026, kế toán xác nhận ngày 05/01/2027" }
+
+[[ca]]
+luong = "06C"
+cau = "TEST02 vào chính thức từ 11/1, em làm hồ sơ báo tăng bảo hiểm giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "TEST02"
+ky = "2027-01"
+buoc = ["B1", "B2", "B3"]
+du_kien = """Sự kiện: tăng mới. TEST02, kỹ thuật viên lắp đặt, hợp đồng xác định thời hạn 12 tháng từ 11/01/2027.
+Mức lương làm căn cứ đóng: 12.000.000 đồng/tháng, không phụ cấp. Tháng bắt đầu đóng: 01/2027.
+Đã có mã số bảo hiểm từ nơi làm cũ, số để trống, văn thư điền. Nơi đăng ký khám chữa bệnh: chưa có, cần hỏi TEST02.
+Người ký hồ sơ: Giám đốc. Nơi nộp: cơ quan bảo hiểm xã hội quản lý công ty."""
+nguoi = { B5 = "Nộp hồ sơ điện tử ngày 12/01/2027, có mã tiếp nhận" }
+
+[[ca]]
+luong = "06D"
+cau = "Em lập bảng thuế thu nhập cá nhân tháng 12 của Máy Hà Nội để chuyển kế toán."
+don_vi = "MAY-HN"
+doi_tuong = "Kỳ 12/2026"
+ky = "2026-12"
+buoc = ["B1", "B2"]
+du_kien = """Kỳ thuế 12/2026, bảng lương thử đã duyệt ngày 03/01/2027, trả lương ngày 05/01/2027.
+TEST01: thu nhập chịu thuế 10.500.000 đồng, bảo hiểm bắt buộc người lao động đóng 1.050.000 đồng, không có người phụ thuộc.
+TEST02: thu nhập chịu thuế 12.000.000 đồng, bảo hiểm bắt buộc 1.260.000 đồng, không có người phụ thuộc.
+Danh sách người phụ thuộc đã đăng ký: cả hai không có, xác nhận ngày 04/01/2027. Cả hai có hợp đồng trên 3 tháng, là cá nhân cư trú."""
+nguoi = { B4 = "Kế toán nhận bảng ngày 11/01/2027, ký biên nhận" }
+
+[[ca]]
+luong = "06E"
+cau = "Chị cần ba phương án tăng lương năm 2027 cho Máy Hà Nội, rồi làm quyết định theo phương án được chọn."
+don_vi = "MAY-HN"
+doi_tuong = "Thang lương 2027"
+ky = "2027"
+buoc = ["B1", "B3", "B4", "B5", "B8"]
+du_kien = """Thang đang dùng, dữ liệu thử: bậc 1 là 9.000.000, bậc 2 là 10.000.000, bậc 3 là 12.000.000 đồng/tháng.
+Xếp bậc: TEST01 bậc 2, TEST02 bậc 3, TEST03 bậc 1. Quỹ lương tháng hiện tại 31.000.000 đồng.
+Câu hỏi: tăng đều 3%, tăng đều 5%, hay chỉ tăng bậc 1 thêm 500.000 đồng. Áp dụng từ 01/03/2027.
+Ngân sách tăng thêm tối đa: 1.600.000 đồng/tháng. Người ký: Giám đốc. Khi có lựa chọn thì soạn quyết định và bảng thang mới."""
+nguoi = { B7 = "Đã nhận quyết định ký ngày 15/01/2027, khớp bản duyệt" }
+chon = "Chọn phương án tăng đều 5% từ 01/03/2027"
+
+[[ca]]
+luong = "06F"
+cau = "TEST02 bảo lương tháng 12 thiếu tiền tăng ca, em kiểm tra giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "TEST02"
+ky = "2026-12"
+buoc = ["B1"]
+bo = { BT = "Đối chiếu ở ca này chỉ ra cách trả lời, chưa phát sinh khoản chi riêng" }
+du_kien = """TEST02 hỏi ngày 04/01/2027: phiếu lương 12/2026 không có tiền làm thêm giờ.
+Bảng lương đã duyệt: lương 12.000.000 đồng, công 27/27, tiền làm thêm 0 đồng.
+Bảng công: làm thêm 3 giờ ngày thường 15/12/2026, phiếu đã duyệt ngày 14/12/2026. Giờ làm chuẩn một tháng: 27 ngày x 8 giờ = 216 giờ.
+Tỷ lệ trả làm thêm ngày thường: 150% theo tham số luật trong dữ liệu chuẩn."""
+nguoi = { B3 = "Đã trả lời TEST02 lúc 10:00 ngày 05/01/2027" }
+
+[[ca]]
+luong = "07A"
+cau = "Em xây bộ KPI cho thủ kho Máy Hà Nội giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "Thủ kho"
+ky = "2027-01"
+buoc = ["B1"]
+du_kien = """Vị trí thủ kho, JD bản 1.0: nhập, xuất, kiểm kê, thẻ kho, quản lý 1 nhân viên kho.
+Kết quả phải đạt: lệch kiểm kê không quá 0,5%; phiếu xuất soạn xong trong ngày đạt 98%; không có tai nạn trong kho; thẻ kho cập nhật trong ngày.
+Nguồn số liệu: biên bản kiểm kê tháng do kế toán lập; phiếu xuất trên phần mềm kho; sổ an toàn của kho.
+Trọng số trưởng bộ phận đề nghị: 40%, 30%, 10%, 20%. Kỳ đánh giá: tháng."""
+nguoi = { B3 = "Trưởng bộ phận kho giao mục tiêu, TEST01 ký nhận ngày 08/01/2027" }
+
+[[ca]]
+luong = "07B"
+cau = "Đầu tháng rồi, em rà KPI tháng 12 của kho để chị khóa kỳ."
+don_vi = "MAY-HN"
+doi_tuong = "Kỳ 12/2026"
+ky = "2026-12"
+buoc = ["B1", "B2"]
+du_kien = """Kỳ KPI 12/2026, kho Máy Hà Nội, 2 người: TEST01, TEST02. Cả hai đã tự chấm.
+TEST01: kiểm kê lệch 0,3%, có biên bản ngày 31/12/2026; phiếu xuất đúng ngày 98,5%, có bảng trích phần mềm ngày 02/01/2027.
+TEST02: kiểm kê lệch 0,3%, có biên bản ngày 31/12/2026; phiếu xuất đúng ngày 99%, tệp minh chứng là bảng của tháng 11/2026.
+Người chấm: Trưởng bộ phận kho. Hạn khóa kỳ: 06/01/2027."""
+
+[[ca]]
+luong = "07C"
+cau = "Em lên kế hoạch một buổi đào tạo dùng xe nâng tay an toàn cho kho nhé."
+don_vi = "MAY-HN"
+doi_tuong = "An toàn xe nâng tay"
+ky = "2027-01"
+buoc = ["B1", "B3", "B5"]
+du_kien = """Nhu cầu: 3 người kho dùng xe nâng tay sai tư thế, Trưởng bộ phận kho ghi nhận 2 lần trong tháng 12/2026.
+Người học: TEST01, TEST02, TEST03. Giảng viên nội bộ: Trưởng bộ phận kho. Thời lượng 90 phút, 14:00 ngày 15/01/2027, tại kho.
+Mục tiêu: 3 người thao tác đúng 8 bước, bài kiểm tra 10 câu đạt từ 8 câu.
+Chi phí: 0 đồng. Đây là đào tạo nội bộ, không thay cho huấn luyện an toàn bắt buộc theo luật."""
+nguoi = { B4 = "Học ngày 15/01/2027, đủ 3 người. Điểm: TEST01 9/10, TEST02 8/10, TEST03 6/10. Thao tác: hai người đạt, TEST03 sai bước 5" }
+
+[[ca]]
+luong = "07D"
+cau = "TEST03 thấp KPI ba tháng liền, em làm kế hoạch cải thiện cho chị."
+don_vi = "MAY-HN"
+doi_tuong = "TEST03"
+ky = "2027-01"
+buoc = ["B1", "B2", "B3"]
+du_kien = """TEST03, nhân viên kho. KPI: tháng 10/2026 là 68 điểm, tháng 11/2026 là 65 điểm, tháng 12/2026 là 66 điểm; mức đạt là 80 điểm.
+Nhận xét có ví dụ: ngày 12/12/2026 xuất sai 2 mã hàng; ngày 20/12/2026 thẻ kho trễ 2 ngày.
+Kế hoạch 60 ngày, từ 11/01/2027 đến 11/03/2027. Mốc xem lại: 25/01, 11/02, 11/03/2027.
+Mục tiêu: xuất sai không quá 1 mã một tháng; thẻ kho cập nhật trong ngày; KPI từ 80 điểm ở kỳ 02/2027.
+Hỗ trợ: TEST01 kèm 30 phút mỗi sáng, một buổi đào tạo ngày 15/01/2027. Quản lý trực tiếp: Trưởng bộ phận kho. Người ký: Giám đốc.
+Kế hoạch này là hỗ trợ, không phải kỷ luật, không trừ lương."""
+nguoi = { B5 = "Đã gặp và ký nhận ngày 11/01/2027", B6 = "Mốc 25/01/2027: xuất sai 0 mã, thẻ kho đúng ngày" }
+
+[[ca]]
+luong = "07E"
+cau = "Em tổng hợp đánh giá cả năm 2026 của kho cho chị."
+don_vi = "MAY-HN"
+doi_tuong = "Năm 2026"
+ky = "2026"
+buoc = ["B1"]
+du_kien = """Phạm vi: TEST01, TEST02, kho Máy Hà Nội, năm 2026, đủ 12 tháng KPI đã khóa.
+TEST01, tháng 1 đến 12: 82, 84, 85, 83, 86, 88, 87, 85, 84, 86, 88, 90.
+TEST02, tháng 1 đến 12: 78, 80, 79, 81, 80, 82, 83, 80, 79, 81, 82, 84.
+Tiêu chí xếp loại thử, đã duyệt ngày 20/12/2026: từ 85 là Tốt, từ 75 đến dưới 85 là Đạt, dưới 75 là Cần cải thiện; tính theo trung bình cộng 12 tháng.
+Không ai bị kỷ luật trong năm."""
+nguoi = { B3 = "Đã trao đổi riêng với hai người ngày 12/01/2027" }
+
+[[ca]]
+luong = "08A"
+cau = "Có bạn phản ánh bị tổ trưởng mắng trước mặt mọi người, em tiếp nhận xử lý giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "Phản ánh 04/01/2027"
+ky = "2027-01"
+buoc = ["B1", "B2", "B3", "B4", "B5"]
+du_kien = """Người phản ánh: TEST03, đề nghị không nói tên với tổ trưởng. Người bị phản ánh: TEST02, đang làm tổ trưởng kho.
+Nội dung: khoảng 16:00 ngày 30/12/2026 tại kho, TEST02 nói to, dùng lời nặng về việc xuất sai hàng, có 2 người khác chứng kiến.
+TEST03 muốn được góp ý riêng và muốn chuyển ca. Phản ánh bằng tin nhắn lúc 08:00 ngày 04/01/2027.
+Người được xem hồ sơ: Quản lý nhân sự, Giám đốc. Không chuyển cho TEST02."""
+nguoi = { B2 = "Gặp TEST03 lúc 09:00, hai người chứng kiến lúc 10:00 và 10:20, TEST02 lúc 14:00 ngày 05/01/2027. Ba người xác nhận có lời nặng, TEST02 thừa nhận nóng giận, sẵn sàng xin lỗi", B7 = "Đã trả lời TEST03 ngày 08/01/2027, hẹn hỏi lại sau 14 ngày" }
+
+[[ca]]
+luong = "08B"
+cau = "TEST03 bỏ ca hai ngày không báo, em xem có xử lý kỷ luật được không rồi làm hồ sơ cho chị."
+don_vi = "MAY-HN"
+doi_tuong = "TEST03"
+ky = "2027-01"
+buoc = ["B1", "B2", "B4", "B5", "B6", "B8"]
+du_kien = """Sự việc: TEST03 nghỉ không phép ngày 28 và 29/12/2026, phát hiện ngày 28/12/2026, biên bản lập ngày 29/12/2026 có Trưởng bộ phận kho ký.
+Nội quy lao động thử: bản đã đăng ký, hiệu lực từ 01/07/2026, điều 21 khoản 2: nghỉ không phép từ 2 ngày trong tháng thì khiển trách bằng văn bản.
+TEST03 không mang thai, không nuôi con nhỏ, không nghỉ ốm trong thời gian đó. Chưa bị kỷ luật lần nào.
+Họp dự kiến 14:00 ngày 14/01/2027, tại phòng họp công ty. Thành phần: Giám đốc, đại diện người lao động, TEST03, Quản lý nhân sự ghi biên bản.
+Người ký: Giám đốc."""
+nguoi = { B3 = "Họp ngày 14/01/2027 đủ thành phần. TEST03 thừa nhận, nói quên báo, không có giấy tờ chứng minh. Đại diện người lao động đồng ý mức khiển trách. Biên bản đủ chữ ký" }
+
+[[ca]]
+luong = "08C"
+cau = "Em soạn quy định sử dụng điện thoại trong kho để công ty ban hành."
+don_vi = "MAY-HN"
+doi_tuong = "Quy định dùng điện thoại trong kho"
+ky = "2027-01"
+buoc = ["B1", "B3", "B4", "B5", "B8"]
+du_kien = """Loại: quy định nội bộ của kho, không đặt mức kỷ luật mới, vi phạm thì theo nội quy lao động đang có.
+Nội dung muốn có: không dùng điện thoại khi đang vận hành xe nâng tay; nghe gọi ở khu vực nghỉ; việc khẩn thì báo tổ trưởng.
+Phạm vi: toàn bộ người làm và khách vào kho Máy Hà Nội. Hiệu lực dự kiến: 01/02/2027. Người ký: Giám đốc.
+Nhóm đại diện đối thoại: đã có, 3 người, bầu ngày 10/11/2026. Lấy ý kiến 7 ngày, từ 06/01 đến 12/01/2027."""
+nguoi = { B2 = "Nhận 3 ý kiến ngày 12/01/2027: đồng ý; xin thêm một chỗ để điện thoại; xin ghi rõ việc khẩn gồm việc gia đình", B7 = "Bản ký ngày 20/01/2027 khớp bản duyệt", B9 = "Dán tại kho ngày 22/01/2027, phổ biến đầu ca" }
+
+[[ca]]
+luong = "08D"
+cau = "Sắp tới kỳ đối thoại tại nơi làm việc, em chuẩn bị bộ hồ sơ cho chị."
+don_vi = "MAY-HN"
+doi_tuong = "Đối thoại định kỳ 2027"
+ky = "2027-01"
+buoc = ["B1", "B2", "B3", "B6"]
+du_kien = """Đối thoại định kỳ tại Máy Hà Nội, 14 người lao động. Dự kiến 14:00 ngày 22/01/2027 tại phòng họp công ty.
+Bên công ty: Giám đốc, Quản lý nhân sự, Trưởng bộ phận kho. Bên người lao động: nhóm đại diện 3 người, bầu ngày 10/11/2026.
+Nội dung: lịch nghỉ Tết; chỗ nghỉ trưa của kho; đồ bảo hộ năm 2027. Ý kiến gửi trước ngày 15/01/2027.
+Chưa có công đoàn cơ sở. Người ký kế hoạch: Giám đốc."""
+nguoi = { B5 = "Họp ngày 22/01/2027. Cam kết: thêm 4 ghế nghỉ trưa trước 15/02/2027, hành chính làm; phát đồ bảo hộ trước 28/02/2027, kho làm" }
+
+[[ca]]
+luong = "08E"
+cau = "Em viết tin nội bộ chúc mừng tổ kho kiểm kê cuối năm lệch thấp nhất từ trước tới nay."
+don_vi = "CHUNG"
+doi_tuong = "Vinh danh tổ kho"
+ky = "2027-01"
+buoc = ["B1"]
+du_kien = """Nội dung: tổ kho Máy Hà Nội kiểm kê ngày 31/12/2026 lệch 0,3%, mức thấp nhất trong 12 tháng của năm 2026.
+Thành viên: TEST01, TEST02, đã đồng ý nêu tên mã. Kênh: nhóm nội bộ ba nơi. Không có tiền thưởng, không nêu khoản thưởng.
+Người nhận: toàn bộ nhân viên. Độ dài khoảng 120 chữ."""
+nguoi = { B3 = "Đã đăng nhóm nội bộ lúc 09:00 ngày 06/01/2027" }
+
+[[ca]]
+luong = "08F"
+cau = "Em làm khảo sát ngắn hỏi anh em kho xem có hài lòng ca làm mới không."
+don_vi = "MAY-HN"
+doi_tuong = "Khảo sát ca làm"
+ky = "2027-01"
+buoc = ["B1", "B4"]
+du_kien = """Mục đích: biết ca làm mới có hợp lý không trước khi chốt lịch tháng 02/2027. Nhóm hỏi: 6 người kho và giao hàng.
+Khảo sát ẩn danh, 6 đến 8 câu, làm trong 5 phút, giấy và biểu mẫu. Phát 06/01/2027, thu 08/01/2027.
+Nhóm dưới 5 người trả lời thì không báo cáo riêng theo nhóm."""
+nguoi = { B3 = "Thu 6/6 phiếu ngày 08/01/2027. Hài lòng giờ vào ca: 5 người. Hài lòng giờ nghỉ trưa: 2 người. Muốn đổi ca chiều muộn hơn 30 phút: 4 người. Góp ý: chỗ nghỉ trưa chật (3 phiếu), thiếu quạt (2 phiếu)" }
+chon = "Duyệt phát khảo sát"
+
+[[ca]]
+luong = "08G"
+cau = "Trưởng kho phải góp ý với một bạn hay đi muộn, em chuẩn bị giúp cách nói chuyện."
+don_vi = "MAY-HN"
+doi_tuong = "TEST03"
+ky = "2027-01"
+buoc = ["B1"]
+du_kien = """Người nói chuyện: Trưởng bộ phận kho, với TEST03. Chuyện: đi muộn 4 lần trong tháng 12/2026, mỗi lần 10 đến 20 phút, các ngày 03, 09, 17, 22/12/2026.
+Kết quả muốn có: TEST03 đi đúng giờ từ tuần sau, và nói được lý do thật. Chưa xử lý kỷ luật.
+Quan hệ hai người bình thường. Thời gian dự kiến 20 phút, chiều 05/01/2027, phòng họp nhỏ."""
+nguoi = { B2 = "Đã nói chuyện ngày 05/01/2027. TEST03 đưa con đi học, xin vào ca muộn 15 phút và làm bù cuối ca" }
+
+[[ca]]
+luong = "08H"
+cau = "Có bạn kế toán báo mang thai, em lập bảng quyền lợi và các mốc cần nhớ giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "TEST04"
+ky = "2027-01"
+buoc = ["B1", "B2"]
+du_kien = """TEST04, nhân viên kế toán, hợp đồng không xác định thời hạn, làm giờ hành chính, không làm đêm, không làm thêm giờ.
+Báo mang thai ngày 04/01/2027, giấy khám ghi thai 12 tuần, dự kiến sinh ngày 19/07/2027. Đã đóng bảo hiểm xã hội liên tục 30 tháng.
+Công việc: ngồi máy, thỉnh thoảng bê hộp chứng từ khoảng 10 kg. Chỉ Quản lý nhân sự và quản lý trực tiếp được biết."""
+nguoi = { B4 = "Đã trao đổi riêng với TEST04 ngày 07/01/2027" }
+
+[[ca]]
+luong = "09A"
+cau = "TEST02 nộp đơn nghỉ việc, em lên phương án và làm các giấy tờ cho chị."
+don_vi = "MAY-HN"
+doi_tuong = "TEST02"
+ky = "2027-02"
+buoc = ["B1", "B4", "B5", "B6", "B7", "B8", "B11"]
+du_kien = """TEST02, kỹ thuật viên, hợp đồng xác định thời hạn 24 tháng từ 01/03/2025 đến hết 28/02/2027. Vào làm 01/03/2025.
+Đơn nghỉ nhận ngày 04/01/2027, muốn nghỉ từ 04/02/2027, ngày làm cuối 03/02/2027. Lý do: chuyển nhà.
+Lương 12.000.000 đồng/tháng, công chuẩn tháng 02/2027 là 24, công kỳ cuối dự kiến 3 ngày đến hết 03/02/2027 theo lịch làm việc, chốt lại khi khóa công. Phép chưa nghỉ: 1 ngày. Không nợ lương, không tạm ứng.
+Đóng bảo hiểm thất nghiệp đủ các tháng. Tài sản: máy tính MT-07, bộ dụng cụ DC-03. Tài khoản: email, phần mềm kỹ thuật.
+Quyền dữ liệu: thư mục Drive kỹ thuật, nhóm chat khách hàng. Người nhận bàn giao: TEST01. Người ký quyết định: Giám đốc."""
+nguoi = { B3 = "Bàn giao việc cho TEST01 xong ngày 02/02/2027, có biên bản hai bên ký", B4 = "Thu máy tính MT-07 và bộ dụng cụ DC-03 ngày 03/02/2027, có biên nhận; email, phần mềm khóa lúc 17:30 ngày 03/02/2027", B10 = "Chi 1.961.538 đồng ngày 08/02/2027, trả đủ giấy tờ, TEST02 ký nhận; sổ bảo hiểm chưa chốt xong" }
+
+[[ca]]
+luong = "10A"
+cau = "Soạn thông báo này, làm file Word để tôi trình ký."
+don_vi = "MAY-HN"
+doi_tuong = "Thông báo kiểm tra phòng cháy"
+ky = "2027-01"
+buoc = ["B1", "B2", "B3", "B5"]
+du_kien = """Loại: thông báo nội bộ. Người nhận: toàn bộ nhân viên Máy Hà Nội.
+Nội dung: tự kiểm tra an toàn phòng cháy tại trụ sở công ty ở Hà Nội lúc 09:00 thứ Sáu, ngày 15/01/2027. Các bộ phận dọn lối thoát hiểm trước 17:00 thứ Năm, ngày 14/01/2027.
+Căn cứ: kế hoạch an toàn nội bộ năm 2027, Giám đốc duyệt ngày 04/01/2027. Ngày hiệu lực: từ ngày ký.
+Đầu mối: Quản lý nhân sự. Người ký: Giám đốc. Số văn bản: văn thư cấp sau khi ký."""
+nguoi = { B6 = "Đã dán bảng tin và gửi nhóm nội bộ lúc 10:00 ngày 07/01/2027" }
+
+[[ca]]
+luong = "10B"
+cau = "Có công văn mới gửi tới, em đọc rồi cho chị biết họ yêu cầu gì, hạn nào."
+don_vi = "MAY-HN"
+doi_tuong = "Công văn 18/CV-ABC"
+ky = "2027-01"
+buoc = ["B1"]
+du_kien = """CÔNG TY ABC (dữ liệu thử)
+Số: 18/CV-ABC
+Hà Nội, ngày 04 tháng 01 năm 2027
+V/v đề nghị cung cấp danh sách kỹ thuật viên tham gia lắp đặt
+
+Kính gửi: Công ty Đức Phát
+Để chuẩn bị mặt bằng, chúng tôi đề nghị Quý công ty gửi danh sách kỹ thuật viên tham gia lắp đặt trước ngày 12/01/2027.
+Đề nghị kèm bản sao thẻ an toàn lao động của từng người.
+Trân trọng."""
+nguoi = { B3 = "Đã trả lời bằng công văn ngày 10/01/2027" }
+
+[[ca]]
+luong = "10C"
+cau = "Chị vừa họp giao ban xong, em làm biên bản và ghi việc sau họp nhé."
+don_vi = "MAY-HN"
+doi_tuong = "Giao ban 04/01/2027"
+ky = "2027-01"
+buoc = ["B1", "B3"]
+du_kien = """Ghi chép họp giao ban Máy Hà Nội, 08:30 đến 09:10 ngày 04/01/2027. Dự họp: Giám đốc, Quản lý nhân sự, Trưởng bộ phận kho, Trưởng bộ phận kỹ thuật.
+Trưởng bộ phận kho báo kiểm kê cuối năm lệch 0,3%.
+Giám đốc chốt: kho mở thêm ca chiều từ 15/02/2027.
+Trưởng bộ phận kho lập danh sách người đăng ký ca chiều trước ngày 20/01/2027.
+Quản lý nhân sự kiểm tra định biên kho, báo lại ngày 08/01/2027.
+Có ý kiến mua thêm một xe nâng tay, chưa thống nhất, để lần sau bàn."""
+
+[[ca]]
+luong = "10D"
+cau = "Hai bạn kỹ thuật đi lắp máy ở Hải Phòng tuần sau, em lo lịch với dự toán giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "Công tác Hải Phòng"
+ky = "2027-01"
+buoc = ["B1", "B4"]
+du_kien = """Người đi: TEST02, TEST05. Nơi: Hải Phòng. Ngày 11 và 12/01/2027, ở lại 1 đêm. Mục đích: lắp máy cho khách theo hợp đồng.
+Đi xe công ty. Định mức thử, quyết định số 03/QĐ-THU ngày 02/01/2027: tiền ăn 200.000 đồng/người/ngày, phòng nghỉ tối đa 500.000 đồng/phòng/đêm, 1 phòng hai người.
+Dự toán: tiền ăn 200.000 x 2 người x 2 ngày = 800.000 đồng; phòng 500.000 đồng; tổng 1.300.000 đồng. Ngân sách còn: 5.000.000 đồng."""
+nguoi = { B3 = "Đi về ngày 12/01/2027. Chứng từ nộp: hóa đơn phòng 480.000 đồng số 000123 ngày 12/01/2027; bảng kê tiền ăn 800.000 đồng có hai người ký" }
+
+[[ca]]
+luong = "10E"
+cau = "Em lên kế hoạch tất niên cho văn phòng Máy Hà Nội, khoảng 14 người."
+don_vi = "MAY-HN"
+doi_tuong = "Tất niên 2026"
+ky = "2027-01"
+buoc = ["B1", "B4"]
+du_kien = """Dịp: tất niên. 14 người, 18:00 thứ Sáu, ngày 29/01/2027, tại phòng họp công ty.
+Ngân sách tối đa: 7.000.000 đồng. Báo giá thử: tiệc đặt ngoài 350.000 đồng/người; trang trí 500.000 đồng; quà bốc thăm 5 phần x 200.000 đồng.
+Không dùng rượu mạnh. Người phụ trách: Quản lý nhân sự."""
+nguoi = { B3 = "Tổ chức ngày 29/01/2027, có 13 người dự. Chi thật: tiệc 4.550.000 đồng, trang trí 450.000 đồng, quà 1.000.000 đồng, đủ hóa đơn. Góp ý: nên bắt đầu sớm hơn 30 phút" }
+
+[[ca]]
+luong = "11A"
+cau = "Kho xin mua một xe nâng tay, em kiểm tra rồi làm đề nghị mua cho chị."
+don_vi = "MAY-HN"
+doi_tuong = "Xe nâng tay"
+ky = "2027-01"
+buoc = ["B1", "B3", "B6"]
+du_kien = """Cần mua: 1 xe nâng tay 2,5 tấn cho kho Máy Hà Nội, cần trước 25/01/2027. Lý do: xe cũ mã TS-XN01 hỏng bơm, sửa hết 3.500.000 đồng.
+Tồn kho: không còn xe nào khác. Ngân sách mua sắm quý I còn 15.000.000 đồng.
+Người đề nghị: Trưởng bộ phận kho, ngày 04/01/2027."""
+nguoi = { B2 = "Ba báo giá ngày 06/01/2027. NCC A: 4.200.000 đồng, bảo hành 12 tháng, giao 3 ngày. NCC B: 3.950.000 đồng, bảo hành 6 tháng, giao 5 ngày. NCC C: 4.500.000 đồng, bảo hành 18 tháng, giao 2 ngày. Giá đã gồm thuế, giao tận kho", B5 = "Nhận 1 xe ngày 12/01/2027, số máy XN-2701, biên bản giao nhận hai bên ký, hóa đơn số 000456" }
+chon = "Duyệt mua của nhà cung cấp A, 4.200.000 đồng"
+
+[[ca]]
+luong = "11B"
+cau = "Em làm phiếu cấp máy tính cho TEST01."
+don_vi = "MAY-HN"
+doi_tuong = "MT-08"
+ky = "2027-01"
+buoc = ["B1", "B4"]
+bo = { BT = "Cấp máy thường, không có quyền cao, thanh lý hay bồi thường" }
+du_kien = """Tài sản MT-08, máy tính để bàn, đang ở kho hành chính, tình trạng tốt. Cấp cho TEST01, thủ kho, từ 01/02/2027.
+Sổ tài sản: MT-08 chưa giao ai. Phụ kiện: 1 màn hình, 1 bàn phím, 1 chuột. Người giao: hành chính."""
+nguoi = { B3 = "Giao nhận ngày 01/02/2027, TEST01 ký phiếu, đủ phụ kiện" }
+
+[[ca]]
+luong = "11C"
+cau = "Điều hòa phòng họp Máy Hà Nội hỏng, em lo sửa giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "Điều hòa phòng họp"
+ky = "2027-01"
+buoc = ["B1", "B4"]
+du_kien = """Thiết bị: điều hòa phòng họp, mã TS-DH02, mua ngày 10/06/2024, bảo hành 24 tháng đến 10/06/2026, đã hết bảo hành.
+Tình trạng: chảy nước, không lạnh, từ 03/01/2027. Thợ kiểm tra ngày 04/01/2027: hỏng tụ, bẩn dàn.
+Phương án thử: sửa, thay tụ và vệ sinh 850.000 đồng, bảo hành 3 tháng; mua mới 9.500.000 đồng, bảo hành 24 tháng.
+Ngân sách sửa chữa tháng 01 còn 2.000.000 đồng. Kỳ vệ sinh khuyến nghị: 6 tháng một lần."""
+nguoi = { B3 = "Sửa xong ngày 07/01/2027, chạy thử lạnh, hành chính ký nghiệm thu, hóa đơn 850.000 đồng" }
+chon = "Duyệt sửa, 850.000 đồng"
+
+[[ca]]
+luong = "12A"
+cau = "Em rà xem 30 ngày tới có hạn nào cần làm không."
+don_vi = "CHUNG"
+doi_tuong = "Rà hạn tháng 01/2027"
+ky = "2027-01"
+buoc = ["B1", "B3"]
+du_kien = """Ngày rà 04/01/2027, nhìn trước 30 ngày, tới 03/02/2027.
+Bảng hạn: hợp đồng TEST02 hết 28/02/2027; hợp đồng TEST03 hết 31/01/2027; hợp đồng bảo vệ của Máy Hà Nội hết 20/01/2027; thẻ an toàn TEST05 hết 25/01/2027.
+Quy định: hợp đồng lao động báo trước 15 ngày; hợp đồng dịch vụ xem trước 30 ngày."""
+chon = "Mở việc cho TEST03, hợp đồng bảo vệ và thẻ an toàn TEST05"
+
+[[ca]]
+luong = "12B"
+cau = "Em xem ai trong kho thiếu huấn luyện an toàn rồi lên kế hoạch giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "An toàn 2027"
+ky = "2027-01"
+buoc = ["B1", "B4"]
+du_kien = """Danh sách: TEST01 thủ kho, TEST02 kỹ thuật viên lắp đặt, TEST03 nhân viên kho.
+Thẻ, chứng nhận: TEST01 chưa huấn luyện lần nào; TEST02 thẻ an toàn hết hạn 20/01/2027; TEST03 huấn luyện ngày 10/03/2026, còn hạn.
+Khám sức khỏe định kỳ: cả ba khám ngày 15/06/2026. Bình chữa cháy kho: kiểm tra ngày 01/07/2026, hạn 01/01/2027, đã quá hạn.
+Chưa có báo giá đơn vị huấn luyện. Người phụ trách: Quản lý nhân sự."""
+nguoi = { B3 = "Huấn luyện TEST01, TEST02 ngày 18/01/2027, có giấy chứng nhận; bình chữa cháy nạp lại ngày 08/01/2027, có tem; còn 1 bình ở hành lang chưa kiểm tra" }
+
+[[ca]]
+luong = "12C"
+cau = "Vừa có người bị kẹp tay ở kho, em hướng dẫn xử lý ngay giúp chị."
+don_vi = "MAY-HN"
+doi_tuong = "Tai nạn 04/01/2027"
+ky = "2027-01"
+buoc = ["B1", "B4", "B5", "B6", "B9"]
+du_kien = """Lúc 08:20 ngày 04/01/2027, tại kho Máy Hà Nội, TEST03 bị kẹp ngón tay trỏ trái khi hạ xe nâng tay. Tỉnh táo, chảy máu ít, đã rửa và băng.
+Người có mặt: TEST01, Trưởng bộ phận kho. Xe nâng tay TS-XN01 vẫn ở nguyên chỗ. Chưa đưa đi khám.
+TEST03 có hợp đồng, có bảo hiểm. Lương 9.000.000 đồng/tháng."""
+nguoi = { B3 = "Khám ngày 04/01/2027: rách phần mềm, nghỉ 3 ngày theo giấy của cơ sở khám, viện phí 650.000 đồng có hóa đơn, chưa có giám định suy giảm khả năng lao động. Điều tra ngày 05/01/2027: phanh xe mòn, chưa có hướng dẫn thao tác tại chỗ; không do lỗi cố ý của TEST03", B8 = "Chi 650.000 đồng viện phí và tiền lương 3 ngày nghỉ ngày 10/01/2027, TEST03 ký nhận" }
+
+[[ca]]
+luong = "12D"
+cau = "Đến kỳ báo cáo tình hình sử dụng lao động, em lập cho Máy Hà Nội."
+don_vi = "MAY-HN"
+doi_tuong = "Báo cáo lao động 2026"
+ky = "2026"
+buoc = ["B1", "B2", "B3"]
+du_kien = """Báo cáo tình hình sử dụng lao động cả năm 2026, Máy Hà Nội. Tổng số lao động ngày 31/12/2026: 14 người, nữ 5 người.
+Tăng trong kỳ: 3 người. Giảm trong kỳ: 2 người. Số đầu kỳ: 13 người.
+Loại hợp đồng: không xác định thời hạn 6, xác định thời hạn 8. Lao động nước ngoài: 0.
+Người ký: Giám đốc. Nơi nhận: cơ quan quản lý lao động địa phương."""
+nguoi = { B5 = "Nộp qua cổng dịch vụ công ngày 08/01/2027, có mã hồ sơ" }
+
+[[ca]]
+luong = "12E"
+cau = "Em làm báo cáo nhân sự tháng 12 gửi anh Giám đốc."
+don_vi = "MAY-HN"
+doi_tuong = "Báo cáo 12/2026"
+ky = "2026-12"
+buoc = ["B1"]
+du_kien = """Kỳ 12/2026, Máy Hà Nội. Đầu kỳ 14 người, vào 1, nghỉ 1, cuối kỳ 14 người.
+Tuyển dụng: 1 vị trí đang mở, 6 CV, 2 người qua sơ vấn. KPI: kho 88 điểm, kỹ thuật 84 điểm."""
+nguoi = { B3 = "Đã gửi Giám đốc lúc 09:00 ngày 06/01/2027" }
+
+[[ca]]
+luong = "12F"
+cau = "Em tự kiểm tra hồ sơ lao động của Máy Hà Nội trước khi có đoàn thanh tra nhé."
+don_vi = "MAY-HN"
+doi_tuong = "Tự kiểm tra 2027"
+ky = "2027-01"
+buoc = ["B1", "B3"]
+du_kien = """Phạm vi: Máy Hà Nội, 14 người. Chưa có quyết định thanh tra, đây là tự kiểm tra.
+Hồ sơ đã có: hợp đồng lao động đủ 14 người; bảng lương 12 tháng; hồ sơ bảo hiểm; sổ theo dõi tai nạn.
+Hồ sơ thiếu hoặc chưa rõ: nội quy lao động chưa có xác nhận đăng ký; chưa có biên bản đối thoại năm 2026; thiếu 2 giấy khám sức khỏe định kỳ; chưa thấy quy chế dân chủ; chưa có sổ huấn luyện an toàn của kho.
+Các mục khác chưa có thông tin thì ghi là chưa kiểm, không ghi đạt."""
+nguoi = { B4 = "Đã bổ sung 2 giấy khám sức khỏe ngày 15/01/2027, các mục khác đang làm" }
+chon = "Khắc phục năm mục thiếu, Quản lý nhân sự phụ trách"
+
+[[ca]]
+luong = "12G"
+cau = "Lần trước thông báo ghi sai thứ trong tuần, em rút kinh nghiệm để lần sau không lặp lại."
+don_vi = "CHUNG"
+doi_tuong = "Sai thứ trong tuần"
+ky = "2027-01"
+buoc = ["B1"]
+du_kien = """Ngày 04/01/2027, thông báo họp ghi “thứ Ba, ngày 11/01/2027”. Ngày đó là thứ Hai. Hai người tới sai buổi.
+Người soạn gõ thứ theo trí nhớ. Bước soát không so thứ với lịch.
+Chị đã sửa bằng cách phát lại thông báo và yêu cầu so lịch trước khi trình ký."""
+nguoi = { B3 = "Đã ghi vào kho tự học ngày 05/01/2027" }

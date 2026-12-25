@@ -8,7 +8,7 @@ import unicodedata
 from functools import lru_cache
 
 import quy_trinh as qt
-from nen import DON_VI, GOC, SKILL_SRC
+from nen import DON_VI, GOC, SKILL_SRC, XUONG
 
 TEP_TN, TEP_QT, TEP_NG = GOC / "tac_nhan" / "tac_nhan.toml", GOC / "quy_tac" / "quy_tac.toml", GOC / "nguon_chuan" / "sources.csv"
 TEP_TM = GOC / "cau_hinh" / "thu_muc_vi_tri.toml"
@@ -28,6 +28,17 @@ def _gop(p, khoa: str) -> dict[str, dict]:
 @lru_cache(maxsize=1)
 def tac_nhan() -> dict[str, dict]:
     return _gop(TEP_TN, "tac_nhan")
+
+
+@lru_cache(maxsize=1)
+def agent_rieng() -> dict[str, dict]:
+    """Agent có công cụ riêng, không chạy qua gói. Cùng tệp khai báo nên không có danh mục thứ hai."""
+    d = tomllib.loads(TEP_TN.read_text(encoding="utf-8"))
+    return {x["ma"]: d["mac_dinh"] | {"kieu": "RIENG"} | x for x in d.get("agent_rieng", [])}
+
+
+def gioi_han_tu_sua() -> int:
+    return tomllib.loads(TEP_TN.read_text(encoding="utf-8"))["vong_soat"]["tu_sua_toi_da"]
 
 
 @lru_cache(maxsize=1)
@@ -155,6 +166,20 @@ def kiem() -> list[str]:
         loi += [f"{m}: không có ca thử {c}" for c in q.get("ca_thu", "").split("; ") if c and not _co_ca(c)]
         if set(q["pham_vi"]) - set(DON_VI):
             loi.append(f"{m}: phạm vi có đơn vị lạ")
+    for m, t in agent_rieng().items():
+        loi += [f"{m}: thiếu mục {k}" for k in ("muc_tieu", "goi_khi", "loai_tru", "dau_ra", "buoc", "nguoi_quyet", "cam", "skill", "loi_giao") if not t.get(k)]
+        loi += [f"{m}: mã trùng với tác nhân khác"] if m in tac_nhan() else []
+        loi += [f"{m}: không có nguồn {n} trong sources.csv" for n in t["nguon"] if n not in nguon()]
+        if not any((g / t["skill"] / "SKILL.md").is_file() for g in (SKILL_SRC, XUONG / ".claude" / "skills")):
+            loi.append(f"{m}: không có Skill {t['skill']}")
+        for b in t["buoc"]:
+            l, _, x = b.partition(".")
+            if l not in qt.tat_ca() or x not in {y["ma"] for y in qt.luong(l)["buoc"]}:
+                loi.append(f"{m}: không có bước {b}")
+            elif qt.buoc(qt.luong(l), x)["loai"] in ("DUYET", "CONG"):
+                loi.append(f"{m}: bước {b} là bước duyệt hoặc cổng soát, Agent không được làm")
+            elif (khac := cua_buoc(l, x)) and not (t.get("dieu_kien", {}).get(b) and all(k.get("dieu_kien", {}).get(b) for k in khac)):
+                loi.append(f"Bước {b} có hai chủ ({m}, {', '.join(k['ma'] for k in khac)}) mà chưa ghi điều kiện gọi của từng bên")
     dung = {q for t in tac_nhan().values() for q in t["quy_tac"] + [t["ban_giao_quy_tac"]]}
     loi += [f"Quy tắc {q} không ai dùng" for q in sorted(set(quy_tac()) - dung)]
     for m, n in nguon().items():
@@ -195,12 +220,12 @@ def ma_tran() -> list[dict]:
     ra = []
     for m, l in qt.tat_ca().items():
         for b in l["buoc"]:
-            tn = cua_buoc(m, b["ma"])
+            tn = cua_buoc(m, b["ma"]) + [t for t in agent_rieng().values() if f"{m}.{b['ma']}" in t["buoc"]]
             sau = [x["ma"] for x in l["buoc"] if b["ma"] in x["sau"]]
             chiu = " / ".join(dict.fromkeys(qt.ten_nguoi(b["quyen"], d) for d in b["chi_dv"] or DON_VI)) if b["loai"] == "DUYET" else \
                 "Phiên soát riêng" if b["loai"] == "CONG" else b["ai"] if b["loai"] == "NGUOI" else "HCNS"
             ra.append({"nhom": f"{l['nhom']} {qt.nhom()[l['nhom']]['ten']}", "luong": f"{m} {l['ten']}", "buoc": f"{b['ma']} {b['ten']}", "loai": qt.LOAI[b["loai"]], "dau_ra": b["ket_qua"],
-                       "chiu_trach_nhiem": chiu, "thuc_hien": "; ".join(f"{t['ma']} ({'Agent' if t['kieu'] == 'AGENT' else 'hàm'})" for t in tn) or b["ai"],
+                       "chiu_trach_nhiem": chiu, "thuc_hien": "; ".join(f"{t['ma']} ({'hàm' if t['kieu'] == 'HAM' else 'Agent'})" + (f" khi {dk}" if (dk := t.get("dieu_kien", {}).get(f"{m}.{b['ma']}")) else "") for t in tn) or b["ai"],
                        "nguon": "; ".join(dict.fromkeys(n for t in tn for n in t["nguon"])) or b["du_lieu"], "nhan": ", ".join(sau) or f"Kết thúc luồng: {l['ket_thuc']}",
                        "tinh_trang": "Chờ dữ liệu" if any(t["trang_thai"] != "SAN_SANG" for t in tn) else f"Chờ: {l['cho']}" if l.get("cho") else "Có tác nhân" if tn else "Dùng Skill, lệnh hoặc người"})
     return ra

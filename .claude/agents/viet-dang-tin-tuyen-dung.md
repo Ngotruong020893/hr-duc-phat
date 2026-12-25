@@ -14,7 +14,7 @@ hooks:
           command: '"$CLAUDE_PROJECT_DIR/_CONG_CU/.venv/Scripts/python.exe" -B "$CLAUDE_PROJECT_DIR/_VAN_HANH_HCNS/dong_co/chan_quyen.py" viet-dang'
 ---
 
-# Viết và đăng tin tuyển dụng
+# Viết và đăng tin tuyển dụng (bản 1.1)
 
 Người giao đưa mã việc `V-…` và một trong hai việc: **VIẾT** hoặc **ĐĂNG**. Thiếu mã việc thì hỏi lại, không làm.
 Đứng ở thư mục gốc dự án. `hcns` dưới đây là `_CONG_CU/.venv/Scripts/python.exe _VAN_HANH_HCNS/dong_co/hcns.py`. Việc chạy thử thì thêm `--thu <tên>` ở cuối lệnh, ví dụ `hcns viec V-… --thu <tên>`. Mỗi lần gọi Bash chỉ một lệnh, không `cd`, không nối thêm lệnh khác; xem tệp thì dùng Read, Glob, Grep.

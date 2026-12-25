@@ -18,12 +18,13 @@ import danh_muc as dm
 import ham
 import hau_kiem as hk
 import hop_dong as hd
+import ket_noi as kn
 import quy_trinh as qt
 import soan_soat as ss
 import tu_hoc as th
 from hop_dong import LoiHopDong
 from nen import CHUNG, CONG_TY, DON_VI, SKILL_SRC, LoiHCNS, bam_chu, bam_tep, chan_rieng, doc_json, ghi_nguyen_tu, ngay_vn, tim_rieng
-from so import TT, So
+from so import KY_THUAT, TT, So
 
 XONG = {"ok", "da_xac_nhan"}          # kết quả dùng được cho bước sau
 CHO_NGUOI = {"needs_input", "needs_approval", "blocked"}
@@ -44,11 +45,13 @@ def kho(so: So, ma: str) -> Path:
 
 
 def ky_chuan(s: str) -> str:
-    """'2026-12', '12/2026', 'tháng 12/2026' → 2026-12. Không nhận ra thì trả rỗng."""
+    """'2026-12', '12/2026', 'tháng 12/2026' → 2026-12; việc theo năm '2027', 'năm 2027' → 2027. Không nhận ra thì trả rỗng."""
     if m := re.search(r"(20\d\d)-(0[1-9]|1[0-2])", s or ""):
         return f"{m[1]}-{m[2]}"
     if m := re.search(r"(?<!\d)(0?[1-9]|1[0-2])/(20\d\d)", s or ""):
         return f"{m[2]}-{int(m[1]):02d}"
+    if m := re.fullmatch(r"(?:năm\s+)?(20\d\d)", (s or "").strip(), re.I):
+        return m[1]
     return ""
 
 
@@ -90,6 +93,75 @@ def nap_dl(so: So, ma: str, v: dict, goc: Path) -> dict:
         n["tep"], n["bam"] = str(t.resolve()), b
     ghi_nguyen_tu(kho(so, ma) / "dau_vao.json", json.dumps(v, ensure_ascii=False, indent=1))
     return v
+
+
+def _ten_nguon(n: str) -> str:
+    c = dm.nguon()[n]
+    return f"{n} ({c['MO_TA'][0].lower() + c['MO_TA'][1:]}, {'cần duyệt' if c['CAN_DUYET'] == 'CO' else 'không cần duyệt'})"
+
+
+def mau_ham(agent: str) -> str:
+    """Mẫu số liệu và nguồn của một hàm, để người gọi điền đúng ngay lần đầu."""
+    t = dm.tac_nhan().get(agent)
+    if not t or t["kieu"] != "HAM":
+        _loi("UNKNOWN_AGENT", f"{agent} không phải là hàm")
+    can = ["nguồn theo kỳ thì ghi LOẠI@2026-12=<tệp>"] * any(dm.nguon()[n]["THEO_KY"] == "CO" for n in t["nguon"]) + ["nguồn cần duyệt thì thêm --duyet “LOẠI=ai duyệt, lúc nào”"] * any(dm.nguon()[n]["CAN_DUYET"] == "CO" for n in t["nguon"])
+    return (f"{agent}: {t['muc_tieu'][0].lower() + t['muc_tieu'][1:]}. Nguồn được đọc (cần ít nhất một, chọn theo nội dung tệp): {', '.join(_ten_nguon(n) for n in t['nguon'])}{'; ' + '; '.join(can) if can else ''}. "
+            + ("Dùng lời chị giao làm nguồn thì thêm --yeu-cau “…”. " if ss.YC in t["nguon"] else "") + "Tệp số liệu là JSON đúng khuôn sau, thay bằng số thật, chỗ chưa có để null:\n"
+            + json.dumps(hd._doc(f"vi_du/{agent}.json")["dat"]["payload"], ensure_ascii=False))
+
+
+def nap_ham(so: So, ma: str, agent: str, tep: str = "", nguon=(), yeu_cau: str = "", duyet=()) -> dict:
+    """Dựng phiếu đầu vào cho một hàm. Người gọi chỉ đưa số liệu và nguồn dạng LOẠI=tệp; công ty, đơn vị, ngày, mã băm do máy điền."""
+    w, khuon = so.lay(ma), mau_ham(agent)
+    so._mo(w)
+    t, nay, cty = dm.tac_nhan()[agent], so.v.ngay(), CONG_TY.get(w["don_vi"], CHUNG)
+    _buoc_cua(so, w, t)
+    if not tep:
+        _loi("MISSING_INPUT", "Chưa có --tep. " + khuon)
+    if not Path(tep).is_file():
+        _loi("SOURCE_NOT_FOUND", f"Không thấy tệp số liệu {tep}")
+    try:
+        p = doc_json(Path(tep))
+    except json.JSONDecodeError as e:
+        _loi("BAD_INPUT", f"Tệp số liệu không đọc được: {e}. {khuon}")
+    p = p.get("payload", p).get(agent, p.get("payload", p)) if isinstance(p, dict) else p
+    if loi := hd.kiem(p, hd.cua(agent)["payload"], "số liệu"):
+        _loi("BAD_PAYLOAD", f"{'; '.join(loi[:8])}. {khuon}")
+    dv, ng = dict(x.split("=", 1) for x in duyet if "=" in x), []
+    for x in nguon:
+        loai, dau, f = x.partition("=")
+        loai, _, ky = loai.strip().partition("@")
+        if not dau or loai not in t["nguon"]:
+            _loi("SOURCE_NOT_ALLOWED", f"“{x[:60]}” phải ghi dạng LOẠI=tệp, LOẠI thuộc: {', '.join(t['nguon'])}")
+        f = Path(f.strip())
+        if not f.is_file():
+            _loi("SOURCE_NOT_FOUND", f"Không thấy tệp {f} của nguồn {loai}")
+        c, co_tt = dm.nguon()[loai], False
+        for _, hang in ss.doc_bang(f) or []:
+            co_tt |= any(o.strip().upper() == "TRANG_THAI" for o in hang[0])
+            if c["PHAM_VI"] != "CHUNG" and cty != CHUNG:
+                ss.loc_bang(hang, cty, nay, set(), [], 10 ** 9)  # bảng chỉ có dòng của công ty kia thì dừng ở đây
+        if c["CAN_DUYET"] == "CO" and not co_tt and loai not in dv:  # báo ngay lúc nạp, không để tới lúc chạy mới bị chặn
+            _loi("SOURCE_NOT_APPROVED", f"{_ten_nguon(loai)}: tệp {f.name} chưa có bằng chứng duyệt. Tệp thuộc loại khác thì ghi đúng loại: {', '.join(_ten_nguon(n) for n in t['nguon'] if n != loai) or 'không có loại nào khác'}. Đúng loại này thì hỏi chị ai duyệt, lúc nào, rồi thêm --duyet “{loai}=…”")
+        ng.append({"ref": loai, "loai": loai, "tep": str(f.resolve()), "trang_thai": "KHONG_AP_DUNG" if c["CAN_DUYET"] != "CO" else "DA_DUYET" if co_tt or loai in dv else "CHO_DUYET",
+                   "phap_nhan": CHUNG if c["PHAM_VI"] == "CHUNG" else cty, "don_vi": CHUNG if c["PHAM_VI"] == "CHUNG" else w["don_vi"], "cap_nhat": min(date.fromtimestamp(f.stat().st_mtime), nay).isoformat(),
+                   **({"bang_chung_duyet": dv.get(loai) or "Theo cột trạng thái từng dòng"} if c["CAN_DUYET"] == "CO" and (co_tt or loai in dv) else {}), **({"ky": ky} if ky else {})})
+    if yeu_cau:
+        if ss.YC not in t["nguon"]:
+            _loi("SOURCE_NOT_ALLOWED", f"{agent} không nhận lời giao làm nguồn. Cần tệp: {', '.join(t['nguon'])}")
+        f = kho(so, w["ma"]) / "nguon" / f"LOI-GIAO-{agent}.md"
+        chan_rieng(yeu_cau)
+        ghi_nguyen_tu(f, yeu_cau.strip() + "\n")
+        ng.append({"ref": f.stem, "loai": ss.YC, "tep": str(f), "trang_thai": "KHONG_AP_DUNG", "phap_nhan": cty, "don_vi": w["don_vi"], "cap_nhat": nay.isoformat()})
+    if not ng:
+        _loi("MISSING_INPUT", "Chưa có nguồn. " + khuon)
+    cu = kho(so, w["ma"]) / "dau_vao.json"
+    v = doc_json(cu) if cu.exists() else {"nguon": []}
+    moi = {n["ref"] for n in ng}
+    v["nguon"] = [n for n in v["nguon"] if n["ref"] not in moi] + ng
+    v["payload"] = v.get("payload", {}) | {agent: p}
+    return nap_dl(so, w["ma"], v, kho(so, w["ma"]))
 
 
 def dau_vao(so: So, ma: str) -> dict:
@@ -338,7 +410,7 @@ def _lap(so: So, w: dict, agent: str, dt: str, v: dict, buoc: str = "") -> dict:
     if not t:
         _loi("UNKNOWN_AGENT", f"Không có tác nhân {agent} trong danh mục")
     vai = t.get("vai")
-    if w["don_vi"] not in DON_VI and agent not in CHO_PHEP_RONG and not (vai and w["don_vi"] == CHUNG):
+    if w["don_vi"] not in DON_VI and agent not in CHO_PHEP_RONG and not ((vai or so.luong(w).get("dung_chung")) and w["don_vi"] == CHUNG):
         _loi("SITE_MISSING", f"Việc {w['ma']} chưa rõ đơn vị nên chưa giao được")
     if not so.v.thu:
         c = dm.che_do()
@@ -387,6 +459,7 @@ def giao(so: So, ma: str, agent: str, dt: str = "", buoc: str = "") -> tuple[dic
     khoa, vai = l["yc"]["idempotency_key"], l["t"].get("vai")
     if co := _xem_lai(so, khoa, l["t"]):
         _nhan_tu_dong(so, co[0], l["nguon"])
+        kn.khi_giao(so, w, co[0], l["nguon"])
         return co
     if vai == "SOAT" and (r := ss.da_soat(so, w, l["t"], l["buoc"], l["yc"]["payload"]["ban_bam"])):
         _loi("ALREADY_REVIEWED", f"Đúng bản này đã soát ở {r['run_id']} và chưa đạt. Sửa bản rồi ghi lại bước soạn, hoặc người có quyền trả lời bằng tra-loi")
@@ -408,7 +481,8 @@ def giao(so: So, ma: str, agent: str, dt: str = "", buoc: str = "") -> tuple[dic
     yc = l["yc"] | {"run_id": run}
     hd.kiem_yeu_cau(yc)
     ghi_nguyen_tu(g / "yeu_cau.json", json.dumps(yc, ensure_ascii=False, indent=1))
-    muc = "M3" if w.get("mat") == "M3" or l["t"]["mat"] == "M3" or any(dm.nguon().get(x["loai"], {}).get("MAT") == "M3" for x in l["nguon"]) else "M2"
+    muc = "M3" if w.get("mat") == "M3" or l["t"]["mat"] == "M3" or any(dm.nguon().get(x["loai"], {}).get("MAT") == "M3" for x in l["nguon"]) \
+        or any(so.chay[x["run"]]["mat"] == "M3" for x in v.get("theo_buoc", {}).get(l["buoc"], {}).get("kq_truoc", [])) else "M2"
     if l["t"]["kieu"] == "AGENT":
         try:
             ghi_nguyen_tu(g / "GOI.md", ss.goi(yc, l) if vai else _goi(yc, l))
@@ -428,6 +502,7 @@ def giao(so: So, ma: str, agent: str, dt: str = "", buoc: str = "") -> tuple[dic
         shutil.rmtree(g)  # gói vừa dựng ở trên, chưa ai dùng
         return so.chay[e.run_id], "DANG_CHAY" if so.chay[e.run_id]["kq"] == "DANG_CHAY" else "DA_CO"
     _nhan_tu_dong(so, so.chay[run], l["nguon"])
+    kn.khi_giao(so, w, so.chay[run], l["nguon"])
     return so.chay[run], "MOI"
 
 
@@ -463,11 +538,15 @@ def _xem_lai(so: So, khoa: str, t: dict) -> tuple[dict, str] | None:
 def thu_lai(so: So, run_id: str, nguoi: str, ly_do: str) -> None:
     """Người xem lỗi rồi cho phép thử lại. Không tự gỡ giới hạn."""
     r = lay_chay(so, run_id)
-    if r["kq"] != "LOI":
+    soat = r.get("vai") == "SOAT" and r["loi_ma"] == ss.MA_SUA and r["kq"] in CHO_NGUOI  # hết lượt tự sửa: người có quyền xem lỗi còn lại, ghi hướng sửa
+    if r["kq"] != "LOI" and not soat:
         _loi("NOT_FAILED", f"Lần chạy {run_id} không ở trạng thái lỗi")
     if not nguoi or not qt.ma_chuc(nguoi) or not ly_do:
         _loi("NOT_AUTHORIZED", "Cho thử lại cần người có chức danh và lý do")
     chan_rieng(ly_do)
+    if soat:
+        so.ghi("TRA_LOI", r["ma"], {"run_id": run_id, "da_xem": f"{nguoi}: {ly_do}"})
+        return
     for x in _cung_khoa(so, r["khoa"]):
         if x["kq"] == "LOI" and not x.get("da_xem"):
             so.ghi("TRA_LOI", r["ma"], {"run_id": x["run_id"], "da_xem": f"{nguoi}: {ly_do}"})
@@ -542,17 +621,23 @@ def kiem_nhan(so: So, r: dict, ket_qua: dict | str) -> tuple[dict, str]:
     yc, goc = doc_json(g / "yeu_cau.json"), bam_chu(_chu(kq))
     kq = hk.du_ten_truong(kq, yc)
     hd.kiem_ket_qua(kq, yc)
-    if w["lan"] != yc["expected_revision"]:
+    if w["lan"] != yc["expected_revision"] and not _con_dung(so, w, r):
         _loi("STALE_RESULT", f"Việc {r['ma']} đã sang phiên bản {w['lan']}, kết quả làm trên phiên bản {yc['expected_revision']}. Giao lại theo bản mới")
     if r["kieu"] == "AGENT":
         hk.kiem(yc, kq, {n["ref"]: doc_cho_goi(n) for n in _nguon_cua(so, r)})
     return kq, goc
 
 
+def _con_dung(so: So, w: dict, r: dict) -> bool:
+    """Từ lúc giao tới giờ chỉ có bước song song thay đổi: đầu vào của bước này còn nguyên nên kết quả vẫn dùng được."""
+    lq = {r["buoc"], *qt.to_tien(so.luong(w), r["buoc"])}
+    return all(e["loai"] in KY_THUAT or e["loai"] in {"BUOC", "BAN", "TRINH", "DUYET", "TIEP", "PHUT"} and e["dl"].get("buoc") not in lq for e in so.sk[r["stt"]:] if e["ma"] == w["ma"])
+
+
 def _chung_nhan(r: dict, g: Path, goc: str) -> dict:
     """Dấu do móc kết thúc của Agent để lại: đúng Agent được giao tự trả đúng kết quả này."""
     p = g / "chung_nhan.json"
-    if not r.get("vai") or not p.is_file():
+    if not p.is_file():
         return {}
     c = doc_json(p)
     return {"chung_nhan": {k: c[k] for k in ("agent_id", "phien", "luc")}} if (c.get("run_id"), c.get("agent"), c.get("bam")) == (r["run_id"], r["agent"], goc) else {}
@@ -589,6 +674,7 @@ def nhan(so: So, run_id: str, ket_qua: dict | str | None = None) -> tuple[dict, 
     so.ghi("KET_QUA", ma, {"run_id": run_id, "kq": kq["status"] if kq["status"] != "error" else "LOI", "artifact": art, "bam_kq": bam_tep(so.v.goc / art), "bam_goc": goc,
                            "loi_ma": iss.get("code", ""), "cau_hoi": _sach(w, iss.get("question", "")), **_chung_nhan(r, g, goc)}, kiem=lambda: _con_cho(so, run_id))
     _ban_giao(so, r)
+    kn.khi_soat_loi(so, w, so.chay[run_id])
     _don_goi(g)
     return so.chay[run_id], "MOI"
 
@@ -686,23 +772,52 @@ def _ban_giao(so: So, r: dict) -> None:
     r, t, h = so.chay[r["run_id"]], dm.tac_nhan()[r["agent"]], f"BG-{r['run_id']}"
     if r["kq"] not in XONG or h in so.ban_giao:
         return
+    if t.get("vai") or t["kieu"] == "HAM" and not t.get("can_xac_nhan") and t["noi_nhan"] not in dm.tac_nhan():  # bên nhận lấy từ quy trình; mỗi bước nhận một phiếu. Hàm cần người ký nhận thì giữ người ghi ở danh mục
+        for i, (toi, nb) in enumerate(kn.ben_nhan(so, so.lay(r["ma"]), r["buoc"])):
+            _ghi_ban_giao(so, r["ma"], t, h if i == 0 else f"{h}.{toi}", r["buoc"], toi, nb, r["artifact"], r["lan_viec"], "DA_TAO", {"run_id": r["run_id"], "bam_kq": r["bam_kq"], "doi_tuong": "", "bat_buoc": False, "theo_buoc": True})
+        dl34(so)
+        return
     l, nb = qt.luong(so.lay(r["ma"])["luong"]), t["noi_nhan"]
     toi = r["buoc"]
     if nb in dm.tac_nhan():
         toi = next((x.split(".")[1] for x in dm.tac_nhan()[nb]["buoc"] if x.split(".")[0] in (l["ma"], "02B")), toi)
     else:
         toi = next((b["ma"] for b in l["buoc"] if r["buoc"] in b["sau"]), toi)
-    bg = {"handoff_id": h, "task_id": r["ma"], "from_step": r["buoc"], "to_step": toi, "artifact_ref": r["artifact"], "revision": r["lan_viec"],
-          "acceptance_rule_id": f"{t['ban_giao_quy_tac']}-v{dm.quy_tac()[t['ban_giao_quy_tac']]['phien_ban']}", "receiver": nb, "ack_status": "DA_CHUYEN", "luc": so.v.bay_gio().isoformat()}
+    if _ghi_ban_giao(so, r["ma"], t, h, r["buoc"], toi, nb, r["artifact"], r["lan_viec"], "DA_CHUYEN", {"run_id": r["run_id"], "bam_kq": r["bam_kq"], "doi_tuong": r["doi_tuong"], "bat_buoc": bool(t.get("can_xac_nhan"))}):
+        dl34(so)
+
+
+def _ghi_ban_giao(so: So, ma: str, t: dict, h: str, tu: str, toi: str, nb: str, art: str, lan: int, tt: str, them: dict) -> bool:
+    bg = {"handoff_id": h, "task_id": ma, "from_step": tu, "to_step": toi, "artifact_ref": art, "revision": lan,
+          "acceptance_rule_id": f"{t['ban_giao_quy_tac']}-v{dm.quy_tac()[t['ban_giao_quy_tac']]['phien_ban']}", "receiver": nb, "ack_status": tt, "luc": so.v.bay_gio().isoformat()}
     hd.bat_buoc(bg, hd._doc("ban_giao.v1.json"), "BAD_HANDOFF", "bàn giao")
 
     def kiem():
         if h in so.ban_giao:
             raise _DaCo(h)
     try:
-        so.ghi("BAN_GIAO", r["ma"], bg | {"run_id": r["run_id"], "bam_kq": r["bam_kq"], "doi_tuong": r["doi_tuong"], "bat_buoc": bool(t.get("can_xac_nhan"))}, kiem=kiem)
+        so.ghi("BAN_GIAO", ma, bg | them, kiem=kiem)
     except _DaCo:
-        return
+        return False
+    return True
+
+
+def chuyen_tiep(so: So, w: dict, bg: dict, nhan: list[tuple[str, str]]) -> None:
+    """Bước nhận bị bỏ qua: lập bàn giao cùng nội dung cho bên đứng sau."""
+    t = (dm.tac_nhan() | dm.agent_rieng())[so.chay[bg["run_id"]]["agent"] if bg["run_id"] else bg["agent"]]
+    goc = f"BG-{bg['run_id']}" if bg["run_id"] else bg["handoff_id"].rsplit(".", 1)[0]
+    co = {b["to_step"] for b in so.ban_giao.values() if (b["ma"], b["run_id"], b["from_step"], b["bam_kq"]) == (w["ma"], bg["run_id"], bg["from_step"], bg["bam_kq"])}
+    for toi, nb in [x for x in nhan if x[0] not in co]:
+        _ghi_ban_giao(so, w["ma"], t, f"{goc}.{toi}", bg["from_step"], toi, nb, bg["artifact_ref"], bg["revision"], "DA_CHUYEN", {k: bg[k] for k in ("run_id", "bam_kq", "doi_tuong", "bat_buoc", "theo_buoc", "agent") if k in bg})
+    dl34(so)
+
+
+def ban_giao_rieng(so: So, w: dict, b: dict, agent: str, dau: dict) -> None:
+    """Bàn giao của Agent riêng (không chạy qua gói): gắn với bản tệp vừa nộp."""
+    x = next(x for x in reversed(w["ban"]) if x["buoc"] == b["ma"])
+    for toi, nb in kn.ben_nhan(so, w, b["ma"]):
+        _ghi_ban_giao(so, w["ma"], dm.agent_rieng()[agent], f"BG-{w['ma']}.{b['ma']}.v{x['so']}.{toi}", b["ma"], toi, nb, x["luu"] or x["tep"], w["lan"], "DA_CHUYEN",
+                      {"run_id": "", "agent": agent, "bam_kq": x["bam"], "doi_tuong": "", "bat_buoc": False, "theo_buoc": True})
     dl34(so)
 
 
@@ -727,7 +842,9 @@ def xac_nhan(so: So, handoff_id: str, nguoi: str, nhan_: bool, ghi_chu: str) -> 
     if nhan_ and (not p.is_file() or bam_tep(p) != b["bam_kq"]):
         _loi("ARTIFACT_CHANGED", "Tệp kết quả đã đổi sau khi chuyển. Không nhận")
     so.ghi("BG_XN", b["ma"], {"handoff_id": handoff_id, "ack_status": muon, "nguoi": nguoi, "bang_chung": ghi_chu if nhan_ else "", "ly_do": "" if nhan_ else ghi_chu})
-    if not nhan_:
+    if nhan_ and so.lay(b["ma"])["buoc"].get(b["to_step"], {}).get("tt") == "XONG":  # bước nhận xong trước, nay mới ký nhận
+        kn._dung_ban_ky_nhan(so, so.lay(b["ma"]), b["to_step"], f"BUOC {b['to_step']}")
+    if not nhan_ and b["run_id"]:
         so.ghi("TRA_LOI", b["ma"], {"run_id": b["run_id"], "kq": "LOI", "loi_ma": "HANDOFF_RETURNED", "cau_hoi": ghi_chu})
     dl34(so)
     return so.ban_giao[handoff_id]
@@ -745,8 +862,8 @@ def dl34(so: So) -> Path | None:
     c = csv.writer(f, lineterminator="\n")
     c.writerow(COT_DL34)
     for b in so.ban_giao.values():
-        w, r = so.viec[b["ma"]], so.chay[b["run_id"]]
-        c.writerow([b["handoff_id"], b["luc"], dm.tac_nhan()[r["agent"]]["skill"], b["ma"], CONG_TY.get(w["don_vi"], w["don_vi"]), ky_chuan(w["ky"]), b["artifact_ref"], r["mat"],
+        w, r = so.viec[b["ma"]], so.chay.get(b["run_id"]) or {"agent": b.get("agent", ""), "mat": "M2", "nguon": [], "cau_hoi": ""}
+        c.writerow([b["handoff_id"], b["luc"], (dm.tac_nhan() | dm.agent_rieng())[r["agent"]]["skill"], b["ma"], CONG_TY.get(w["don_vi"], w["don_vi"]), ky_chuan(w["ky"]), b["artifact_ref"], r["mat"],
                     b["ack_status"], "; ".join(x["ref"] for x in r["nguon"]), b["receiver"], b["acceptance_rule_id"], r["cau_hoi"], b["bang_chung"]])
     p = so.v.goc / "mo_phong" / "DL34_BAN_GIAO.csv"
     ghi_nguyen_tu(p, "\ufeff" + f.getvalue())
@@ -757,16 +874,35 @@ def dl34(so: So) -> Path | None:
 def chuoi(so: So, ma: str) -> list[dict]:
     """Tình trạng từng đối tượng và tác nhân kế tiếp. Chỉ đọc."""
     w = so.lay(ma)
-    v = dau_vao(so, w["ma"])
+    can = _can_nap(so, w)
+    v = dau_vao(so, w["ma"]) if not can or (kho(so, w["ma"]) / "dau_vao.json").exists() else {"nguon": []}
     goc = "02B" if w["luong"] == "02C" else w["luong"]
     ds = sorted((t for t in dm.tac_nhan().values() if not t.get("vai") and any(x.startswith(goc + ".") for x in t["buoc"])), key=lambda t: t.get("thu_tu", 1))
     theo_ho_so, tb = goc == "02B", v.get("theo_buoc", {})
     if ds and tb and not (set(v) - {"nguon", "theo_buoc"}):
         ds = []  # phiếu chỉ có dữ liệu cho Agent soạn, soát
-    buoc = [(dm.tac_nhan()[tb[b["ma"]]["agent"]], b["ma"]) for b in so.luong(w)["buoc"] if b["ma"] in tb]
-    if not ds and not buoc:
+    buoc = [(dm.tac_nhan()[tb[b["ma"]]["agent"]], b["ma"]) for b in so.luong(w)["buoc"] if b["ma"] in tb and b["ma"] not in {x["buoc"] for x in can}]
+    if ds and not (set(v) - {"nguon", "theo_buoc"}):
+        ds = []
+    if not ds and not buoc and not can:
         _loi("NO_AGENT", f"Luồng {w['luong']} chưa nạp dữ liệu cho tác nhân nào. Agent soạn, soát: nap-buoc {w['ma']} --buoc <bước>")
-    return [_xep(so, w, v, ds, d) for d in (v.get("doi_tuong", []) if theo_ho_so else [{"ma": ""}] if ds else [])] + [_xep(so, w, v, [t], {"ma": ""}, b) for t, b in buoc]
+    return [_xep(so, w, v, ds, d) for d in (v.get("doi_tuong", []) if theo_ho_so else [{"ma": ""}] if ds else [])] + [_xep(so, w, v, [t], {"ma": ""}, b) for t, b in buoc] + can
+
+
+def _can_nap(so: So, w: dict) -> list[dict]:
+    """Bước đang tới lượt, có tác nhân đang bật mà chưa nạp dữ liệu cho lần làm này. Kèm đúng lệnh phải gọi."""
+    if w["trang_thai"] not in ("MOI", "DANG_XU_LY", "TRA_LAI") or so._viec_cho(w):
+        return []
+    p = kho(so, w["ma"]) / "dau_vao.json"
+    v, ra = doc_json(p) if p.exists() else {}, []
+    for b in so.buoc_san_sang(w):
+        for t in kn.phu_trach(w["luong"], b["ma"]):
+            tb = v.get("theo_buoc", {}).get(b["ma"])
+            nap = bool(tb) and (t.get("vai") == "SOAT" or tb.get("lan_mo", 0) == w.get("mo_stt", {}).get(b["ma"], 0)) if t.get("vai") else t["kieu"] != "RIENG" and bool(set(v) - {"nguon", "theo_buoc"})
+            if not nap and kn.dang_bat(so, t):
+                dk = kn.dieu_kien(t, w["luong"], b["ma"])
+                ra.append({"doi_tuong": "", "agent": t["ma"], "tinh_trang": "CAN_NAP", "run_id": "", "cau_hoi": (f"Khi {dk}. " if dk else "") + kn.lenh_goi(so, w, b, t), "goi": "", "buoc": b["ma"]})
+    return ra
 
 
 def _xep(so: So, w: dict, v: dict, ds: list[dict], d: dict, buoc: str = "") -> dict:
@@ -850,7 +986,7 @@ def _moi_nhat_dat(so: So, ma: str, agent: str, dt: str) -> dict | None:
 
 # ---------- trình bày ----------
 TEN_TT = {"SAN_SANG": "sẵn sàng", "GIAO": "đã đóng gói, chờ tác nhân", "DANG_CHAY": "đang chạy", "XONG": "xong", "CHO_NGUOI": "chờ người trả lời", "LOI": "lỗi, cần người xem", "DUNG": "dừng",
-          "CHAN": "bị chặn", "CHO_BUOC": "chờ bước trước", "CAN_NAP_LAI": "đã trả lời, cần nạp lại dữ liệu"}
+          "CAN_NAP": "tới lượt, chưa nạp dữ liệu", "CHAN": "bị chặn", "CHO_BUOC": "chờ bước trước", "CAN_NAP_LAI": "đã trả lời, cần nạp lại dữ liệu"}
 
 
 def tra_loi_mau(so: So, ma: str, viec_xong: str = "") -> str:
@@ -861,7 +997,7 @@ def tra_loi_mau(so: So, ma: str, viec_xong: str = "") -> str:
     rs = [r for r in so.chay.values() if r["ma"] == w["ma"]]
     ng = list(dict.fromkeys(x["ref"] for r in rs for x in r["nguon"]))
     kq = [r["artifact"] for r in rs if r.get("artifact")]
-    ds = "; ".join(f"{(x['doi_tuong'] + ': ') if x['doi_tuong'] else ''}{TEN_TT[x['tinh_trang']]}{' – ' + x['cau_hoi'] if x['cau_hoi'] else ''}" for x in chuoi(so, w["ma"])) if (kho(so, w["ma"]) / "dau_vao.json").exists() else ""
+    ds = "; ".join(f"{(x['doi_tuong'] + ': ') if x['doi_tuong'] else ''}{TEN_TT[x['tinh_trang']]}{' – ' + x['cau_hoi'] if x['cau_hoi'] else ''}" for x in chuoi(so, w["ma"]) if x["tinh_trang"] != "CAN_NAP") if (kho(so, w["ma"]) / "dau_vao.json").exists() else ""
     return "\n".join([f"- Mã việc: {w['ma']} – {w['tieu_de']}", f"- Kết quả: {viec_xong or ds or TT[w['trang_thai']]}", f"- Nguồn kiểm tra: {', '.join(ng[:6]) or 'chưa đọc nguồn nào'}{f' và {len(ng) - 6} nguồn khác' if len(ng) > 6 else ''}",
                       f"- Đang chờ ai: {d['cho_ai'] or 'không chờ ai'}", f"- Hạn: {d['han_vn']}", f"- Hành động tiếp theo: {d['tiep']}",
                       f"- Liên kết kết quả: {kq[-1] if kq else d['ho_so']}"])
