@@ -70,6 +70,9 @@ def so_ban_ghi(p: Path) -> int | None:
 def dong(a) -> int:
     ch = json.loads(Path(a.cau_hinh).read_text(encoding="utf-8"))
     ra, tam = Path(a.goi), Path(ch["tam"])
+    k = Path(a.tep_khoa).read_bytes()
+    if not k or k != k.strip():  # gpg tính cả ký tự xuống dòng kiểu Windows vào khóa: gõ tay sẽ không mở được
+        raise SystemExit("Tệp khóa trống hoặc có khoảng trắng, dấu xuống dòng. Chỉ để đúng chuỗi khóa.")
     ra.mkdir(parents=True, exist_ok=True)
     gpg, dau = tim_gpg(), {"phien_ban_goi": PHIEN_BAN, "ngay": time.strftime("%Y-%m-%d %H:%M"), "phan": []}
     tep_dau = ra / "GOI.json"
@@ -104,7 +107,7 @@ def dong(a) -> int:
                 nguon.append(None)
                 continue
             st = os.stat(p)
-            if st.st_mtime > moc and st.st_size < 300 << 20:  # tệp còn đang được ghi: chụp lại trước rồi mới băm
+            if ph.get("chup", True) and st.st_mtime > moc and st.st_size < 300 << 20:  # tệp còn đang được ghi: chụp lại trước rồi mới băm
                 q = tam / ph["ten"] / str(i)
                 q.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(p, q)

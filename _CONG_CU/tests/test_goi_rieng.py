@@ -25,6 +25,9 @@ def test_vong_doi_goi(tmp_path):
     sai.write_text("sai")
     ch = tmp_path / "c.json"
     ch.write_text(json.dumps({"tam": str(tmp_path / "tam"), "phan": [{"ten": "01", "nhom": "DU_AN", "goc": str(goc), "bo_ten": [".venv", "page.dat"]}]}), encoding="utf-8")
+    khoa.write_bytes(b"khoa-thu-123\r\n")
+    assert chay("dong", ch, goi, "--tep-khoa", khoa)[0] == 1 and not goi.exists()
+    khoa.write_bytes(b"khoa-thu-123")
     ma, ra = chay("dong", ch, goi, "--tep-khoa", khoa)
     assert ma == 0 and "2 tệp" in ra and "4 bản ghi" in ra, ra
     assert "bảng" not in (goi / "GOI.json").read_text(encoding="utf-8")
