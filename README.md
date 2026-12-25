@@ -14,7 +14,7 @@ winget install --id astral-sh.uv -e
 | Phần mềm | Phiên bản đã thử | Dùng để |
 |---|---|---|
 | Git for Windows | 2.56 | Tải kho; có kèm `gpg` để mở gói dữ liệu riêng, và Git Bash cho Claude Code |
-| uv | 0.13.7 | Tự tải Python 3.14 (ghim ở `_CONG_CU/.python-version`) và thư viện theo `uv.lock` |
+| uv | 0.13.7 | Tự tải Python 3.14 và thư viện theo `uv.lock` |
 | Claude Code hoặc ứng dụng Claude (thẻ Code) | bản mới nhất | Chạy Skill, Agent. Tải tại <https://claude.com/download> |
 
 **2. Tải, cài, chạy thử:**

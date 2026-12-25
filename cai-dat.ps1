@@ -22,7 +22,7 @@ if (-not $uv) {
 Write-Host "     $(& $uv --version)"
 
 Write-Host '2/4  Cài Python và thư viện theo uv.lock'
-& $uv sync --locked --project "$PSScriptRoot\_CONG_CU"
+& $uv sync --locked --python 3.14 --project "$PSScriptRoot\_CONG_CU"
 if ($LASTEXITCODE) { Write-Host '     uv sync lỗi. Kiểm tra mạng rồi chạy lại.' -ForegroundColor Red; exit 1 }
 $py = "$PSScriptRoot\_CONG_CU\.venv\Scripts\python.exe"
 
